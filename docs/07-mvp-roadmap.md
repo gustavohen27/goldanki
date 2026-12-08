@@ -1,7 +1,7 @@
 # 07 — MVP roadmap
 
 ## Phase 0 — Planning and feasibility
-Deliverables: product documentation, risk register, legal assessment of the Goldanki-controlled wallet flow, provider review, Lightning/on-chain receipt and seller-payout proof of concept in test environments, cost estimates, and preliminary tax/privacy review.
+Deliverables: product documentation, risk register, legal assessment of the business-owned receiving-wallet and intermediary payout flow, specialized-provider due diligence, proof of business receiving and automatic seller payouts in test environments, cost estimates, and preliminary tax/privacy review.
 
 **Exit criteria:** critical blockers are documented and a legally and technically viable payment direction is selected before real-money implementation.
 
@@ -21,7 +21,7 @@ Deliverables: orders, test quotes, order state machine, simulated/test-network p
 **Exit criteria:** normal and failure scenarios pass automated tests.
 
 ## Phase 4 — Approved financial integration
-Deliverables: approved provider/operating model, legal and compliance requirements, verified receiving flow, auditable commission, seller payouts, Lightning and/or on-chain testing, monitoring, refund process, and independent security review.
+Deliverables: approved provider/operating model, legal and compliance requirements, verified business receiving flow, auditable commission, automated seller payouts with eligibility gates and exception handling, Lightning and/or on-chain testing, monitoring, refund process, and independent security review.
 
 **Exit criteria:** end-to-end demonstration and explicit project-owner approval. Do not enable real payments before this gate.
 
