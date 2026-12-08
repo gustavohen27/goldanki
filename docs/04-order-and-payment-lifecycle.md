@@ -38,20 +38,20 @@ Transitions must be explicit. Repeated events must not duplicate delivery, commi
 9. Server validates network, destination, amount, order, expiry, and event identity.
 10. Server applies network confirmation policy.
 11. Gross receipt, commission, and seller payable are recorded in the ledger.
-12. Seller payout is sent to the verified destination.
-13. Payout is verified and reconciled.
+12. When automatic payout eligibility rules pass, the server instructs the selected provider to send the seller's net proceeds to the verified destination.
+13. Provider payout status is verified and reconciled; failures or anomalies are routed to review.
 14. Order is confirmed and download access authorized.
 15. Buyer and seller can review order history.
 
 The browser must never mark an order as paid.
 
 ## Commission and accounting
-Define percentage, calculation base, whether the fee is added to buyer price or deducted from seller proceeds, satoshi rounding, minimums, network/provider fee allocation, and treatment of partial, excess, and refunded payments. Store immutable order-time rules. Rate changes must not modify old orders.
+The commission is percentage-based, but its rate, calculation base, whether it is added to buyer price or deducted from seller proceeds, satoshi rounding, minimums, network/provider fee allocation, and treatment of partial, excess, and refunded payments remain pending. Define automatic payout eligibility, provider payout fees, destination verification, retry limits, and exception holds. Store immutable order-time rules. Rate changes must not modify old orders. Store immutable order-time rules. Rate changes must not modify old orders.
 
 Use an auditable append-only ledger. Every receipt, commission, seller liability, payout, refund, and adjustment must be represented and reconciled. Do not rely only on a mutable seller-balance field.
 
 ## Lightning
-A Lightning invoice generally identifies a recipient, amount, and expiry. If the buyer pays Goldanki, seller payout is a separate operation unless a provider explicitly supports the required settlement model. Prevent duplicate event processing. Expired, failed, or unsettled payments must not release products. Verify provider custody, payout, fee, and jurisdictional terms.
+A Lightning invoice generally identifies a recipient, amount, and expiry. If the buyer pays Goldanki, seller payout is a separate operation unless the selected provider explicitly supports the required settlement model. Automatic seller payout therefore depends on provider capabilities and is not implied by Lightning itself. Prevent duplicate event processing. Expired, failed, or unsettled payments must not release products. Verify provider custody, payout, fee, and jurisdictional terms.
 
 ## On-chain
 Define confirmation requirements based on risk and amount. Handle chain reorganizations, replacement, insufficient fees, unconfirmed transactions, wrong destinations, and recovery. Multiple transaction outputs do not, by themselves, constitute a custody and payout system.
@@ -63,7 +63,7 @@ Each order, payment attempt, external event, ledger operation, and payout needs 
 Persist quote provider/rate; show USD, BTC, source, timestamp, and expiry. Do not silently recalculate an expired order. Create a new attempt or route late payments to review.
 
 ## Required tests
-Correct, partial, excess, duplicate, late, expired, wrong-network, delayed-confirmation payments; invalid/replayed webhooks; provider outage; incompatible wallet; changed payout destination; payout failure; ledger mismatch; insufficient payout; and failure between payment confirmation and download authorization.
+Correct, partial, excess, duplicate, late, expired, wrong-network, delayed-confirmation payments; invalid/replayed webhooks; provider outage; incompatible wallet; changed payout destination; automatic payout triggered only once; payout failure and retry; payout to an unverified/changed destination; provider reports success but chain settlement fails; ledger mismatch; insufficient payout; and failure between payment confirmation and download authorization.
 
 ## Refunds and receipts
 A refund is a new outgoing operation. Record request, reason, decision, approver, verified destination, amount, fee, transaction reference, and state. Never request private keys or seed phrases. Receipts should include order ID, timestamp, product, seller, license, USD/BTC amount, quote/source, network, commission, payment status, seller payout status, and appropriate technical reference. Never expose secrets or excessive personal data.
