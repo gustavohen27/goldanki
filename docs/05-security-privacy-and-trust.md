@@ -29,7 +29,9 @@ Treat descriptions, names, and metadata as untrusted. Escape by default, sanitiz
 - Do not release files before required checks.
 - Maintain an audit trail for all financial actions.
 - Separate test and production.
-- Prefer qualified payment/custody infrastructure over inventing key custody.
+- Use the selected specialized provider for wallet/payment infrastructure; do not build private-key custody from scratch.
+- Treat provider credentials, payout APIs, and webhooks as critical secrets; keep them in server-side secret management and rotate them when needed.
+- Automatic payouts must enforce server-side eligibility, verified destination checks, idempotency, limits, monitoring, and exception holds.
 - Never place wallet secrets in source code, database rows, logs, or developer workstations.
 
 ## Seller payout destinations
@@ -45,4 +47,4 @@ Record product, order, payment, ledger, payout, download, report, suspension, an
 Protect admin tools with strong authentication. Separate support, moderation, and financial permissions. Record action reasons. Prepare incident procedures for credential leaks, account takeover, file exposure, fraudulent webhooks, wallet compromise, provider outages, quote failures, ledger mismatches, failed payouts, and data loss. Test backup restoration.
 
 ## Production readiness
-Review authorization, cross-account tests, private uploads/downloads, dependencies, secrets, webhook authentication, idempotency, ledger reconciliation, payout approvals, logging, privacy, incident response, wallet controls, and legal requirements.
+Review authorization, cross-account tests, private uploads/downloads, dependencies, secrets, webhook authentication, idempotency, ledger reconciliation, automatic payout eligibility and limits, destination-change controls, logging, privacy, incident response, provider custody controls, and legal requirements.
