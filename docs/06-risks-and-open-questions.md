@@ -10,9 +10,9 @@
 | Risk | Initial severity | Required response |
 |---|---|---|
 | Goldanki-controlled wallet may trigger VASP/custody/intermediation requirements | Critical | Written Brazilian legal assessment |
-| Wallet/private-key compromise | Critical | Qualified infrastructure and security review |
-| Lightning seller payout mechanics | High | Prove provider and payout flow |
-| On-chain payout operations | High | Design wallet, fees, UTXOs, recovery |
+| Provider or business-wallet compromise | Critical | Provider due diligence, custody/key-control review, strong account security, and incident plan |
+| Automatic Lightning seller payout mechanics | High | Prove provider supports the exact receipt-to-payout flow |
+| Automatic on-chain payout operations | High | Prove provider payout workflow, fee handling, limits, and recovery |
 | Seller funds and accounting reconciliation | Critical | Auditable ledger and controls |
 | Refunds for irreversible payments | High | Lawful operational refund process |
 | Malicious sellers/prohibited products | High | Moderation and reporting |
@@ -30,13 +30,13 @@
 4. What minimum order value makes payouts economical?
 5. What quote validity window will apply?
 6. What on-chain confirmation policy is needed?
-7. Which Lightning provider and payout model are suitable?
-8. Which legal entity controls the receiving wallet and keys?
-9. Can a regulated provider receive buyer payments and pay sellers under this model?
+7. Which provider supports a business-owned receiving account and automated seller payouts for Goldanki's target jurisdictions?
+8. Who legally controls the wallet and private keys under the provider contract, and what does 'business-owned' mean operationally?
+9. Can the provider lawfully receive buyer payments and pay sellers under this exact marketplace model?
 10. What accounting and reconciliation reports are required?
 11. How are partial, excess, late, and duplicate payments handled?
 12. How are seller payout destinations verified and changed?
-13. What happens if buyer payment succeeds but seller payout fails?
+13. What happens if buyer payment succeeds but the automatic seller payout fails, is delayed, or is rejected?
 
 ## Commercial questions
 - Is the seller or Goldanki the legal supplier to the buyer?
@@ -58,7 +58,7 @@ Official references:
 - [Resolution BCB No. 520/2025](https://bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=520&tipo=Resolu%C3%A7%C3%A3o+BCB)
 
 ## Provider assessment
-For each candidate, verify supported countries, Lightning/on-chain capabilities, custody model, seller payouts, split/settlement features, key control, fees, limits, commercial terms, KYC/AML, webhooks, security, availability, support, free-tier limits, and migration options.
+For each candidate, verify supported countries, business-account eligibility, Lightning/on-chain capabilities, custody model and legal key control, automated seller payouts, payout destination verification, split/settlement features, fees, limits, commercial terms, KYC/AML responsibilities, authenticated webhooks, idempotency support, security, availability, support, free-tier limits, and migration options.
 
 ## Go/no-go
 Do not accept real money if the payment model has not been legally assessed, payments cannot be verified, commission and seller liabilities are not auditable, payouts are unreliable, exceptions/refunds are undefined, files are not access-controlled, or support and incident procedures are missing.
