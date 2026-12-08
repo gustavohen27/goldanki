@@ -6,7 +6,7 @@ Goldanki aims to be an international marketplace for digital products, initially
 Buyers browse products and pay. Sellers register, publish products, provide payout details, and track sales. Goldanki operates the marketplace, coordinates checkout, payment verification, accounting, seller payouts, digital delivery, support, reporting, and moderation.
 
 ## Intended payment model
-The project owner clarified that the buyer should pay a wallet controlled by Goldanki; Goldanki should retain its commission and forward the seller's net proceeds. This is a custodial/intermediary-style model, not a direct-to-seller non-custodial model. Its legal classification and authorization requirements in Brazil must be reviewed before real payments.
+The project owner selected a business-owned Goldanki receiving wallet/account, a specialized provider for wallet/payment infrastructure, and automatic seller payouts. The intended flow is for the buyer to pay the Goldanki business receiving destination; Goldanki records the gross receipt, retains its percentage commission, and forwards the seller's net proceeds automatically after required payment confirmation, ledger, destination, provider, and risk checks. This is intermediary/custodial in nature if Goldanki or its provider controls funds before forwarding them. The exact legal custody arrangement and authorization requirements in Brazil must be reviewed before real payments.
 
 ## MVP scope
 - Buyer and seller registration, authentication, and profiles.
@@ -27,12 +27,12 @@ USDT payments, automatic BTC/USDT conversion, physical goods, native mobile apps
 Show USD price and estimated BTC equivalent; quote source, timestamp, and expiry; network, commission, known fees, and total before payment. Explain Lightning and on-chain in plain language. Distinguish payment detected, payment confirmed, seller proceeds recorded, payout sent, and order completed. Never treat a button click, screenshot, or buyer statement as payment proof. Display product format, size, compatibility, contents, and license before purchase.
 
 ## Pending commercial decisions
-Commission rate, calculation base, whether it is added to buyer price or deducted from seller proceeds, network/provider fee allocation, minimum order amount, and seller payout timing.
+Commission rate, calculation base, whether it is added to buyer price or deducted from seller proceeds, network/provider fee allocation, minimum order amount, provider selection, custody/key-control arrangement, payout destination verification, and payout release policy. Seller payouts are intended to be automated after required checks.
 
 ## Production blockers
-1. Legal assessment of the Goldanki-controlled wallet and seller payout model.
-2. Suitable payment/custody provider or approved operating structure.
-3. Proven Lightning and on-chain receipt, accounting, and payout flows.
+1. Legal assessment of the business-owned receiving wallet and intermediary payout model.
+2. A provider that supports the required business receiving account, Bitcoin payment methods, and automated seller payouts under suitable commercial and legal terms.
+3. Proven Lightning and/or on-chain receipt, accounting, and automated payout flows.
 4. Rules for confirmations, expiry, partial/overpayments, late payments, and refunds.
 5. Consumer, tax, privacy, AML/CFT, sanctions, and intellectual-property review.
 6. Security controls for accounts, wallet operations, and digital files.
