@@ -24,15 +24,16 @@ Goldanki aims to connect buyers and independent sellers of digital products, ini
 | Bitcoin networks | Lightning and on-chain are desired; feasibility is pending |
 | USDT | Reference only; not accepted initially |
 | Platform commission | Percentage-based; rate and calculation base are pending |
-| Intended payment flow | Buyer pays a Goldanki-controlled receiving wallet; Goldanki accounts for the commission and forwards the seller's net amount |
-| Seller payout | Intended to be prompt; exact release conditions and timing are pending |
+| Receiving wallet | A business-owned Goldanki wallet/account, using a qualified provider for the wallet and payment infrastructure; exact legal custody arrangement is pending provider and legal review |
+| Intended payment flow | Buyer pays the Goldanki business receiving destination; Goldanki records the gross receipt, retains its percentage commission, and automatically pays the seller's net proceeds after required checks |
+| Seller payout | Automatic after server-side payment confirmation, ledger posting, provider/risk checks, and payout-destination validation; exact release timing depends on network and provider |
 | Seller onboarding | Open registration, subject to platform controls |
 | Verification | Automated checks as a first layer, with moderation and escalation |
 | Expansion | Grow the marketplace and seller base |
 
 ## Important payment-model clarification
 
-The intended flow described above is **custodial or intermediary in nature**, because Goldanki would receive and control funds before forwarding the seller's share. This replaces the earlier non-custodial assumption. It creates additional technical, security, accounting, operational, and potentially regulatory obligations. Do not enable real payments until the model has been reviewed by qualified Brazilian counsel and its regulatory requirements have been established.
+The owner has selected a **business-owned receiving wallet/account**, **automatic seller payouts**, and a **specialized payment/wallet provider** as the preferred direction. This does not yet establish who legally controls the private keys or whether the provider can support the required flow. The intended commercial flow remains intermediary/custodial in nature if Goldanki or its provider receives and controls funds before forwarding sellers' shares. Confirm the contractual custody model and Brazilian regulatory treatment before real payments. Automatic payout means automated only after server-side payment confirmation, accounting, destination checks, and provider/risk controls—not immediately upon a payment notification.
 
 ## Documentation
 
