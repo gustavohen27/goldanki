@@ -5,7 +5,7 @@
 ## Purpose and platform role
 Goldanki intends to provide infrastructure for independent sellers to list and sell digital products. The platform coordinates catalog, checkout, order records, payment processing, seller accounting and payouts, digital delivery, support, and reporting.
 
-The intended payment flow is that the buyer pays a wallet controlled by Goldanki or its contracted provider. Goldanki records the gross receipt, deducts its disclosed commission, and forwards the seller's net proceeds. This is not a direct-to-seller non-custodial flow. The exact legal role and authorization requirements require professional review.
+The selected direction is for the buyer to pay a business-owned Goldanki receiving wallet/account provisioned through a specialized provider. Goldanki records the gross receipt, deducts its disclosed percentage commission, and automatically forwards the seller's net proceeds after required payment confirmation, ledger, destination, provider, and risk checks. This is not a direct-to-seller flow. The exact legal custody arrangement, platform role, and authorization requirements require professional review.
 
 ## Parties
 - Sellers must provide accurate information and own or be authorized to commercialize each product.
@@ -28,11 +28,11 @@ Intended flow:
 2. A trusted technical source verifies the payment.
 3. Gross receipt is recorded against the order.
 4. Commission and seller net payable are recorded.
-5. Seller payout is sent to the verified seller destination, subject to approved release conditions.
+5. After required checks pass, the system automatically instructs the provider to send the seller payout to the verified seller destination.
 6. Payout is independently verified and reconciled.
 7. The order is completed and download access is enabled when all delivery conditions are met.
 
-Do not represent seller proceeds as paid merely because the buyer's payment was detected. Buyer payment confirmation and seller payout completion are separate events.
+Do not represent seller proceeds as paid merely because the buyer's payment was detected. Buyer payment confirmation, payout instruction, payout submission, and payout confirmation are separate events. Automatic payout must not bypass required confirmation, reconciliation, or risk controls.
 
 ## Confirmation
 A click, screenshot, transaction hash supplied by the buyer, or buyer statement is not proof by itself. Confirmation must come from a verifiable technical source validated server-side. Distinguish instruction created, payment detected, payment confirmed, insufficient, excess, late, failed, expired, payout pending, payout sent, and payout confirmed.
