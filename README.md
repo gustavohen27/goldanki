@@ -1,54 +1,63 @@
 # Goldanki
 
-Marketplace internacional de produtos digitais com pagamentos em Bitcoin.
+A digital-products marketplace with Bitcoin payments.
 
-**Estado:** planejamento e validação de viabilidade. Este repositório ainda não contém uma aplicação pronta para produção.
+**Project status:** planning and feasibility validation. This repository is not a production-ready application.
 
-## Visão
+## Official project language
 
-A Goldanki pretende conectar compradores e vendedores independentes de produtos digitais, começando por e-books, meshes e arquivos digitais semelhantes. Os preços terão referência em USD; o pagamento inicial será em Bitcoin, por Lightning Network ou on-chain. USDT será apenas uma referência auxiliar de estabilidade, não um meio de pagamento inicial.
+**English is the official language of the Goldanki project.** Documentation, source-code comments, identifiers, tests, technical discussions recorded in the repository, issues, pull requests, and commit messages should be written in English. The customer-facing website may support Portuguese and other languages through localization. Conversations with the project owner may remain in Portuguese.
 
-## Decisões iniciais
+## Product vision
 
-| Tema | Decisão |
+Goldanki aims to connect buyers and independent sellers of digital products, initially including e-books, 3D meshes, and similar downloadable files. Catalog prices will use USD as the reference currency. Bitcoin will be the initial payment asset; USDT is intended only as a secondary price reference, not an initial payment method.
+
+## Initial business decisions
+
+| Area | Current decision |
 |---|---|
-| Modelo | Marketplace aberto a vendedores |
-| Público | Brasil e internacional |
-| Produtos iniciais | E-books, meshes e outros produtos digitais |
-| Moeda de referência | USD |
-| Pagamento inicial | Bitcoin |
-| Modalidades desejadas | Lightning e on-chain |
-| USDT | Referência; não será aceito inicialmente |
-| Comissão | Percentual por venda; percentual ainda não definido |
-| Recebimento | Vendedor e Goldanki devem receber diretamente em suas carteiras |
-| Momento desejado | Imediato, após confirmação técnica |
-| Cadastro | Aberto |
-| Verificação | Automática como primeira camada, com moderação adicional |
+| Business model | Open marketplace |
+| Audience | Brazilian and international |
+| Initial products | E-books, meshes, and other digital products |
+| Reference currency | USD |
+| Initial payment asset | Bitcoin |
+| Bitcoin networks | Lightning and on-chain are desired; feasibility is pending |
+| USDT | Reference only; not accepted initially |
+| Platform commission | Percentage-based; rate and calculation base are pending |
+| Intended payment flow | Buyer pays a Goldanki-controlled receiving wallet; Goldanki accounts for the commission and forwards the seller's net amount |
+| Seller payout | Intended to be prompt; exact release conditions and timing are pending |
+| Seller onboarding | Open registration, subject to platform controls |
+| Verification | Automated checks as a first layer, with moderation and escalation |
+| Expansion | Grow the marketplace and seller base |
 
-## Princípios
+## Important payment-model clarification
 
-1. Segurança antes da velocidade.
-2. Não custodial por objetivo: a viabilidade ainda precisa ser comprovada, especialmente para Lightning.
-3. Transparência de preço, cotação, comissão, licença, entrega e reembolso.
-4. Registro auditável de pedidos e eventos.
-5. Construção gradual e econômica.
-6. Documentação em linguagem acessível a quem está começando em criptomoedas.
+The intended flow described above is **custodial or intermediary in nature**, because Goldanki would receive and control funds before forwarding the seller's share. This replaces the earlier non-custodial assumption. It creates additional technical, security, accounting, operational, and potentially regulatory obligations. Do not enable real payments until the model has been reviewed by qualified Brazilian counsel and its regulatory requirements have been established.
 
-## Documentação
+## Documentation
 
-- [Visão do produto](docs/01-visao-do-produto.md)
-- [Arquitetura e decisões](docs/02-arquitetura-e-decisoes.md)
-- [Política de compra, venda e intermediação](docs/03-politica-de-compra-venda-e-intermediacao.md)
-- [Fluxo de pagamentos e pedidos](docs/04-fluxo-de-pagamentos-e-pedidos.md)
-- [Segurança, privacidade e confiança](docs/05-seguranca-privacidade-e-confianca.md)
-- [Riscos e questões em aberto](docs/06-riscos-e-questoes-em-aberto.md)
-- [Roadmap do MVP](docs/07-roadmap.md)
-- [Glossário para iniciantes](docs/08-glossario.md)
+- [Product vision](docs/01-product-vision.md)
+- [Architecture and technical decisions](docs/02-architecture-and-technical-decisions.md)
+- [Marketplace terms and intermediation policy](docs/03-marketplace-terms-and-intermediation-policy.md)
+- [Order and payment lifecycle](docs/04-order-and-payment-lifecycle.md)
+- [Security, privacy, and trust](docs/05-security-privacy-and-trust.md)
+- [Risks and open questions](docs/06-risks-and-open-questions.md)
+- [MVP roadmap](docs/07-mvp-roadmap.md)
+- [Beginner-friendly glossary](docs/08-glossary.md)
 
-## Aviso
+## Working principles
 
-Esta documentação descreve objetivos e requisitos preliminares. Não é aconselhamento jurídico, fiscal ou financeiro, não substitui contratos revisados por profissionais e não afirma que a Goldanki já possui autorização ou capacidade de processar pagamentos reais. A operação comercial dependerá de validação técnica, jurídica, fiscal, de segurança e operacional.
+1. Security and legal feasibility before launch speed.
+2. Clear buyer and seller terms.
+3. Accurate, auditable payment and seller-balance records.
+4. No release of digital products before verified payment and required checks.
+5. Low-cost development without relying on unsafe shortcuts.
+6. Explain cryptocurrency concepts in plain language to the project owner.
 
-## Segurança do repositório
+## Important notice
 
-Nunca publique seed phrases, chaves privadas, arquivos de carteira, senhas, tokens, chaves de API, segredos de webhook ou dados pessoais reais. Use somente credenciais de teste e dados fictícios nos exemplos.
+These documents describe preliminary product requirements, not legal, tax, or financial advice. They are not final customer contracts and do not establish that Goldanki is authorized to provide regulated services. Commercial operation depends on technical validation, legal and tax review, security assessment, and operational readiness.
+
+## Repository security
+
+Never commit seed phrases, private keys, wallet files, passwords, access tokens, API secrets, webhook secrets, or real personal data. Use test credentials and fictional data in examples.
