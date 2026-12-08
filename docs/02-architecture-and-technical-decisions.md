@@ -13,7 +13,7 @@ Preliminary proposal. Confirm the stack after reviewing compatibility, free-tier
 | File storage | Private object storage | Product files and images |
 | Hosting | Suitable free/low-cost tier | Application hosting |
 | Version control | GitHub | Code and documentation |
-| Payment infrastructure | Not selected | Bitcoin receipt and seller payouts |
+| Payment infrastructure | Specialized provider to be evaluated | Business receiving account/wallet, Bitcoin receipt, and automated seller payouts |
 | Quote feed | Provider to be selected | BTC/USD |
 
 Free tiers have quotas and may not suit commercial workloads. Record limits, overage costs, data region, backups, and migration paths.
@@ -36,18 +36,18 @@ Never store seed phrases or private keys in application tables.
 
 ## Critical decision: Goldanki-controlled wallet
 Intended flow:
-1. Buyer pays a receiving wallet controlled by Goldanki or its contracted provider.
-2. Payment is independently verified and gross receipt recorded.
-3. Commission is calculated and recorded.
-4. Seller net proceeds are recorded as a payable.
-5. A payout is sent to the seller's verified destination.
-6. Payout and order records are reconciled.
+1. Buyer pays the business-owned Goldanki receiving destination provisioned through the selected provider.
+2. The provider and server-side integration independently verify the payment.
+3. Gross receipt is recorded in Goldanki's ledger.
+4. Commission is calculated and seller net proceeds are recorded as a payable.
+5. The system automatically instructs the provider to pay the seller's verified destination after payment confirmation, ledger, provider, and risk checks.
+6. Payout status is independently verified and reconciled with provider and blockchain records.
 
 This is a custodial/intermediary-style model because Goldanki controls funds before forwarding the seller's share. It replaces the earlier non-custodial assumption.
 
-A custom application service may coordinate orders, payment events, accounting, and payout instructions. That does **not** mean Goldanki should build private-key custody and wallet security from scratch. First assess qualified providers that can legally and contractually support the required receipt and payout flow. If no suitable provider exists, the project may require a much larger regulated and security-intensive operation.
+A custom Goldanki application service will coordinate orders, authenticated payment events, accounting, commission calculation, payout eligibility, provider payout instructions, reconciliation, and exception handling. The owner selected a specialized provider rather than building wallet/key infrastructure from scratch. The provider must demonstrably support a business-owned receiving setup and automated seller payouts, with a clear custody/key-control contract, supported jurisdictions, appropriate compliance, fees, limits, and reliable APIs/webhooks. If no suitable provider exists, the business model or scope must be reconsidered. Goldanki must not assume that a provider's dashboard or webhook alone removes Goldanki's own legal, accounting, security, or consumer obligations.
 
-Required application components may include payment orchestration, authenticated event ingestion, an append-only accounting ledger, reconciliation, commission calculation, payout queue/state machine, verified payout destinations, administrative approvals, audit trail, and refund/exception workflows.
+Required application components include payment orchestration, authenticated event ingestion, an append-only accounting ledger, reconciliation, commission calculation, an automatic payout queue/state machine, verified seller payout destinations, configurable risk/exception holds, audit trail, and refund/exception workflows. Automatic execution must be gated by explicit server-side eligibility rules; failed or anomalous payouts move to a review state.
 
 ### Lightning and on-chain are different
 A Lightning invoice generally identifies one recipient and amount. Paying Goldanki first does not automatically split funds to the seller; seller payout is normally a separate operation unless a selected provider explicitly supports the required settlement model. On-chain transactions can contain multiple outputs, but that alone does not create a secure custody, accounting, and payout system. Wallet construction, signing, fees, UTXOs, confirmation policy, and recovery still require design.
@@ -66,4 +66,4 @@ USD is the commercial reference; BTC is the initial payment asset; USDT is refer
 Separate development, test, and production. Use fictional development data. Keep credentials out of Git. Test backup restoration. Never log tokens, private keys, or payment secrets.
 
 ## Open decisions
-Regulatory structure, payment/custody provider, Lightning and on-chain payout mechanics, commission, confirmation policy, quote provider, final stack, costs, and target jurisdictions.
+Regulatory structure, selected provider and contract, exact custody/key-control arrangement, supported Bitcoin rails (Lightning and/or on-chain), provider payout mechanics, commission, confirmation and automatic-release policy, quote provider, final stack, costs, and target jurisdictions.
