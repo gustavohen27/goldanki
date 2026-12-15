@@ -37,9 +37,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         {params.error && <p className="dashboard-alert">{params.error}</p>}
         {params.profile_error && <p className="dashboard-alert">{params.profile_error}</p>}
         <div className="dashboard-stats">
-          <div className="dashboard-stat"><span>Active listings</span><strong>{activeCount} <small>/ 5</small></strong></div>
+          <div className="dashboard-stat"><span>Active listings</span><strong>{activeCount} <small>/ 3</small></strong></div>
           <div className="dashboard-stat"><span>Total listings</span><strong>{listings.length}</strong></div>
-          <div className="dashboard-stat"><span>Remaining active slots</span><strong>{Math.max(0, 5 - activeCount)}</strong></div>
+          <div className="dashboard-stat"><span>Remaining active slots</span><strong>{Math.max(0, 3 - activeCount)}</strong></div>
         </div>
         <section className="dashboard-listings">
           <div className="dashboard-section-heading"><div><div className="eyebrow">Your offers</div><h2>Listings</h2></div></div>
