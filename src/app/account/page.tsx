@@ -25,7 +25,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </header>
         <div className="dashboard-welcome">
           <div><div className="eyebrow">Seller dashboard</div><h1>Your marketplace.</h1><p>Signed in as <strong>{email}</strong></p></div>
-          <Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link>
+          <div className="dashboard-actions"><Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link><Link className="btn btn-outline" href="/account/settings">Seller settings</Link></div>
         </div>
         {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}
         {params.error && <p className="dashboard-alert">{params.error}</p>}
