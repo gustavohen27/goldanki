@@ -675,3 +675,8 @@ button { cursor: pointer; }
 
 .listing-image-preview-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
 .listing-image-preview-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; border: 1px solid #e6e6e6; }
+
+.listing-row-main { display: flex; align-items: center; gap: 12px; }
+.listing-row-text { min-width: 0; }
+.listing-row-text strong, .listing-row-text span { display: block; }
+.listing-row-image { width: 58px; height: 48px; flex: 0 0 auto; border-radius: 7px; object-fit: cover; background: #f4f4f4; }
