@@ -648,3 +648,11 @@ button { cursor: pointer; }
   .moderation-reporter-link { justify-items: start; }
   .moderation-status-form { align-items: stretch; }
 }
+
+
+/* Moderation profile identity links */
+.moderation-profile-id { display: block; width: fit-content; max-width: 100%; color: #777; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 2px; }
+.moderation-profile-id:hover { color: #8a5b00; text-decoration-color: currentColor; }
+.moderation-related-seller { display: grid; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e9e9e9; }
+.moderation-related-seller > span { color: #777; font-size: 12px; }
+.moderation-related-seller > a:not(.moderation-profile-id) { width: fit-content; color: #8a5b00; font-size: 13px; font-weight: 700; }
