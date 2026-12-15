@@ -105,8 +105,14 @@ export default async function ModerationPage({
                     </div>
                     <div className="moderation-report-reporter">
                       <span>Reported by</span>
-                      <strong>{report.profiles?.display_name || "Goldanki user"}</strong>
-                      {report.profiles?.username && <span>@{report.profiles.username}</span>}
+                      {report.profiles?.username ? (
+                        <Link className="moderation-reporter-link" href={"/sellers/" + encodeURIComponent(report.profiles.username)}>
+                          <strong>{report.profiles.display_name || "Goldanki user"}</strong>
+                          <span>@{report.profiles.username}</span>
+                        </Link>
+                      ) : (
+                        <strong>{report.profiles?.display_name || "Goldanki user"}</strong>
+                      )}
                     </div>
                   </div>
 
