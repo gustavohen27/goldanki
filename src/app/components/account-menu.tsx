@@ -14,28 +14,40 @@ export default function AccountMenu() {
   useEffect(() => {
     const supabase = createClient();
     let active = true;
-    const load = async () => {
-      const { data: authData } = await supabase.auth.getUser();
-      if (!active) return;
-      if (authData.user) {
-        setSignedIn(true);
-        const { data } = await supabase.from("profiles").select("display_name, username, avatar_path").eq("id", authData.user.id).maybeSingle();
-        if (active) setProfile(data as MenuProfile | null);
-      } else {
-        setSignedIn(false);
-      }
+    const loadProfile = async (userId: string) => {
+      const { data } = await supabase.from("profiles").select("display_name, username, avatar_path").eq("id", userId).maybeSingle();
+      if (active) setProfile(data as MenuProfile | null);
       if (active) setLoaded(true);
     };
+    const load = async () => {
+      const { data } = await supabase.auth.getUser();
+      if (!active) return;
+      setSignedIn(Boolean(data.user));
+      if (data.user) await loadProfile(data.user.id);
+      else { setProfile(null); setLoaded(true); }
+    };
     void load();
-    const { data: listener } = supabase.auth.onAuthStateChange(() => { void load(); });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        setSignedIn(false);
+        setProfile(null);
+        setLoaded(true);
+        return;
+      }
+      setSignedIn(true);
+      void Promise.resolve().then(() => loadProfile(session.user.id));
+    });
     return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
 
   const avatarUrl = profile?.avatar_path
     ? createClient().storage.from("seller-avatars").getPublicUrl(profile.avatar_path).data.publicUrl
     : null;
-  if (!loaded || !signedIn) {
-    return <div className="header-actions">{loaded && <Link className="text-link" href="/login">Sign in</Link>}<Link className="btn" href={signedIn ? "/account/listings/new" : "/signup"}>{signedIn ? "Start selling" : "Get started"}</Link></div>;
+  if (!loaded) {
+    return <div className="header-actions"><Link className="btn" href="/signup">Get started</Link></div>;
+  }
+  if (!signedIn) {
+    return <div className="header-actions"><Link className="text-link" href="/login">Sign in</Link><Link className="btn" href="/signup">Get started</Link></div>;
   }
   return (
     <div className="header-actions account-menu-wrap">
