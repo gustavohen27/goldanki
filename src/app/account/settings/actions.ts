@@ -28,6 +28,9 @@ export async function saveSellerSettings(formData: FormData) {
   if (!/^[a-z0-9_]{3,24}$/.test(username)) fail("Username must contain 3 to 24 lowercase letters, numbers, or underscores.");
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
+  if (bitcoinAddress && !/^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(bitcoinAddress)) {
+    fail("Enter a valid Bitcoin on-chain receiving address.");
+  }
 
   const avatar = formData.get("avatar");
   if (avatar instanceof File && avatar.size > 0) {
