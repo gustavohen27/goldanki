@@ -748,3 +748,7 @@ button { cursor: pointer; }
   .listing-report-overlay { align-items: end; padding: 0; }
   .listing-report-dialog { width: 100%; max-height: 88vh; padding: 27px 22px calc(24px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
 }
+
+
+/* Profile editor: center the save action */
+.seller-inline-editor > .auth-submit { display: block; width: fit-content; min-width: 180px; margin: 8px auto 0; }
