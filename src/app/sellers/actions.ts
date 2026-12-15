@@ -60,7 +60,7 @@ export async function saveSellerProfile(formData: FormData) {
   if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.");
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
-  if (bitcoinAddress && !/^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
+  if (bitcoinAddress && !/^(bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{11,71}|[13][123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
   if (showBitcoinPublicly && !bitcoinAddress) fail("Add a Bitcoin receiving address before making it public.");
 
   const uploadImage = async (field: string, objectName: string, label: string) => {
