@@ -922,17 +922,18 @@ button { cursor: pointer; }
   right: auto;
   bottom: auto;
   left: 12px;
-  width: calc(100% - 24px);
-  justify-content: center;
-  text-align: center;
-  transform: translateY(-50%) rotate(7deg);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  justify-content: flex-start;
+  text-align: left;
+  transform: translateY(-50%);
   z-index: 3;
 }
 @media (max-width: 600px) {
   .hero-art .art-card .tag-two {
     top: 50%;
     left: 9px;
-    width: calc(100% - 18px);
-    transform: translateY(-50%) rotate(7deg);
+    max-width: calc(100% - 18px);
+    transform: translateY(-50%);
   }
 }
