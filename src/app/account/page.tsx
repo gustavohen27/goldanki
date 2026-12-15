@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import AccountMenu from "@/app/components/account-menu";
 
 type Listing = { id: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
 
@@ -12,7 +13,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   const userId = authData.claims.sub;
   const email = typeof authData.claims.email === "string" ? authData.claims.email : "Account";
-  const { data } = await supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false });
+  const [{ data: listingsData }, { data: sellerProfile }] = await Promise.all([supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false });
   const listings = (data ?? []) as Listing[];
   const activeCount = listings.filter((listing) => listing.status === "published").length;
 
@@ -21,11 +22,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <div className="account-dashboard">
         <header className="dashboard-header">
           <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
-          <form action="/auth/signout" method="post"><button className="text-link-button" type="submit">Sign out</button></form>
+          <AccountMenu />
         </header>
         <div className="dashboard-welcome">
           <div><div className="eyebrow">Seller dashboard</div><h1>Your marketplace.</h1><p>Signed in as <strong>{email}</strong></p></div>
-          <div className="dashboard-actions"><Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link><Link className="btn btn-outline" href="/account/settings">Seller settings</Link></div>
+          <div className="dashboard-actions"><Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link>{sellerProfile?.username && <Link className="btn btn-outline" href={"/sellers/" + sellerProfile.username + "?edit=1"}>Edit profile</Link>}</div>
         </div>
         {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}
         {params.error && <p className="dashboard-alert">{params.error}</p>}
