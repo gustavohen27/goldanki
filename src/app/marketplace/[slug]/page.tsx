@@ -5,6 +5,7 @@ import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
 import { formatListingPrice } from "@/lib/format-listing-price";
 import { reportListing } from "./actions";
+import ListingImageCarousel from "./listing-image-carousel";
 
 type Listing = {
   id: string;
@@ -97,11 +98,10 @@ export default async function ListingDetailPage({ params, searchParams }: { para
         <div className="listing-detail-grid">
           <section className="listing-detail-main">
             {listing.listing_images?.length ? (
-              <div className="listing-detail-gallery">
-                {[...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order).map((image) => (
-                  <img key={image.storage_path} src={supabase.storage.from("listing-images").getPublicUrl(image.storage_path).data.publicUrl} alt={image.alt_text || listing.title} />
-                ))}
-              </div>
+              <ListingImageCarousel images={[...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order).map((image) => ({
+                url: supabase.storage.from("listing-images").getPublicUrl(image.storage_path).data.publicUrl,
+                alt: image.alt_text || listing.title,
+              }))} />
             ) : (
               <div className="listing-detail-art">
                 <span>{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
