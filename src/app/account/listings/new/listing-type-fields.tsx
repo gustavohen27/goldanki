@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type Category = { id: string; name: string; slug: string };
 
@@ -10,7 +10,7 @@ const categoryGroups = [
   { slug: "services", title: "Services", description: "Skills, professional work and services.", icon: "✳" },
 ];
 
-export default function ListingTypeFields({ categories }: { categories: Category[] }) {
+export default function ListingTypeFields({ categories, children }: { categories: Category[]; children: ReactNode }) {
   const [selectedId, setSelectedId] = useState("");
   const selected = categories.find((category) => category.id === selectedId);
   const selectedSlug = selected?.slug ?? "";
@@ -41,6 +41,7 @@ export default function ListingTypeFields({ categories }: { categories: Category
         })}
       </div>
       <input type="hidden" name="category_id" value={selectedId} />
+      {children}
       {selectedId && (
         <>
           <input type="hidden" name="kind" value={isService ? "service" : "product"} />
