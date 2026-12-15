@@ -11,7 +11,7 @@ type Profile = {
   city: string | null; state: string | null; country: string;
   avatar_path: string | null; banner_path: string | null;
 };
-type Listing = { id: string; title: string; slug: string; kind: string; product_format: string | null; price: number | null; currency: string; categories: { name: string } | null };
+type Listing = { id: string; title: string; slug: string; kind: string; product_format: string | null; price: number | null; currency: string; categories: { name: string } | null; listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[] };
 type Contacts = { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null };
 
 export default async function PublicSellerPage({
@@ -34,7 +34,7 @@ export default async function PublicSellerPage({
   const viewerId = authData?.claims?.sub;
   const isOwner = typeof viewerId === "string" && viewerId === profile.id;
   const [{ data: listingsData }, { data: publicContacts }, { data: privateContacts }, { data: wallet }] = await Promise.all([
-    supabase.from("listings").select("id, title, slug, kind, product_format, price, currency, categories(name)").eq("seller_id", profile.id).eq("status", "published").order("published_at", { ascending: false }),
+    supabase.from("listings").select("id, title, slug, kind, product_format, price, currency, categories(name), listing_images(storage_path, alt_text, sort_order)").eq("seller_id", profile.id).eq("status", "published").order("published_at", { ascending: false }),
     supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", profile.id).maybeSingle(),
     isOwner ? supabase.from("seller_private_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     isOwner ? supabase.from("seller_private_wallets").select("bitcoin_address").eq("seller_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
@@ -107,7 +107,7 @@ export default async function PublicSellerPage({
         </div>
       </section>
       <section className="container marketplace-content"><div className="section-heading"><div><div className="eyebrow">Seller&apos;s offers</div><h2>Published listings</h2></div><span className="marketplace-result-count">{listings.length} listings</span></div>
-        {listings.length ? <div className="marketplace-grid">{listings.map(item => <article className="marketplace-card" key={item.id}><div className="marketplace-card-art"><span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span><small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2><Link href={"/marketplace/" + item.slug}>{item.title}</Link></h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : formatListingPrice(item.price, item.currency)}</strong><Link href={"/marketplace/" + item.slug}>View offer ↗</Link></div></div></article>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
+        {listings.length ? <div className="marketplace-grid">{listings.map(item => <article className="marketplace-card" key={item.id}><div className="marketplace-card-art">{item.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...item.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={item.title} /> : <span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span>}<small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2><Link href={"/marketplace/" + item.slug}>{item.title}</Link></h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : formatListingPrice(item.price, item.currency)}</strong><Link href={"/marketplace/" + item.slug}>View offer ↗</Link></div></div></article>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
       </section>
     </main>
   );
