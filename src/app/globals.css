@@ -918,7 +918,7 @@ button { cursor: pointer; }
 /* Keep the peer-to-peer label inside the central hero card */
 .hero-art .art-card { position: absolute; }
 .hero-art .art-card .tag-two {
-  top: 50%;
+  top: 60%;
   right: auto;
   bottom: auto;
   left: 0;
@@ -931,7 +931,7 @@ button { cursor: pointer; }
 }
 @media (max-width: 600px) {
   .hero-art .art-card .tag-two {
-    top: 50%;
+    top: 60%;
     left: 0;
     max-width: calc(100% - 18px);
     transform: translate(-50%, -50%);
