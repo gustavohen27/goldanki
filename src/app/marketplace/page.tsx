@@ -40,10 +40,12 @@ function formatPrice(price: number | null, currency: string, negotiable: boolean
 export default async function MarketplacePage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; category?: string }>;
+  searchParams: Promise<{ q?: string; category?: string; city?: string; state?: string }>;
 }) {
   const params = await searchParams;
   const search = (params.q ?? "").trim().slice(0, 80);
+  const city = (params.city ?? "").trim().slice(0, 80);
+  const state = (params.state ?? "").trim().slice(0, 80);
   const activeCategory = categories.some((item) => item.value === params.category)
     ? params.category!
     : "all";
@@ -63,6 +65,8 @@ export default async function MarketplacePage({
 
   if (search) query = query.ilike("title", `%${search.replace(/[%_,]/g, " ")}%`);
   if (activeCategory !== "all") query = query.eq("categories.slug", activeCategory);
+  if (city) query = query.ilike("city", `%${city.replace(/[%_,]/g, " ")}%`);
+  if (state) query = query.ilike("state", `%${state.replace(/[%_,]/g, " ")}%`);
 
   const { data, error } = await query;
   const listings = (data ?? []) as unknown as Listing[];
@@ -95,6 +99,8 @@ export default async function MarketplacePage({
           <form className="marketplace-search" action="/marketplace" method="get">
             <input name="q" aria-label="Search listings" placeholder="Search listings by title..." defaultValue={search} maxLength={80} />
             {activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory} />}
+            <input name="city" aria-label="Filter by city" placeholder="City" defaultValue={city} maxLength={80} />
+            <input name="state" aria-label="Filter by state" placeholder="State / region" defaultValue={state} maxLength={80} />
             <button className="btn" type="submit">Search</button>
           </form>
         </div>
@@ -108,8 +114,8 @@ export default async function MarketplacePage({
                 key={category.value}
                 className={activeCategory === category.value ? "marketplace-filter active" : "marketplace-filter"}
                 href={category.value === "all"
-                  ? search ? `/marketplace?q=${encodeURIComponent(search)}` : "/marketplace"
-                  : `/marketplace?category=${category.value}${search ? `&q=${encodeURIComponent(search)}` : ""}`}
+                  ? new URLSearchParams({ ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString() ? `/marketplace?${new URLSearchParams({ ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString()}` : "/marketplace"
+                  : `/marketplace?${new URLSearchParams({ category: category.value, ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString()}`}
               >
                 {category.label}
               </Link>
