@@ -48,6 +48,7 @@ export default function OwnerListingMenu({
           {shareMessage && <span className="listing-share-feedback" role="status">{shareMessage}</span>}
           {isOwner ? (
             <>
+              <a href={"/account/listings/" + listingId + "/edit"}>Edit listing</a>
               <a href="/account">Manage my listings</a>
               <form action={deleteListing} onSubmit={(event) => {
                 if (!window.confirm("Permanently remove this listing? This action cannot be undone.")) event.preventDefault();
