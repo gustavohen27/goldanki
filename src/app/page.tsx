@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import AccountMenu from "@/app/components/account-menu";
+import SiteNavigation from "@/app/components/site-navigation";
 
 const categories = [
   { icon: "◈", title: "Digital products", count: "Creative files, guides & more" },
@@ -37,9 +38,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <Link className="brand" href="#" aria-label="Goldanki home"><span className="brand-mark">₿</span>goldanki</Link>
-          <nav className="nav" aria-label="Main navigation">
-            <Link href="/#categories">Categories</Link><Link href="/marketplace">Marketplace</Link><Link href="/#how-it-works">How it works</Link>
-          </nav>
+          <SiteNavigation />
           <AccountMenu />
         </div>
       </header>
