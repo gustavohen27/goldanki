@@ -23,6 +23,7 @@ type Listing = {
   country: string;
   created_at: string;
   categories: { name: string; slug: string } | null;
+  listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[];
   profiles: {
     display_name: string;
     username: string | null;
@@ -51,7 +52,8 @@ export default async function ListingDetailPage({ params, searchParams }: { para
       currency, is_price_negotiable, accepted_payment_methods,
       city, state, country, created_at,
       categories(name, slug),
-      profiles!listings_seller_id_fkey(id, display_name, username, city, state, country)
+      profiles!listings_seller_id_fkey(id, display_name, username, city, state, country),
+      listing_images(storage_path, alt_text, sort_order)
     `)
     .eq("slug", slug)
     .eq("status", "published")
@@ -94,10 +96,18 @@ export default async function ListingDetailPage({ params, searchParams }: { para
         <Link className="auth-back" href="/marketplace">← Back to marketplace</Link>
         <div className="listing-detail-grid">
           <section className="listing-detail-main">
-            <div className="listing-detail-art">
-              <span>{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
-              <small>{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL PRODUCT" : "PHYSICAL PRODUCT"}</small>
-            </div>
+            {listing.listing_images?.length ? (
+              <div className="listing-detail-gallery">
+                {[...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order).map((image) => (
+                  <img key={image.storage_path} src={supabase.storage.from("listing-images").getPublicUrl(image.storage_path).data.publicUrl} alt={image.alt_text || listing.title} />
+                ))}
+              </div>
+            ) : (
+              <div className="listing-detail-art">
+                <span>{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
+                <small>{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL PRODUCT" : "PHYSICAL PRODUCT"}</small>
+              </div>
+            )}
             <div className="listing-detail-heading">
               <div className="eyebrow">{listing.categories?.name ?? "Listing"}</div>
               <h1>{listing.title}</h1>
