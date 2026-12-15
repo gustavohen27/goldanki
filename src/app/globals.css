@@ -819,7 +819,7 @@ button { cursor: pointer; }
 /* Homepage layout corrections: How it works and stronger discovery surfaces */
 #how-it-works .how-it-works-card {
   display: grid;
-  grid-template-columns: 34px 39px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 39px;
   grid-template-rows: auto auto 1fr;
   align-items: center;
   align-content: start;
@@ -833,6 +833,8 @@ button { cursor: pointer; }
   box-shadow: 0 5px 18px rgba(22,22,22,.045);
 }
 #how-it-works .how-it-works-card > span {
+  grid-column: 1;
+  justify-self: start;
   position: static;
   display: inline-flex;
   align-items: center;
@@ -848,6 +850,8 @@ button { cursor: pointer; }
 }
 #how-it-works .how-it-works-card .trust-icon {
   grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
   flex: 0 0 auto;
   margin: 0;
 }
