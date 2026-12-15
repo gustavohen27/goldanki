@@ -636,3 +636,15 @@ button { cursor: pointer; }
   .moderation-status-form { align-items: stretch; flex-direction: column; }
   .moderation-status-form select, .moderation-status-form .btn, .moderation-report-actions > form, .moderation-report-actions > form .btn { width: 100%; }
 }
+
+
+/* Moderation dashboard refinements */
+.moderation-reporter-link { display: grid; gap: 4px; justify-items: end; }
+.moderation-reporter-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.moderation-reporter-link span { color: #777; font-size: 12px; }
+.moderation-status-form { align-items: center; }
+.moderation-status-form label { min-height: 40px; display: flex; align-items: center; }
+@media (max-width: 620px) {
+  .moderation-reporter-link { justify-items: start; }
+  .moderation-status-form { align-items: stretch; }
+}
