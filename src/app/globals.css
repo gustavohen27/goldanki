@@ -389,3 +389,46 @@ button { cursor: pointer; }
 .bitcoin-listing-toggle { display: flex !important; flex-direction: row; align-items: flex-start; gap: 9px !important; padding: 13px; border: 1px solid #f0d58e; border-radius: 9px; background: #fffaf0; }
 .bitcoin-listing-toggle input { width: auto !important; margin-top: 2px; accent-color: var(--accent); }
 .bitcoin-listing-toggle small { display: block; margin-top: 4px; color: #8b7447; font-size: 10px; font-weight: 400; line-height: 1.5; }
+
+
+/* Seller profile layout and account navigation */
+.seller-profile-shell { padding-bottom: 8px; background: #fff; }
+.seller-profile-banner { height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0 0 14px 14px; background: linear-gradient(120deg,#211f1a,#51432a 55%,#ffb300); background-position: center; background-size: cover; color: #ffffff88; font: 800 13px Manrope,sans-serif; letter-spacing: 5px; }
+.seller-profile-main { width: min(100%, 850px); margin: 0 auto; padding: 0 24px 28px; }
+.seller-profile-identity { display: flex; align-items: center; gap: 18px; min-height: 88px; margin-top: -38px; position: relative; }
+.seller-profile-identity .seller-profile-avatar { width: 112px; height: 112px; border: 4px solid #fff; box-shadow: 0 2px 8px #00000012; }
+.seller-profile-title { padding-top: 38px; min-width: 0; }
+.seller-profile-title h1 { margin: 0 0 5px; font: 800 27px/1.2 Manrope,sans-serif; letter-spacing: -.8px; }
+.seller-profile-title p { margin: 0; color: #888; font-size: 12px; }
+.seller-edit-button { margin-left: auto; white-space: nowrap; }
+.seller-profile-bio { margin: 19px 0 0 !important; max-width: 740px; color: #444 !important; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+.seller-contact-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.seller-contact-section h2 { margin: 0 0 10px; font: 800 14px Manrope,sans-serif; }
+.seller-contact-section .seller-public-contacts { margin-top: 0; }
+.seller-contact-section .seller-public-contacts strong { display: none; }
+.seller-inline-editor { display: grid; gap: 14px; margin-top: 22px; }
+.seller-inline-editor .settings-section { padding: 20px; }
+.seller-inline-editor .auth-submit { width: 100%; max-width: 220px; }
+.account-menu-wrap { gap: 14px; }
+.account-menu { position: relative; }
+.account-menu > summary { display: grid; width: 40px; height: 40px; place-items: center; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 50%; background: #fff0c2; color: #161616; cursor: pointer; font-weight: 800; list-style: none; }
+.account-menu > summary::-webkit-details-marker { display: none; }
+.account-menu > summary img { width: 100%; height: 100%; object-fit: cover; }
+.account-menu-popover { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; display: grid; min-width: 160px; padding: 7px; border: 1px solid #e8e8e8; border-radius: 11px; background: #fff; box-shadow: 0 12px 32px #00000012; }
+.account-menu-popover a, .account-menu-popover button { display: block; width: 100%; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: #333; text-align: left; font: 600 12px 'DM Sans',sans-serif; cursor: pointer; }
+.account-menu-popover a:hover, .account-menu-popover button:hover { background: #fff7e5; }
+.listing-seller-contact { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.listing-seller-contact strong { display: block; margin-bottom: 9px; font-size: 11px; }
+.listing-seller-contact > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.listing-seller-contact a { padding: 7px 10px; border: 1px solid #e7e7e7; border-radius: 7px; color: #333; font-size: 10px; font-weight: 700; }
+.listing-seller-contact a:hover { border-color: var(--accent); }
+@media (max-width: 620px) {
+  .seller-profile-banner { height: 155px; border-radius: 0 0 10px 10px; }
+  .seller-profile-main { padding: 0 16px 24px; }
+  .seller-profile-identity { align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: -30px; }
+  .seller-profile-identity .seller-profile-avatar { width: 84px; height: 84px; }
+  .seller-profile-title { padding-top: 30px; flex: 1; }
+  .seller-profile-title h1 { font-size: 21px; }
+  .seller-edit-button { margin: 8px 0 0 auto; }
+  .seller-inline-editor .settings-section { padding: 16px; }
+}
