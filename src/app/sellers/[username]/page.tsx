@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import SiteNavigation from "@/app/components/site-navigation";
 import { saveSellerProfile } from "../actions";
 import SellerProfileMedia from "./seller-profile-media";
 import { formatListingPrice } from "@/lib/format-listing-price";
@@ -53,7 +54,7 @@ export default async function PublicSellerPage({
 
   return (
     <main className="marketplace-page">
-      <header className="site-header"><div className="container header-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><nav className="nav"><Link href="/marketplace">Marketplace</Link><Link href="/#categories">Categories</Link></nav><AccountMenu /></div></header>
+      <header className="site-header"><div className="container header-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><SiteNavigation /><AccountMenu /></div></header>
       <section className="seller-profile-shell">
         <div className="container">
           <SellerProfileMedia kind="banner" imageUrl={bannerUrl} initial={profile.display_name.slice(0, 1).toUpperCase()} editable={isOwner} />
