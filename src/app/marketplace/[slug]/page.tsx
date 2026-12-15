@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import SavedListingButton from "@/app/components/saved-listing-button";
 
 type Listing = {
   id: string;
@@ -65,6 +66,11 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
 
   if (!data) notFound();
   const listing = data as unknown as Listing;
+  const { data: authData } = await supabase.auth.getClaims();
+  const userId = authData?.claims?.sub;
+  const { data: savedRow } = typeof userId === "string"
+    ? await supabase.from("saved_listings").select("listing_id").eq("user_id", userId).eq("listing_id", listing.id).maybeSingle()
+    : { data: null };
   const sellerLocation = [listing.profiles?.city || listing.city, listing.profiles?.state || listing.state]
     .filter(Boolean).join(", ");
   const paymentMethods = listing.accepted_payment_methods
@@ -111,7 +117,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
           </section>
 
           <aside className="listing-detail-sidebar">
-            <div className="listing-detail-price">{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div>
+            <div className="listing-detail-price-row"><div className="listing-detail-price">{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /></div>
             <div className="listing-detail-panel">
               <h2>Seller</h2>
               <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
