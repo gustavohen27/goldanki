@@ -1,24 +1,29 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { createListing } from "./actions";
 import ListingTypeFields from "./listing-type-fields";
 
 type Category = { id: string; name: string; slug: string };
-type ActionState = { error: string } | null;
+type ActionState = { error: string; paymentMethods?: string[]; showBitcoinWallet?: boolean } | null;
 const initialState: ActionState = null;
 
 export default function ListingCreateForm({ categories }: { categories: Category[] }) {
   const [state, formAction, pending] = useActionState(createListing, initialState);
-  const [currency, setCurrency] = useState("BRL");
+  const [currency, setCurrency] = useState("BTC");
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [city, setCity] = useState("");
   const [region, setRegion] = useState("");
   const [description, setDescription] = useState("");
-  const [paymentMethods, setPaymentMethods] = useState<string[]>(["pix"]);
+  const [paymentMethods, setPaymentMethods] = useState<string[]>(["bitcoin"]);
   const [showBitcoinWallet, setShowBitcoinWallet] = useState(false);
   const [condition, setCondition] = useState("new");
+
+  useEffect(() => {
+    if (state?.paymentMethods) setPaymentMethods(state.paymentMethods);
+    if (state?.showBitcoinWallet !== undefined) setShowBitcoinWallet(state.showBitcoinWallet);
+  }, [state]);
 
   function togglePayment(method: string, checked: boolean) {
     setPaymentMethods((current) => checked ? [...current, method] : current.filter((item) => item !== method));
