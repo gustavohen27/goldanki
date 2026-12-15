@@ -35,7 +35,8 @@ export default function AccountMenu() {
         return;
       }
       setSignedIn(true);
-      void Promise.resolve().then(() => loadProfile(session.user.id));
+      const userId = session.user.id;
+      void Promise.resolve().then(() => loadProfile(userId));
     });
     return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
