@@ -66,6 +66,16 @@ export async function saveSellerSettings(formData: FormData) {
     if (error) fail("Your profile was saved, but the Bitcoin wallet could not be updated.");
   }
 
+  if (bitcoinAddress) {
+    const { error } = await supabase.from("listing_bitcoin_wallets").update({
+      bitcoin_address: bitcoinAddress, updated_at: new Date().toISOString(),
+    }).eq("seller_id", sellerId);
+    if (error) fail("Your wallet was saved, but existing public listing addresses could not be synchronized.");
+  } else {
+    const { error } = await supabase.from("listing_bitcoin_wallets").delete().eq("seller_id", sellerId);
+    if (error) fail("Your wallet was cleared, but existing listing addresses could not be hidden.");
+  }
+
   const { error: privateError } = await supabase.from("seller_private_contacts").upsert({
     seller_id: sellerId,
     contact_whatsapp: whatsapp || null,
