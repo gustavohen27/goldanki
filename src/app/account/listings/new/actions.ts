@@ -17,7 +17,7 @@ export async function createListing(formData: FormData) {
   const categoryId = String(formData.get("category_id") ?? "");
   const rawPrice = String(formData.get("price") ?? "").trim();
   const paymentMethods = formData.getAll("payment_methods").map(String).filter((value) => allowedPayments.has(value));
-  const bitcoinAddress = String(formData.get("bitcoin_address") ?? "").trim();
+  const showBitcoinWallet = formData.get("show_bitcoin_wallet") === "on";
 
   if (title.length < 5 || title.length > 100) fail("The title must contain between 5 and 100 characters.");
   if (description.length < 20 || description.length > 10000) fail("The description must contain between 20 and 10,000 characters.");
@@ -34,8 +34,14 @@ export async function createListing(formData: FormData) {
   if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) fail("Choose a valid product condition.");
   if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) fail("Enter a valid non-negative price.");
   if (paymentMethods.length === 0) fail("Select at least one payment method.");
-  if (bitcoinAddress && (!paymentMethods.includes("bitcoin") || !/^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(bitcoinAddress))) {
-    fail("Enter a valid Bitcoin on-chain address and select Bitcoin as a payment method.");
+  if (showBitcoinWallet && !paymentMethods.includes("bitcoin")) {
+    fail("Select Bitcoin as a payment method to display your Bitcoin address.");
+  }
+  let bitcoinAddress: string | null = null;
+  if (showBitcoinWallet) {
+    const { data: wallet } = await supabase.from("seller_private_wallets").select("bitcoin_address").eq("seller_id", sellerId).maybeSingle();
+    if (!wallet?.bitcoin_address) fail("Add your Bitcoin receiving address in Seller settings before displaying it on a listing.");
+    bitcoinAddress = wallet.bitcoin_address;
   }
 
   const slugBase = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
