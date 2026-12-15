@@ -73,7 +73,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
       const callbackUrl = new URL("/auth/callback", window.location.origin);
       callbackUrl.searchParams.set("next", "/account");
 
-      if (isSignup) {
+      if (acceptedLegal) {
         callbackUrl.searchParams.set("legal_acceptance", TERMS_VERSION);
       }
 
@@ -171,19 +171,17 @@ export default function AuthForm({ mode }: AuthFormProps) {
           Password
           <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" />
         </label>
-        {isSignup && (
-          <label className="auth-legal-consent">
-            <input
-              type="checkbox"
-              required
-              checked={acceptedLegal}
-              onChange={(event) => setAcceptedLegal(event.target.checked)}
-            />
-            <span>
-              I agree to the <Link href="/terms" target="_blank">Terms and Conditions</Link> and <Link href="/privacy" target="_blank">Privacy Policy</Link>.
-            </span>
-          </label>
-        )}
+        <label className="auth-legal-consent">
+          <input
+            type="checkbox"
+            required={isSignup}
+            checked={acceptedLegal}
+            onChange={(event) => setAcceptedLegal(event.target.checked)}
+          />
+          <span>
+            I agree to the <Link href="/terms" target="_blank">Terms and Conditions</Link> and <Link href="/privacy" target="_blank">Privacy Policy</Link>.
+          </span>
+        </label>
         {message && <p className="auth-message" role="status">{message}</p>}
         {needsAcceptanceRetry ? (
           <button className="btn auth-submit" type="button" onClick={handleAcceptanceRetry} disabled={loading}>
