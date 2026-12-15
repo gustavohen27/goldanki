@@ -44,7 +44,8 @@ export async function saveSellerProfile(formData: FormData) {
   if (authError || typeof sellerId !== "string") redirect("/login");
 
   const displayName = String(formData.get("display_name") ?? "").trim();
-  const username = String(formData.get("username") ?? "").trim().toLowerCase();
+  const usernameInput = String(formData.get("username") ?? "").trim().toLowerCase();
+  const username = usernameInput || null;
   const bio = String(formData.get("bio") ?? "").trim();
   const city = String(formData.get("city") ?? "").trim();
   const state = String(formData.get("state") ?? "").trim();
@@ -55,7 +56,7 @@ export async function saveSellerProfile(formData: FormData) {
   const bitcoinAddress = String(formData.get("bitcoin_address") ?? "").trim();
 
   if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.");
-  if (!/^[a-z0-9_]{3,24}$/.test(username)) fail("Username must contain 3 to 24 lowercase letters, numbers, or underscores.");
+  if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.");
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
   if (bitcoinAddress && !/^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
@@ -127,5 +128,5 @@ export async function saveSellerProfile(formData: FormData) {
     if (listingError) fail("Your wallet was cleared, but listing addresses could not be hidden.");
   }
 
-  redirect("/sellers/" + username + "?saved=1");
+  redirect("/sellers/" + (username || sellerId) + "?saved=1");
 }
