@@ -913,3 +913,22 @@ button { cursor: pointer; }
   #how-it-works .cta { align-items: flex-start; flex-direction: column; }
   #how-it-works .cta > .btn { max-width: 100%; }
 }
+
+
+/* Stack the two hero labels together with matching angles */
+.hero-art .tag-one {
+  top: 42px;
+  right: 0;
+  transform: rotate(4deg);
+}
+.hero-art .tag-two {
+  top: 91px;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  transform: rotate(4deg);
+}
+@media (max-width: 600px) {
+  .hero-art .tag-one { top: 15px; right: -3px; }
+  .hero-art .tag-two { top: 64px; right: -3px; bottom: auto; left: auto; }
+}
