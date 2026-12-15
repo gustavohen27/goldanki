@@ -505,3 +505,16 @@ button { cursor: pointer; }
 .listing-detail-price-row .listing-detail-price { margin: 0; }
 .saved-listings-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .saved-listings-heading h1 { margin: 10px 0 0; font: 800 clamp(32px,5vw,48px)/1.05 Manrope,sans-serif; letter-spacing: -2px; }
+
+
+/* Listing location and marketplace location filters */
+.listing-location-fields { display: grid; gap: 12px; padding: 16px; border: 1px solid #ececec; border-radius: 10px; }
+.listing-location-fields h2 { margin: 0 0 5px; font-size: 15px; }
+.listing-location-fields .settings-location-grid { margin-top: 2px; }
+.marketplace-search input[name="city"], .marketplace-search input[name="state"] { flex: 0 1 150px; border-left: 1px solid #ededed; }
+@media (max-width: 700px) {
+  .marketplace-search { flex-wrap: wrap; }
+  .marketplace-search input { flex: 1 1 100%; }
+  .marketplace-search input[name="city"], .marketplace-search input[name="state"] { flex: 1 1 calc(50% - 8px); border-left: 0; border-top: 1px solid #ededed; }
+  .marketplace-search .btn { flex: 1 1 100%; }
+}
