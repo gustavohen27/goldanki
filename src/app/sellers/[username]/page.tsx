@@ -13,7 +13,7 @@ type Profile = {
   avatar_path: string | null; banner_path: string | null;
 };
 type Listing = { id: string; title: string; slug: string; kind: string; product_format: string | null; price: number | null; currency: string; categories: { name: string } | null; listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[] };
-type Contacts = { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null };
+type Contacts = { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null; bitcoin_address: string | null };
 
 export default async function PublicSellerPage({
   params, searchParams,
@@ -36,7 +36,7 @@ export default async function PublicSellerPage({
   const isOwner = typeof viewerId === "string" && viewerId === profile.id;
   const [{ data: listingsData }, { data: publicContacts }, { data: privateContacts }, { data: wallet }] = await Promise.all([
     supabase.from("listings").select("id, title, slug, kind, product_format, price, currency, categories(name), listing_images(storage_path, alt_text, sort_order)").eq("seller_id", profile.id).eq("status", "published").order("published_at", { ascending: false }),
-    supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", profile.id).maybeSingle(),
+    supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email, bitcoin_address").eq("seller_id", profile.id).maybeSingle(),
     isOwner ? supabase.from("seller_private_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
     isOwner ? supabase.from("seller_private_wallets").select("bitcoin_address").eq("seller_id", profile.id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
@@ -50,6 +50,7 @@ export default async function PublicSellerPage({
   const whatsapp = visible?.contact_whatsapp ?? null;
   const telegram = visible?.contact_telegram ?? null;
   const contactEmail = visible?.contact_email ?? null;
+  const publicBitcoinAddress = visible?.bitcoin_address ?? null;
   const editing = isOwner && queryParams.edit === "1";
 
   return (
@@ -92,23 +93,24 @@ export default async function PublicSellerPage({
                 </section>
                 <section className="settings-section">
                   <h2>Bitcoin receiving address</h2>
-                  <p className="settings-help">Private by default. It only appears on listings where you have enabled Bitcoin address display.</p>
+                  <p className="settings-help">Your Bitcoin address is private by default. You can choose to display it on your public seller profile. Listing visibility remains a separate setting.</p>
                   <label>Bitcoin on-chain address<input name="bitcoin_address" maxLength={90} defaultValue={savedWallet?.bitcoin_address ?? ""} placeholder="bc1... or 3..." /></label>
-                  <p className="listing-form-note">Never enter a recovery phrase, private key, or wallet password.</p>
+                  <label className="visibility-toggle"><input type="checkbox" name="show_bitcoin_publicly" defaultChecked={Boolean(publicBitcoinAddress)} /> Show Bitcoin address publicly on my profile</label>
+                  <p className="listing-form-note">Public Bitcoin addresses allow anyone to inspect their associated on-chain activity. Never enter a recovery phrase, private key, or wallet password.</p>
                 </section>
                 <button className="btn auth-submit" type="submit">Save profile</button>
               </form>
             ) : (
               <>
                 {profile.bio && <p className="seller-profile-bio">{profile.bio}</p>}
-                {(whatsapp || telegram || contactEmail) && <section className="seller-contact-section"><h2>Contact this seller</h2><div className="seller-public-contacts">{whatsapp && <a href={"https://wa.me/" + whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{telegram && <a href={"https://t.me/" + telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{contactEmail && <a href={"mailto:" + contactEmail}>Email</a>}</div></section>}
+                {(whatsapp || telegram || contactEmail || publicBitcoinAddress) && <section className="seller-contact-section"><h2>Contact this seller</h2><div className="seller-public-contacts">{whatsapp && <a href={"https://wa.me/" + whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{telegram && <a href={"https://t.me/" + telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{contactEmail && <a href={"mailto:" + contactEmail}>Email</a>}{publicBitcoinAddress && <div className="seller-public-bitcoin"><strong>Bitcoin</strong><code>{publicBitcoinAddress}</code></div>}</div></section>}
               </>
             )}
           </div>
         </div>
       </section>
       <section className="container marketplace-content"><div className="section-heading"><div><div className="eyebrow">Seller&apos;s offers</div><h2>Published listings</h2></div><span className="marketplace-result-count">{listings.length} listings</span></div>
-        {listings.length ? <div className="marketplace-grid">{listings.map(item => <article className="marketplace-card" key={item.id}><div className="marketplace-card-art">{item.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...item.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={item.title} /> : <span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span>}<small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2><Link href={"/marketplace/" + item.slug}>{item.title}</Link></h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : formatListingPrice(item.price, item.currency)}</strong><Link href={"/marketplace/" + item.slug}>View offer ↗</Link></div></div></article>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
+        {listings.length ? <div className="marketplace-grid">{listings.map(item => <Link className="marketplace-card seller-profile-listing-link" key={item.id} href={"/marketplace/" + item.slug}><div className="marketplace-card-art">{item.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...item.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={item.title} /> : <span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span>}<small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2>{item.title}</h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : formatListingPrice(item.price, item.currency)}</strong><span>View offer ↗</span></div></div></Link>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
       </section>
     </main>
   );
