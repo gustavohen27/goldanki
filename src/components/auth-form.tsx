@@ -1,0 +1,95 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+type AuthFormProps = {
+  mode: "login" | "signup";
+};
+
+export default function AuthForm({ mode }: AuthFormProps) {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const isSignup = mode === "signup";
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const supabase = createClient();
+
+      if (isSignup) {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { display_name: name.trim() },
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=/account`
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          router.push("/account");
+          router.refresh();
+        } else {
+          setMessage("Check your email to confirm your account before signing in.");
+        }
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        router.push("/account");
+        router.refresh();
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="auth-card">
+      <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+      <div className="eyebrow">{isSignup ? "Join the marketplace" : "Welcome back"}</div>
+      <h1>{isSignup ? "Create your account." : "Sign in."}</h1>
+      <p className="auth-intro">{isSignup ? "Create an account to start discovering and listing on Goldanki." : "Sign in to manage your Goldanki account and listings."}</p>
+
+      <form className="auth-form" onSubmit={handleSubmit}>
+        {isSignup && (
+          <label>
+            Display name
+            <input autoComplete="name" required minLength={2} maxLength={60} value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" />
+          </label>
+        )}
+        <label>
+          Email
+          <input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" />
+        </label>
+        {message && <p className="auth-message" role="status">{message}</p>}
+        <button className="btn auth-submit" type="submit" disabled={loading}>
+          {loading ? "Please wait..." : isSignup ? "Create account" : "Sign in"}
+        </button>
+      </form>
+
+      <p className="auth-switch">
+        {isSignup ? "Already have an account? " : "New to Goldanki? "}
+        <Link href={isSignup ? "/login" : "/signup"}>{isSignup ? "Sign in" : "Create an account"}</Link>
+      </p>
+      <Link className="auth-back" href="/">← Back to marketplace</Link>
+    </div>
+  );
+}
