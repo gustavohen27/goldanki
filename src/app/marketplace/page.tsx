@@ -20,6 +20,7 @@ type Listing = {
   created_at: string;
   categories: { name: string; slug: string } | null;
   profiles: { display_name: string; username: string | null } | null;
+  listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[];
 };
 
 const categories = [
@@ -49,7 +50,8 @@ export default async function MarketplacePage({
       id, title, slug, description, kind, product_format, condition,
       price, currency, is_price_negotiable, city, state, created_at,
       categories!inner(name, slug),
-      profiles!listings_seller_id_fkey(display_name, username)
+      profiles!listings_seller_id_fkey(display_name, username),
+      listing_images(storage_path, alt_text, sort_order)
     `)
     .eq("status", "published")
     .order("created_at", { ascending: false })
@@ -131,7 +133,7 @@ export default async function MarketplacePage({
               <article className="marketplace-card" key={listing.id}>
                 <SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} />
                 <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
-                  <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
+                  {listing.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={listing.title} /> : <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>}
                   <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
                 </Link>
                 <div className="marketplace-card-body">
