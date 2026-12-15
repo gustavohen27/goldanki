@@ -440,3 +440,38 @@ button { cursor: pointer; }
 .seller-photo-picker > div strong { font-size: 12px; }
 .seller-photo-picker > div small { color: #888; font-size: 10px; font-weight: 400; }
 .seller-photo-picker input { width: auto; max-width: 100%; margin-left: auto; font-size: 10px; }
+
+
+/* Refined inline seller profile editing and interactive media controls */
+.seller-profile-banner { position: relative; }
+.seller-media-form { position: relative; }
+.seller-media-banner { width: 100%; height: 220px; }
+.seller-media-avatar { width: 112px; height: 112px; flex: 0 0 auto; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 2px 8px #00000012; overflow: hidden; }
+.seller-media-avatar img, .seller-media-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.seller-media-banner { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0 0 14px 14px; background: linear-gradient(120deg,#211f1a,#51432a 55%,#ffb300); background-position: center; background-size: cover; color: #ffffff88; font: 800 13px Manrope,sans-serif; letter-spacing: 5px; }
+.seller-media-avatar .seller-media-placeholder { display: grid; width: 100%; height: 100%; place-items: center; background: #fff0c2; color: #161616; font: 800 30px Manrope,sans-serif; }
+.seller-media-edit { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffffbb; border-radius: 50%; background: #161616dd; color: white; font-size: 18px; cursor: pointer; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+.seller-media-form:hover .seller-media-edit, .seller-media-form:focus-within .seller-media-edit { opacity: 1; transform: translateY(0); }
+.seller-media-avatar .seller-media-edit { right: 1px; bottom: 1px; width: 32px; height: 32px; font-size: 15px; }
+.seller-media-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); border: 0; }
+.seller-inline-editor { gap: 22px; margin: 30px auto 0; max-width: 720px; }
+.seller-inline-editor .settings-section { gap: 18px; padding: 26px; }
+.seller-inline-editor .settings-section h2 { margin: 0 0 4px; padding-bottom: 13px; border-bottom: 1px solid #f0f0f0; line-height: 1.3; }
+.seller-inline-editor .settings-section > label:not(.visibility-toggle) { display: grid; gap: 9px; margin: 0; color: #333; font-size: 12px; font-weight: 700; }
+.seller-inline-editor input:not([type="checkbox"]), .seller-inline-editor textarea { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 12px 14px; border: 1px solid #e3e3e3; border-radius: 9px; background: #fff; color: #161616; font: 13px 'DM Sans',sans-serif; outline: none; }
+.seller-inline-editor textarea { min-height: 112px; resize: vertical; }
+.seller-inline-editor input:focus, .seller-inline-editor textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #ffb30022; }
+.seller-inline-editor .settings-help { margin: -5px 0 2px; line-height: 1.65; }
+.seller-inline-editor .settings-location-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.seller-inline-editor .visibility-toggle { display: flex; align-items: center; gap: 9px; margin: -7px 0 2px; color: #666; font-size: 11px; font-weight: 500; }
+.seller-inline-editor .visibility-toggle input { width: 16px; min-height: 16px; margin: 0; accent-color: var(--accent); }
+.seller-inline-editor .listing-form-note { padding: 11px 13px; border-radius: 8px; background: #fffaf0; }
+.seller-inline-editor .auth-submit { margin-top: 2px; min-height: 46px; }
+@media (max-width: 620px) {
+  .seller-media-banner { height: 155px; }
+  .seller-media-avatar { width: 84px; height: 84px; }
+  .seller-inline-editor { margin-top: 24px; }
+  .seller-inline-editor .settings-section { padding: 19px 16px; gap: 16px; }
+  .seller-inline-editor .settings-location-grid { grid-template-columns: 1fr; }
+  .seller-media-edit { opacity: 1; transform: none; }
+}
