@@ -71,7 +71,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   const { data: savedRow } = typeof userId === "string"
     ? await supabase.from("saved_listings").select("listing_id").eq("user_id", userId).eq("listing_id", listing.id).maybeSingle()
     : { data: null };
-  const sellerLocation = [listing.profiles?.city || listing.city, listing.profiles?.state || listing.state]
+  const sellerLocation = [listing.city || listing.profiles?.city, listing.state || listing.profiles?.state]
     .filter(Boolean).join(", ");
   const paymentMethods = listing.accepted_payment_methods
     .map((method) => paymentLabels[method] ?? method)
