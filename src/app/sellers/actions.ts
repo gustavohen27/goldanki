@@ -54,12 +54,14 @@ export async function saveSellerProfile(formData: FormData) {
   const telegram = String(formData.get("contact_telegram") ?? "").trim();
   const email = String(formData.get("contact_email") ?? "").trim();
   const bitcoinAddress = String(formData.get("bitcoin_address") ?? "").trim();
+  const showBitcoinPublicly = formData.get("show_bitcoin_publicly") === "on";
 
   if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.");
   if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.");
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
   if (bitcoinAddress && !/^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
+  if (showBitcoinPublicly && !bitcoinAddress) fail("Add a Bitcoin receiving address before making it public.");
 
   const uploadImage = async (field: string, objectName: string, label: string) => {
     const file = formData.get(field);
@@ -102,9 +104,10 @@ export async function saveSellerProfile(formData: FormData) {
     contact_whatsapp: formData.get("show_whatsapp") === "on" ? whatsapp || null : null,
     contact_telegram: formData.get("show_telegram") === "on" ? telegram || null : null,
     contact_email: formData.get("show_email") === "on" ? email || null : null,
+    bitcoin_address: showBitcoinPublicly ? bitcoinAddress : null,
     updated_at: new Date().toISOString(),
   };
-  if (publicContacts.contact_whatsapp || publicContacts.contact_telegram || publicContacts.contact_email) {
+  if (publicContacts.contact_whatsapp || publicContacts.contact_telegram || publicContacts.contact_email || publicContacts.bitcoin_address) {
     const { error } = await supabase.from("seller_public_contacts").upsert(publicContacts, { onConflict: "seller_id" });
     if (error) fail("Your profile was saved, but public contact settings could not be updated.");
   } else {
@@ -117,15 +120,9 @@ export async function saveSellerProfile(formData: FormData) {
       seller_id: sellerId, bitcoin_address: bitcoinAddress, updated_at: new Date().toISOString(),
     }, { onConflict: "seller_id" });
     if (error) fail("Your profile was saved, but the Bitcoin wallet could not be saved.");
-    const { error: listingError } = await supabase.from("listing_bitcoin_wallets").update({
-      bitcoin_address: bitcoinAddress, updated_at: new Date().toISOString(),
-    }).eq("seller_id", sellerId);
-    if (listingError) fail("Your wallet was saved, but listing addresses could not be synchronized.");
   } else {
     const { error } = await supabase.from("seller_private_wallets").delete().eq("seller_id", sellerId);
     if (error) fail("Your profile was saved, but the Bitcoin wallet could not be updated.");
-    const { error: listingError } = await supabase.from("listing_bitcoin_wallets").delete().eq("seller_id", sellerId);
-    if (listingError) fail("Your wallet was cleared, but listing addresses could not be hidden.");
   }
 
   redirect("/sellers/" + (username || sellerId) + "?saved=1");
