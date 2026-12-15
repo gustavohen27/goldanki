@@ -54,7 +54,11 @@ export default function ListingCreateForm({
   function selectImages(files: File[]) {
     const remaining = Math.max(0, 5 - imageItems.length);
     const accepted = files.slice(0, remaining);
-    const combined = [...selectedImageFiles.current, ...accepted].slice(0, remaining);
+    selectedImageFiles.current.forEach((file) => {
+      const oldPreview = imageItems.find((item) => item.file === file);
+      if (oldPreview) URL.revokeObjectURL(oldPreview.src);
+    });
+    const combined = [...selectedImageFiles.current, ...accepted];
     const transfer = new DataTransfer();
     combined.forEach((file) => transfer.items.add(file));
     if (imageInputRef.current) imageInputRef.current.files = transfer.files;
