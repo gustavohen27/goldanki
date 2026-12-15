@@ -11,6 +11,12 @@ export async function deleteListing(formData: FormData) {
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
 
+  const { data: images } = await supabase.from("listing_images").select("storage_path").eq("listing_id", listingId).eq("seller_id", sellerId);
+  const imagePaths = (images ?? []).map((image) => image.storage_path);
+  if (imagePaths.length) {
+    const { error: storageError } = await supabase.storage.from("listing-images").remove(imagePaths);
+    if (storageError) redirect("/account?error=" + encodeURIComponent("We could not remove the listing photos. Please try again."));
+  }
   const { error } = await supabase.from("listings").delete().eq("id", listingId).eq("seller_id", sellerId);
   if (error) redirect("/account?error=" + encodeURIComponent("We couldn't remove this listing. Please try again."));
   redirect("/account?deleted=1");
