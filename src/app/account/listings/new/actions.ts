@@ -40,14 +40,14 @@ export async function createListing(formData: FormData) {
 
   const slugBase = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
   const slug = (slugBase || "listing") + "-" + crypto.randomUUID().slice(0, 8);
-  const { error } = await supabase.from("listings").insert({
+  const { data: insertedListing, error } = await supabase.from("listings").insert({
     seller_id: sellerId, category_id: categoryId, title, slug, description, kind,
     product_format: kind === "product" ? productFormat : null,
     condition,
     price: rawPrice ? Number(rawPrice) : null, currency: "BRL",
     is_price_negotiable: !rawPrice, accepted_payment_methods: paymentMethods,
     status: "published", published_at: new Date().toISOString(),
-  });
+  }).select("id").single();
 
   if (error) {
     if (error.message.includes("five active listings")) fail("You have reached the limit of five active listings. Pause or remove one before publishing another.");
@@ -55,9 +55,8 @@ export async function createListing(formData: FormData) {
   }
 
   if (bitcoinAddress) {
-    const { data: createdListing } = await supabase.from("listings").select("id").eq("slug", slug).eq("seller_id", sellerId).single();
     const { error: walletError } = await supabase.from("listing_bitcoin_wallets").insert({
-      listing_id: createdListing!.id,
+      listing_id: insertedListing.id,
       seller_id: sellerId,
       bitcoin_address: bitcoinAddress,
     });
