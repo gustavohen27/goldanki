@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 const allowedPayments = new Set(["bitcoin", "pix", "bank_transfer", "cash", "other"]);
-function fail(message: string): never { redirect("/account/listings/new?error=" + encodeURIComponent(message)); }
+type ListingActionState = { error: string } | null;
+function fail(message: string): ListingActionState { return { error: message }; }
 
-export async function createListing(formData: FormData) {
+export async function createListing(_previousState: ListingActionState, formData: FormData): Promise<ListingActionState> {
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
   const sellerId = authData?.claims?.sub;
@@ -21,12 +22,12 @@ export async function createListing(formData: FormData) {
   const city = String(formData.get("city") ?? "").trim();
   const state = String(formData.get("state") ?? "").trim();
 
-  if (city.length > 80 || state.length > 80) fail("City and state must contain no more than 80 characters each.");
-  if (title.length < 5 || title.length > 100) fail("The title must contain between 5 and 100 characters.");
-  if (description.length < 20 || description.length > 10000) fail("The description must contain between 20 and 10,000 characters.");
-  if (!categoryId) fail("Choose a category.");
+  if (city.length > 80 || state.length > 80) return fail("City and state must contain no more than 80 characters each.");
+  if (title.length < 5 || title.length > 100) return fail("The title must contain between 5 and 100 characters.");
+  if (description.length < 20 || description.length > 10000) return fail("The description must contain between 20 and 10,000 characters.");
+  if (!categoryId) return fail("Choose a category.");
   const { data: category } = await supabase.from("categories").select("slug").eq("id", categoryId).eq("is_active", true).maybeSingle();
-  if (!category) fail("Choose a valid category.");
+  if (!category) return fail("Choose a valid category.");
   const kind = category.slug === "services" ? "service" : "product";
   const productFormat = category.slug === "digital-products" ? "digital" : "physical";
   const condition = kind === "service"
@@ -34,16 +35,16 @@ export async function createListing(formData: FormData) {
     : productFormat === "digital"
       ? "new"
       : String(formData.get("condition") ?? "new");
-  if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) fail("Choose a valid product condition.");
-  if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) fail("Enter a valid non-negative price.");
-  if (paymentMethods.length === 0) fail("Select at least one payment method.");
+  if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) return fail("Choose a valid product condition.");
+  if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) return fail("Enter a valid non-negative price.");
+  if (paymentMethods.length === 0) return fail("Select at least one payment method.");
   if (showBitcoinWallet && !paymentMethods.includes("bitcoin")) {
-    fail("Select Bitcoin as a payment method to display your Bitcoin address.");
+    return fail("Select Bitcoin as a payment method to display your Bitcoin address.");
   }
   let bitcoinAddress: string | null = null;
   if (showBitcoinWallet) {
     const { data: wallet } = await supabase.from("seller_private_wallets").select("bitcoin_address").eq("seller_id", sellerId).maybeSingle();
-    if (!wallet?.bitcoin_address) fail("Add your Bitcoin receiving address in Seller settings before displaying it on a listing.");
+    if (!wallet?.bitcoin_address) return fail("Add your Bitcoin receiving address in Seller settings before displaying it on a listing.");
     bitcoinAddress = wallet.bitcoin_address;
   }
 
@@ -60,10 +61,10 @@ export async function createListing(formData: FormData) {
   }).select("id").single();
 
   if (error) {
-    if (error.message.includes("five active listings")) fail("You have reached the limit of five active listings. Pause or remove one before publishing another.");
-    fail("We couldn't publish this listing. Please check the information and try again.");
+    if (error.message.includes("five active listings")) return fail("You have reached the limit of five active listings. Pause or remove one before publishing another.");
+    return fail("We couldn't publish this listing. Please check the information and try again.");
   }
-  if (!insertedListing) fail("We couldn't confirm the new listing. Please try again.");
+  if (!insertedListing) return fail("We couldn't confirm the new listing. Please try again.");
 
   if (bitcoinAddress) {
     const { error: walletError } = await supabase.from("listing_bitcoin_wallets").insert({
@@ -73,7 +74,7 @@ export async function createListing(formData: FormData) {
     });
     if (walletError) {
       await supabase.from("listings").delete().eq("slug", slug).eq("seller_id", sellerId);
-      fail("The listing could not be published because the Bitcoin address was not accepted. Check the address and try again.");
+      return fail("The listing could not be published because the Bitcoin address was not accepted. Check the address and try again.");
     }
   }
   redirect("/account?created=1");
