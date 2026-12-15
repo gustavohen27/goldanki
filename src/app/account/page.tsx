@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import ListingActions from "@/app/components/listing-actions";
+import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Listing = { id: string; slug: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
 
@@ -43,7 +44,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <section className="dashboard-listings">
           <div className="dashboard-section-heading"><div><div className="eyebrow">Your offers</div><h2>Listings</h2></div></div>
           {listings.length === 0 ? <div className="dashboard-empty"><div className="dashboard-empty-icon">◈</div><h3>Your first listing starts here.</h3><p>Show people what you sell or the services you offer.</p><Link className="btn" href="/account/listings/new">Create your first listing</Link></div> : (
-            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: listing.currency }).format(listing.price)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
+            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : formatListingPrice(listing.price, listing.currency)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
           )}
         </section>
         <Link className="auth-back" href="/">← Back to marketplace</Link>
