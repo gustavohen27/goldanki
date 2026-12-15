@@ -45,7 +45,7 @@ const paymentLabels: Record<string, string> = {
   other: "Other",
 };
 
-export default async function ListingDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ reported?: string; report_error?: string }> }) {
+export default async function ListingDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ reported?: string; report_error?: string; updated?: string; edit_error?: string }> }) {
   const [{ slug }, queryParams] = await Promise.all([params, searchParams]);
   const supabase = await createClient();
   const { data } = await supabase
@@ -136,6 +136,9 @@ export default async function ListingDetailPage({ params, searchParams }: { para
               <p>Use the seller&apos;s public profile for available contact options. Goldanki does not process or hold payments.</p>
             </div>
             <div className="listing-report-section">
+              {queryParams.updated === "1" && <p className="dashboard-alert success">Your listing has been updated.</p>}
+              {queryParams.edit_error === "wallet" && <p className="dashboard-alert">We could not update the Bitcoin address for this listing. Please try again.</p>}
+
               {queryParams.reported === "1" && <p className="dashboard-alert success">Thank you. Your report has been submitted for review.</p>}
               {queryParams.report_error === "duplicate" && <p className="dashboard-alert">You have already reported this listing.</p>}
               {queryParams.report_error === "unavailable" && <p className="dashboard-alert">This listing cannot be reported.</p>}
