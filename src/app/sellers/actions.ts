@@ -7,6 +7,16 @@ function fail(message: string): never {
   redirect("/account?profile_error=" + encodeURIComponent(message));
 }
 
+async function hasValidImageSignature(file: File): Promise<boolean> {
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (file.type === "image/jpeg") return bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+  if (file.type === "image/png") return bytes.slice(0, 8).join(",") === "137,80,78,71,13,10,26,10";
+  if (file.type === "image/webp") {
+    return String.fromCharCode(...bytes.slice(0, 4)) === "RIFF"
+      && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  }
+  return false;
+}
 
 export async function updateSellerMedia(formData: FormData) {
   const supabase = await createClient();
@@ -19,8 +29,9 @@ export async function updateSellerMedia(formData: FormData) {
   if ((kind !== "avatar" && kind !== "banner") || !(file instanceof File) || file.size === 0) {
     redirect("/account?profile_error=" + encodeURIComponent("Choose a valid profile image."));
   }
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
-    redirect("/account?profile_error=" + encodeURIComponent("Images must be JPG, PNG, or WebP and no larger than 2 MB."));
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
+    || !(await hasValidImageSignature(file))) {
+    redirect("/account?profile_error=" + encodeURIComponent("Images must be valid JPG, PNG, or WebP files and no larger than 2 MB."));
   }
 
   const objectPath = sellerId + "/" + kind;
@@ -66,8 +77,9 @@ export async function saveSellerProfile(formData: FormData) {
   const uploadImage = async (field: string, objectName: string, label: string) => {
     const file = formData.get(field);
     if (!(file instanceof File) || file.size === 0) return null;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
-      fail(label + " must be JPG, PNG, or WebP and no larger than 2 MB.");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
+      || !(await hasValidImageSignature(file))) {
+      fail(label + " must be a valid JPG, PNG, or WebP file and no larger than 2 MB.");
     }
     const { error } = await supabase.storage.from("seller-avatars").upload(
       sellerId + "/" + objectName, file,
