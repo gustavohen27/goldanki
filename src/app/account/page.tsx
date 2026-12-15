@@ -5,7 +5,7 @@ import AccountMenu from "@/app/components/account-menu";
 
 type Listing = { id: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; profile_error?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
@@ -13,8 +13,11 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   const userId = authData.claims.sub;
   const email = typeof authData.claims.email === "string" ? authData.claims.email : "Account";
-  const [{ data: listingsData }, { data: sellerProfile }] = await Promise.all([supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false });
-  const listings = (data ?? []) as Listing[];
+  const [{ data: listingsData }, { data: sellerProfile }] = await Promise.all([
+    supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false }),
+    supabase.from("profiles").select("username").eq("id", userId).maybeSingle(),
+  ]);
+  const listings = (listingsData ?? []) as Listing[];
   const activeCount = listings.filter((listing) => listing.status === "published").length;
 
   return (
@@ -30,6 +33,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
         {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}
         {params.error && <p className="dashboard-alert">{params.error}</p>}
+        {params.profile_error && <p className="dashboard-alert">{params.profile_error}</p>}
         <div className="dashboard-stats">
           <div className="dashboard-stat"><span>Active listings</span><strong>{activeCount} <small>/ 5</small></strong></div>
           <div className="dashboard-stat"><span>Total listings</span><strong>{listings.length}</strong></div>
