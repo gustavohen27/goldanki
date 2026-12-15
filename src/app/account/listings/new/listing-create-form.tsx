@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { createListing } from "./actions";
 import { updateListing } from "../[id]/edit/actions";
 import ListingTypeFields from "./listing-type-fields";
