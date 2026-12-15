@@ -51,15 +51,16 @@ export default function ListingCreateForm({ categories }: { categories: Category
           const transfer = new DataTransfer();
           combined.forEach((file) => transfer.items.add(file));
           if (imageInputRef.current) imageInputRef.current.files = transfer.files;
+          selectedImageFiles.current = combined;
           imagePreviews.forEach((url) => URL.revokeObjectURL(url));
           setImagePreviews(combined.map((file) => URL.createObjectURL(file)));
-          event.target.value = "";
         }} />
         <div className="listing-image-picker-grid">
           {imagePreviews.map((url, index) => <div className="listing-image-picker-tile" key={url}><img src={url} alt={"Selected listing photo " + (index + 1)} /><button type="button" aria-label={"Remove photo " + (index + 1)} onClick={() => {
             const files = Array.from(imageInputRef.current?.files ?? []).filter((_, fileIndex) => fileIndex !== index);
             const transfer = new DataTransfer(); files.forEach((file) => transfer.items.add(file));
             if (imageInputRef.current) imageInputRef.current.files = transfer.files;
+            selectedImageFiles.current = files;
             URL.revokeObjectURL(url); setImagePreviews(files.map((file) => URL.createObjectURL(file)));
           }}>×</button></div>)}
           {imagePreviews.length < 5 && <button className="listing-image-add-tile" type="button" onClick={() => imageInputRef.current?.click()} aria-label="Add listing photos"><span>+</span></button>}
