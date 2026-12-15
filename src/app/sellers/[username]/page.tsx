@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import { saveSellerProfile } from "../actions";
+import SellerProfileMedia from "./seller-profile-media";
 
 type Profile = {
   id: string; display_name: string; username: string; bio: string | null;
@@ -51,24 +52,18 @@ export default async function PublicSellerPage({
       <header className="site-header"><div className="container header-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><nav className="nav"><Link href="/marketplace">Marketplace</Link><Link href="/#categories">Categories</Link></nav><AccountMenu /></div></header>
       <section className="seller-profile-shell">
         <div className="container">
-          <div className="seller-profile-banner" style={bannerUrl ? { backgroundImage: "url(" + bannerUrl + ")" } : undefined}>
-            {!bannerUrl && <span>GOLDANKI</span>}
-          </div>
+          <SellerProfileMedia kind="banner" imageUrl={bannerUrl} initial={profile.display_name.slice(0, 1).toUpperCase()} editable={isOwner} />
           <div className="seller-profile-main">
             <div className="seller-profile-identity">
-              {avatarUrl ? <img className="seller-profile-avatar" src={avatarUrl} alt="" /> : <div className="seller-profile-avatar seller-profile-avatar-placeholder">{profile.display_name.slice(0, 1).toUpperCase()}</div>}
+              <SellerProfileMedia kind="avatar" imageUrl={avatarUrl} initial={profile.display_name.slice(0, 1).toUpperCase()} editable={isOwner} />
               <div className="seller-profile-title"><h1>{profile.display_name}</h1><p>@{profile.username}{location ? " · " + location : ""}</p></div>
               {isOwner && <Link className="btn btn-outline seller-edit-button" href={editing ? "/sellers/" + profile.username : "/sellers/" + profile.username + "?edit=1"}>{editing ? "Close editor" : "Edit profile"}</Link>}
             </div>
             {queryParams.saved === "1" && <p className="dashboard-alert success">Your profile has been saved.</p>}
+            {queryParams.image_saved === "1" && <p className="dashboard-alert success">Your profile image has been updated.</p>}
             {queryParams.error && isOwner && <p className="dashboard-alert">{queryParams.error}</p>}
             {editing ? (
               <form action={saveSellerProfile} className="seller-inline-editor">
-                <section className="settings-section">
-                  <h2>Profile appearance</h2>
-                  <label className="seller-photo-picker">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{profile.display_name.slice(0, 1).toUpperCase()}</span>}<div><strong>Change profile photo</strong><small>Click the photo to choose a new image · JPG, PNG, or WebP · maximum 2 MB</small></div><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                  <label>Profile banner <small>JPG, PNG, or WebP · maximum 2 MB</small><input name="banner" type="file" accept="image/jpeg,image/png,image/webp" /></label>
-                </section>
                 <section className="settings-section">
                   <h2>About you</h2>
                   <label>Display name<input name="display_name" required minLength={2} maxLength={60} defaultValue={profile.display_name} /></label>
