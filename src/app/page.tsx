@@ -98,7 +98,7 @@ export default function Home() {
             <div className="trust-item"><div className="trust-icon">₿</div><div><strong>Payment freedom</strong><span>Choose a method agreed with the seller.</span></div></div>
             <div className="trust-item"><div className="trust-icon">◎</div><div><strong>Your deal, your choice</strong><span>Buy and sell peer-to-peer.</span></div></div>
           </div>
-          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div><Link className="btn" href="/signup">Start selling <span aria-hidden="true">↗</span></Link></div>
+          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div></div>
         </div>
       </section>
 
