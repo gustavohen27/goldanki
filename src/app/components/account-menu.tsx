@@ -45,7 +45,7 @@ export default function AccountMenu() {
     ? createClient().storage.from("seller-avatars").getPublicUrl(profile.avatar_path).data.publicUrl
     : null;
   if (!loaded) {
-    return <div className="header-actions"><Link className="btn" href="/signup">Get started</Link></div>;
+    return <div className="header-actions account-menu-loading" aria-hidden="true" />;
   }
   if (!signedIn) {
     return <div className="header-actions"><Link className="text-link" href="/login">Sign in</Link><Link className="btn" href="/signup">Get started</Link></div>;
