@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import AccountMenu from "@/app/components/account-menu";
 
 type Listing = {
   id: string;
@@ -25,6 +26,7 @@ type Listing = {
     city: string | null;
     state: string | null;
     country: string;
+    id: string;
   } | null;
 };
 
@@ -55,7 +57,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
       currency, is_price_negotiable, accepted_payment_methods,
       city, state, country, created_at,
       categories(name, slug),
-      profiles!listings_seller_id_fkey(display_name, username, bio, city, state, country)
+      profiles!listings_seller_id_fkey(id, display_name, username, bio, city, state, country)
     `)
     .eq("slug", slug)
     .eq("status", "published")
@@ -68,9 +70,12 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   const paymentMethods = listing.accepted_payment_methods
     .map((method) => paymentLabels[method] ?? method)
     .join(", ");
-  const { data: wallet } = listing.accepted_payment_methods.includes("bitcoin")
+  const [{ data: wallet }, { data: contacts }] = await Promise.all([listing.accepted_payment_methods.includes("bitcoin")
     ? await supabase.from("listing_bitcoin_wallets").select("bitcoin_address").eq("listing_id", listing.id).maybeSingle()
-    : { data: null };
+    : Promise.resolve({ data: null }),
+    listing.profiles?.id ? supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", listing.profiles.id).maybeSingle() : Promise.resolve({ data: null }),
+  ]);
+  const publicContacts = contacts as { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null } | null;
 
   return (
     <main className="listing-detail-page">
@@ -113,7 +118,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             <div className="listing-detail-panel">
               <h2>Seller</h2>
               <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
-              {listing.profiles?.username && <p><Link href={"/sellers/" + listing.profiles.username}>View public seller profile ↗</Link></p>}
+              {listing.profiles?.username && <p><Link href={"/sellers/" + listing.profiles.username}>View public seller profile ↗</Link></p>}\n              {(publicContacts?.contact_whatsapp || publicContacts?.contact_telegram || publicContacts?.contact_email) && <div className="listing-seller-contact"><strong>Contact</strong><div>{publicContacts.contact_whatsapp && <a href={"https://wa.me/" + publicContacts.contact_whatsapp.replace(/\\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{publicContacts.contact_telegram && <a href={"https://t.me/" + publicContacts.contact_telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{publicContacts.contact_email && <a href={"mailto:" + publicContacts.contact_email}>Email</a>}</div></div>}
               {sellerLocation && <p>{sellerLocation}</p>}
               {listing.profiles?.bio && <p className="listing-seller-bio">{listing.profiles.bio}</p>}
             </div>
