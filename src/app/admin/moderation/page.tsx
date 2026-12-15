@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isModerator } from "@/lib/moderation";
 import AccountMenu from "@/app/components/account-menu";
+import SiteNavigation from "@/app/components/site-navigation";
 import { removeReportedListing, updateReportStatus } from "./actions";
 import ConfirmRemoveListingButton from "./confirm-remove-listing-button";
 
@@ -64,7 +65,7 @@ export default async function ModerationPage({
   return (
     <main className="account-page account-page-wide">
       <div className="account-dashboard">
-        <header className="dashboard-header">
+        <header className="dashboard-header"><SiteNavigation />
           <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
           <AccountMenu />
         </header>
