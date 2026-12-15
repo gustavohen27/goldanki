@@ -7,6 +7,7 @@ import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Listing = {
   id: string;
+  seller_id: string;
   title: string;
   slug: string;
   description: string;
