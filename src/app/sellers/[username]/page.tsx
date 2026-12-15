@@ -62,7 +62,7 @@ export default async function PublicSellerPage({
             <div className="seller-profile-identity">
               <SellerProfileMedia kind="avatar" imageUrl={avatarUrl} initial={profile.display_name.slice(0, 1).toUpperCase()} editable={isOwner} />
               <div className="seller-profile-title"><h1>{profile.display_name}</h1><p>@{profile.username}{location ? " · " + location : ""}</p></div>
-              {isOwner && <Link className="btn btn-outline seller-edit-button" href={editing ? "/sellers/" + profile.username : "/sellers/" + profile.username + "?edit=1"}>{editing ? "Close editor" : "Edit profile"}</Link>}
+              {isOwner && <Link className="btn btn-outline seller-edit-button" href={editing ? "/sellers/" + profileIdentifier : "/sellers/" + profileIdentifier + "?edit=1"}>{editing ? "Close editor" : "Edit profile"}</Link>}
             </div>
             {queryParams.saved === "1" && <p className="dashboard-alert success">Your profile has been saved.</p>}
             {queryParams.image_saved === "1" && <p className="dashboard-alert success">Your profile image has been updated.</p>}
