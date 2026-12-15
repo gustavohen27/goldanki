@@ -68,6 +68,9 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   const paymentMethods = listing.accepted_payment_methods
     .map((method) => paymentLabels[method] ?? method)
     .join(", ");
+  const { data: wallet } = listing.accepted_payment_methods.includes("bitcoin")
+    ? await supabase.from("listing_bitcoin_wallets").select("bitcoin_address").eq("listing_id", listing.id).maybeSingle()
+    : { data: null };
 
   return (
     <main className="listing-detail-page">
@@ -110,16 +113,18 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             <div className="listing-detail-panel">
               <h2>Seller</h2>
               <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
+              {listing.profiles?.username && <p><Link href={"/sellers/" + listing.profiles.username}>View public seller profile ↗</Link></p>}
               {sellerLocation && <p>{sellerLocation}</p>}
               {listing.profiles?.bio && <p className="listing-seller-bio">{listing.profiles.bio}</p>}
             </div>
             <div className="listing-detail-panel">
               <h2>Payment methods</h2>
               <p>{paymentMethods || "Discuss directly with the seller."}</p>
+              {wallet?.bitcoin_address && <div className="bitcoin-wallet-box"><strong>Bitcoin on-chain address</strong><code>{wallet.bitcoin_address}</code><p>Verify the address carefully before sending. Payment is arranged directly with the seller.</p></div>}
             </div>
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
-              <p>Contact details will be available when the seller profile contact options are set up. Goldanki does not process or hold payments.</p>
+              <p>Use the seller's public profile for available contact options. Goldanki does not process or hold payments.</p>
             </div>
           </aside>
         </div>
