@@ -22,7 +22,7 @@ type Listing = {
   state: string | null;
   created_at: string;
   categories: { name: string; slug: string } | null;
-  profiles: { display_name: string; username: string | null } | null;
+  profiles: { id: string; display_name: string; username: string | null } | null;
   listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[];
 };
 
@@ -53,7 +53,7 @@ export default async function MarketplacePage({
       id, seller_id, title, slug, description, kind, product_format, condition,
       price, currency, is_price_negotiable, city, state, created_at,
       categories!inner(name, slug),
-      profiles!listings_seller_id_fkey(display_name, username),
+      profiles!listings_seller_id_fkey(id, display_name, username),
       listing_images(storage_path, alt_text, sort_order)
     `)
     .eq("status", "published")
@@ -141,7 +141,7 @@ export default async function MarketplacePage({
                     {listing.kind === "product" && listing.product_format === "physical" && <span>{listing.condition === "used" ? "Used" : "New"}</span>}
                   </div>
                   <h2><Link href={`/marketplace/${listing.slug}`}>{listing.title}</Link></h2>
-                  <p className="marketplace-card-seller">By {listing.profiles?.username ? <Link href={"/sellers/" + listing.profiles.username}>{listing.profiles.display_name || "Goldanki seller"}</Link> : listing.profiles?.display_name || "Goldanki seller"}</p>
+                  <p className="marketplace-card-seller">By <Link href={"/sellers/" + (listing.profiles?.username || listing.profiles?.id || listing.seller_id)}>{listing.profiles?.display_name || "Goldanki seller"}</Link></p>
                   {(listing.city || listing.state) && <p className="marketplace-card-location">⌖ {[listing.city, listing.state].filter(Boolean).join(", ")}</p> }
                   <div className="marketplace-card-bottom">
                     <strong>{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
