@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 const categories = [
   { icon: "◈", title: "Digital products", count: "Creative files, guides & more" },
@@ -34,11 +35,11 @@ export default function Home() {
     <main>
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#" aria-label="Goldanki home"><span className="brand-mark">₿</span>goldanki</a>
+          <Link className="brand" href="#" aria-label="Goldanki home"><span className="brand-mark">₿</span>goldanki</Link>
           <nav className="nav" aria-label="Main navigation">
-            <a href="/#categories">Categories</a><a href="/marketplace">Marketplace</a><a href="/#how-it-works">How it works</a>
+            <Link href="/#categories">Categories</Link><Link href="/marketplace">Marketplace</Link><Link href="/#how-it-works">How it works</Link>
           </nav>
-          <div className="header-actions"><a className="text-link" href="/login">Sign in</a><a className="btn" href="/signup">Get started</a></div>
+          <div className="header-actions"><Link className="text-link" href="/login">Sign in</Link><Link className="btn" href="/signup">Get started</Link></div>
         </div>
       </header>
 
@@ -49,7 +50,7 @@ export default function Home() {
               <div className="eyebrow">A marketplace without borders</div>
               <h1>Buy freely.<br /><span>Sell your way.</span></h1>
               <p className="hero-copy">Discover unique products, digital creations and services. Connect directly with people and make every deal your own.</p>
-              <div className="hero-buttons"><a className="btn" href="#marketplace">Explore marketplace <span aria-hidden="true">↗</span></a><a className="text-link" href="#how-it-works">How it works →</a></div>
+              <div className="hero-buttons"><Link className="btn" href="#marketplace">Explore marketplace <span aria-hidden="true">↗</span></Link><Link className="text-link" href="#how-it-works">How it works →</Link></div>
               <div className="hero-note">A new way to buy and sell.</div>
             </div>
             <div className="hero-art" aria-label="Illustration of a marketplace product card">
@@ -69,16 +70,16 @@ export default function Home() {
 
       <section className="section" id="categories">
         <div className="container">
-          <div className="section-heading"><div><div className="eyebrow">Explore your interests</div><h2>One place. Many possibilities.</h2><p>Find what you need, or share what you create.</p></div><a className="view-all" href="/marketplace">Browse all offers ↗</a></div>
+          <div className="section-heading"><div><div className="eyebrow">Explore your interests</div><h2>One place. Many possibilities.</h2><p>Find what you need, or share what you create.</p></div><Link className="view-all" href="/marketplace">Browse all offers ↗</Link></div>
           <div className="category-grid">
-            {categories.map((category) => <a className="category-card" href="#marketplace" key={category.title} onClick={() => setActiveCategory(category.title === "Digital products" || category.title === "Physical goods" || category.title === "Services" ? category.title : "All")}><div className="category-icon">{category.icon}</div><strong>{category.title}</strong><span>{category.count}</span></a>)}
+            {categories.map((category) => <Link className="category-card" href="#marketplace" key={category.title} onClick={() => setActiveCategory(category.title === "Digital products" || category.title === "Physical goods" || category.title === "Services" ? category.title : "All")}><div className="category-icon">{category.icon}</div><strong>{category.title}</strong><span>{category.count}</span></Link>)}
           </div>
         </div>
       </section>
 
       <section className="section section-soft" id="marketplace">
         <div className="container">
-          <div className="section-heading"><div><div className="eyebrow">The marketplace</div><h2>Discover something good.</h2><p>A small preview of what you can find on Goldanki.</p></div><a className="view-all" href="/marketplace">See all listings ↗</a></div>
+          <div className="section-heading"><div><div className="eyebrow">The marketplace</div><h2>Discover something good.</h2><p>A small preview of what you can find on Goldanki.</p></div><Link className="view-all" href="/marketplace">See all listings ↗</Link></div>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:22}}>
             {["All","Digital products","Physical goods","Services"].map((category) => <button key={category} onClick={() => setActiveCategory(category)} style={{border:"1px solid "+(activeCategory===category?"#161616":"#e7e7e7"),background:activeCategory===category?"#161616":"#fff",color:activeCategory===category?"#fff":"#555",borderRadius:30,padding:"9px 14px",fontSize:11,fontWeight:700}}>{category}</button>)}
           </div>
@@ -96,11 +97,11 @@ export default function Home() {
             <div className="trust-item"><div className="trust-icon">₿</div><div><strong>Payment freedom</strong><span>Choose a method agreed with the seller.</span></div></div>
             <div className="trust-item"><div className="trust-icon">◎</div><div><strong>Your deal, your choice</strong><span>Buy and sell peer-to-peer.</span></div></div>
           </div>
-          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div><a className="btn" href="/signup">Start selling <span aria-hidden="true">↗</span></a></div>
+          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div><Link className="btn" href="/signup">Start selling <span aria-hidden="true">↗</span></Link></div>
         </div>
       </section>
 
-      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><a className="brand" href="#"><span className="brand-mark">₿</span>goldanki</a><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><a href="#categories">Explore</a><a href="#how-it-works">About</a><a href="mailto:hello@goldanki.com">Contact</a></div></div></footer>
+      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><Link className="brand" href="#"><span className="brand-mark">₿</span>goldanki</Link><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><Link href="#categories">Explore</Link><Link href="#how-it-works">About</Link><Link href="mailto:hello@goldanki.com">Contact</Link></div></div></footer>
     </main>
   );
 }
