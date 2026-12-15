@@ -1,0 +1,67 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { isModerator } from "@/lib/moderation";
+
+const allowedStatuses = new Set(["open", "reviewing", "resolved", "dismissed"]);
+
+async function requireModerator() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !isModerator(data.user)) redirect("/account");
+  return supabase;
+}
+
+export async function updateReportStatus(formData: FormData) {
+  const reportId = String(formData.get("report_id") ?? "").trim();
+  const status = String(formData.get("status") ?? "").trim();
+  if (!reportId || !allowedStatuses.has(status)) redirect("/admin/moderation?error=invalid");
+
+  const supabase = await requireModerator();
+  const { data, error } = await supabase
+    .from("listing_reports")
+    .update({ status })
+    .eq("id", reportId)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) redirect("/admin/moderation?error=update");
+  revalidatePath("/admin/moderation");
+  redirect("/admin/moderation?updated=1");
+}
+
+export async function removeReportedListing(formData: FormData) {
+  const reportId = String(formData.get("report_id") ?? "").trim();
+  if (!reportId) redirect("/admin/moderation?error=invalid");
+
+  const supabase = await requireModerator();
+  const { data: report, error: reportError } = await supabase
+    .from("listing_reports")
+    .select("listing_id")
+    .eq("id", reportId)
+    .maybeSingle();
+
+  if (reportError || !report) redirect("/admin/moderation?error=report");
+
+  const { data: listing, error: listingError } = await supabase
+    .from("listings")
+    .update({ status: "removed" })
+    .eq("id", report.listing_id)
+    .select("id")
+    .maybeSingle();
+
+  if (listingError || !listing) redirect("/admin/moderation?error=listing");
+
+  const { error: updateError } = await supabase
+    .from("listing_reports")
+    .update({ status: "resolved" })
+    .eq("id", reportId);
+
+  if (updateError) redirect("/admin/moderation?error=update");
+  revalidatePath("/admin/moderation");
+  revalidatePath("/marketplace");
+  revalidatePath("/account");
+  redirect("/admin/moderation?removed=1");
+}
