@@ -136,7 +136,7 @@ export default async function MarketplacePage({
                     {listing.kind === "product" && listing.product_format === "physical" && <span>{listing.condition === "used" ? "Used" : "New"}</span>}
                   </div>
                   <h2><Link href={`/marketplace/${listing.slug}`}>{listing.title}</Link></h2>
-                  <p className="marketplace-card-seller">By {listing.profiles?.display_name || "Goldanki seller"}</p>
+                  <p className="marketplace-card-seller">By {listing.profiles?.username ? <Link href={"/sellers/" + listing.profiles.username}>{listing.profiles.display_name || "Goldanki seller"}</Link> : listing.profiles?.display_name || "Goldanki seller"}</p>
                   <div className="marketplace-card-bottom">
                     <strong>{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
                     <Link href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>View offer ↗</Link>
