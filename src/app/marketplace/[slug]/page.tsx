@@ -23,7 +23,6 @@ type Listing = {
   profiles: {
     display_name: string;
     username: string | null;
-    bio: string | null;
     city: string | null;
     state: string | null;
     country: string;
@@ -58,7 +57,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
       currency, is_price_negotiable, accepted_payment_methods,
       city, state, country, created_at,
       categories(name, slug),
-      profiles!listings_seller_id_fkey(id, display_name, username, bio, city, state, country)
+      profiles!listings_seller_id_fkey(id, display_name, username, city, state, country)
     `)
     .eq("slug", slug)
     .eq("status", "published")
@@ -124,7 +123,6 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
               {listing.profiles?.username && <p><Link href={"/sellers/" + listing.profiles.username}>View public seller profile ↗</Link></p>}
               {(publicContacts?.contact_whatsapp || publicContacts?.contact_telegram || publicContacts?.contact_email) && <div className="listing-seller-contact"><strong>Contact</strong><div>{publicContacts.contact_whatsapp && <a href={"https://wa.me/" + publicContacts.contact_whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{publicContacts.contact_telegram && <a href={"https://t.me/" + publicContacts.contact_telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{publicContacts.contact_email && <a href={"mailto:" + publicContacts.contact_email}>Email</a>}</div></div>}
               {sellerLocation && <p>{sellerLocation}</p>}
-              {listing.profiles?.bio && <p className="listing-seller-bio">{listing.profiles.bio}</p>}
             </div>
             <div className="listing-detail-panel">
               <h2>Payment methods</h2>
