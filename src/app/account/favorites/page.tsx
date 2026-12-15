@@ -17,6 +17,7 @@ type Listing = {
   is_price_negotiable: boolean;
   categories: { name: string } | null;
   profiles: { display_name: string; username: string | null } | null;
+  listing_images: { storage_path: string; alt_text: string | null; sort_order: number }[];
 };
 
 export default async function FavoritesPage() {
@@ -36,7 +37,8 @@ export default async function FavoritesPage() {
     ? await supabase.from("listings").select(`
         id, title, slug, kind, product_format, condition, price, currency,
         is_price_negotiable, categories(name),
-        profiles!listings_seller_id_fkey(display_name, username)
+        profiles!listings_seller_id_fkey(display_name, username),
+        listing_images(storage_path, alt_text, sort_order)
       `).in("id", ids).eq("status", "published")
     : { data: [] };
 
@@ -76,7 +78,7 @@ export default async function FavoritesPage() {
               <article className="marketplace-card" key={listing.id}>
                 <SavedListingButton listingId={listing.id} initialSaved />
                 <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
-                  <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
+                  {listing.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={listing.title} /> : <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>}
                   <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
                 </Link>
                 <div className="marketplace-card-body">
