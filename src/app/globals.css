@@ -518,3 +518,22 @@ button { cursor: pointer; }
   .marketplace-search input[name="city"], .marketplace-search input[name="state"] { flex: 1 1 calc(50% - 8px); border-left: 0; border-top: 1px solid #ededed; }
   .marketplace-search .btn { flex: 1 1 100%; }
 }
+
+
+/* Marketplace cards: consistent height and pinned price/action row */
+.marketplace-grid { align-items: stretch; }
+.marketplace-card { display: flex; flex-direction: column; height: 100%; }
+.marketplace-card-art { min-height: 250px; height: 250px; flex: 0 0 250px; }
+.marketplace-card-body { display: flex; flex: 1; flex-direction: column; }
+.marketplace-card-bottom { margin-top: auto; padding-top: 14px; }
+.seller-public-contacts { align-items: stretch; flex-direction: column; max-width: 280px; }
+.seller-public-contacts a { display: block; width: 100%; }
+.listing-row-actions { display: flex; align-items: center; gap: 8px; }
+.listing-row-actions .btn { padding: 9px 12px; font-size: 11px; }
+.listing-delete-button { border: 1px solid #ead8d5; border-radius: 8px; padding: 9px 12px; background: #fff; color: #9b3328; font-size: 11px; font-weight: 800; }
+.listing-delete-button:hover { background: #fff2ef; border-color: #d9aaa4; }
+@media (max-width: 700px) {
+  .marketplace-card-art { height: 220px; min-height: 220px; flex-basis: 220px; }
+  .listing-row { flex-wrap: wrap; align-items: flex-start; }
+  .listing-row-actions { width: 100%; }
+}
