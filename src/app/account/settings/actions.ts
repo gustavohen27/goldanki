@@ -28,6 +28,21 @@ export async function saveSellerSettings(formData: FormData) {
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
 
+  const avatar = formData.get("avatar");
+  if (avatar instanceof File && avatar.size > 0) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(avatar.type) || avatar.size > 2 * 1024 * 1024) {
+      fail("Profile photo must be JPG, PNG, or WebP and no larger than 2 MB.");
+    }
+    const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(
+      sellerId + "/avatar",
+      new Uint8Array(await avatar.arrayBuffer()),
+      { upsert: true, contentType: avatar.type, cacheControl: "3600" }
+    );
+    if (uploadError) fail("We couldn't upload your profile photo. Please try again.");
+    const { error: avatarError } = await supabase.from("profiles").update({ avatar_path: sellerId + "/avatar" }).eq("id", sellerId);
+    if (avatarError) fail("Your photo was uploaded, but the profile could not be updated.");
+  }
+
   const { error: profileError } = await supabase.from("profiles").update({
     display_name: displayName, username, bio: bio || null,
     city: city || null, state: state || null, country: country || "Brazil",
