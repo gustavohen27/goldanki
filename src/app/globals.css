@@ -921,7 +921,7 @@ button { cursor: pointer; }
   top: 50%;
   right: auto;
   bottom: auto;
-  left: 12px;
+  left: -8px;
   width: max-content;
   max-width: calc(100% - 24px);
   justify-content: flex-start;
@@ -932,7 +932,7 @@ button { cursor: pointer; }
 @media (max-width: 600px) {
   .hero-art .art-card .tag-two {
     top: 50%;
-    left: 9px;
+    left: -6px;
     max-width: calc(100% - 18px);
     transform: translateY(-50%);
   }
