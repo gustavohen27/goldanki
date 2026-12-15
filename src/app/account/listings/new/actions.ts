@@ -8,6 +8,17 @@ const allowedCurrencies = new Set(["BRL", "USD", "EUR", "BTC"]);
 type ListingActionState = { error: string; paymentMethods?: string[]; showBitcoinWallet?: boolean } | null;
 function fail(message: string, paymentMethods: string[] = [], showBitcoinWallet = false): ListingActionState { return { error: message, paymentMethods, showBitcoinWallet }; }
 
+const MAX_LISTING_IMAGES = 5;
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
+
+async function getValidatedImageExtension(file: File): Promise<string | null> {
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (file.type === "image/jpeg" && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return "jpg";
+  if (file.type === "image/png" && bytes.slice(0, 8).join(",") === "137,80,78,71,13,10,26,10") return "png";
+  if (file.type === "image/webp" && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "webp";
+  return null;
+}
+
 export async function createListing(_previousState: ListingActionState, formData: FormData): Promise<ListingActionState> {
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
@@ -23,6 +34,12 @@ export async function createListing(_previousState: ListingActionState, formData
   const showBitcoinWallet = formData.get("show_bitcoin_wallet") === "on";
   const city = String(formData.get("city") ?? "").trim();
   const state = String(formData.get("state") ?? "").trim();
+  const imageFiles = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
+  if (imageFiles.length > MAX_LISTING_IMAGES) return fail("You can upload up to five images per listing.", paymentMethods, showBitcoinWallet);
+  for (const file of imageFiles) {
+    if (file.size > MAX_IMAGE_SIZE) return fail("Each listing image must be 2 MB or smaller.", paymentMethods, showBitcoinWallet);
+    if (!(await getValidatedImageExtension(file))) return fail("Use valid JPG, PNG, or WebP images only.", paymentMethods, showBitcoinWallet);
+  }
 
   if (!allowedCurrencies.has(currency)) return fail("Choose a supported price currency.", paymentMethods, showBitcoinWallet);
   if (city.length > 80 || state.length > 80) return fail("City and state must contain no more than 80 characters each.", paymentMethods, showBitcoinWallet);
@@ -88,6 +105,27 @@ export async function createListing(_previousState: ListingActionState, formData
     if (walletError) {
       await supabase.from("listings").delete().eq("slug", slug).eq("seller_id", sellerId);
       return fail("The listing could not be published because the Bitcoin address was not accepted. Check the address and try again.", paymentMethods, showBitcoinWallet);
+    }
+  }
+  const uploadedImages: { storage_path: string; alt_text: string; sort_order: number }[] = [];
+  for (const [sortOrder, file] of imageFiles.entries()) {
+    const extension = await getValidatedImageExtension(file);
+    if (!extension) continue;
+    const storagePath = sellerId + "/" + insertedListing.id + "/" + crypto.randomUUID() + "." + extension;
+    const { error: uploadError } = await supabase.storage.from("listing-images").upload(storagePath, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
+    if (uploadError) {
+      if (uploadedImages.length) await supabase.storage.from("listing-images").remove(uploadedImages.map((image) => image.storage_path));
+      await supabase.from("listings").delete().eq("id", insertedListing.id).eq("seller_id", sellerId);
+      return fail("We could not upload your listing images. Try smaller JPG, PNG, or WebP files.", paymentMethods, showBitcoinWallet);
+    }
+    uploadedImages.push({ storage_path: storagePath, alt_text: title, sort_order: sortOrder });
+  }
+  if (uploadedImages.length) {
+    const { error: imageRowsError } = await supabase.from("listing_images").insert(uploadedImages.map((image) => ({ ...image, listing_id: insertedListing.id, seller_id: sellerId })));
+    if (imageRowsError) {
+      await supabase.storage.from("listing-images").remove(uploadedImages.map((image) => image.storage_path));
+      await supabase.from("listings").delete().eq("id", insertedListing.id).eq("seller_id", sellerId);
+      return fail("The listing images could not be saved. Please try again.", paymentMethods, showBitcoinWallet);
     }
   }
   redirect("/account?created=1");
