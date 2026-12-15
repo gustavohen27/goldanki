@@ -124,7 +124,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             </div>
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
-              <p>Use the seller's public profile for available contact options. Goldanki does not process or hold payments.</p>
+              <p>Use the seller&apos;s public profile for available contact options. Goldanki does not process or hold payments.</p>
             </div>
           </aside>
         </div>
