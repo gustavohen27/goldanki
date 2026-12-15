@@ -432,3 +432,11 @@ button { cursor: pointer; }
   .seller-edit-button { margin: 8px 0 0 auto; }
   .seller-inline-editor .settings-section { padding: 16px; }
 }
+
+
+.seller-photo-picker { display: flex !important; align-items: center; gap: 14px !important; padding: 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.seller-photo-picker > img, .seller-photo-picker > span { width: 62px; height: 62px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; object-fit: cover; background: #fff0c2; color: #161616; font: 800 22px Manrope,sans-serif; }
+.seller-photo-picker > div { display: grid; gap: 4px; }
+.seller-photo-picker > div strong { font-size: 12px; }
+.seller-photo-picker > div small { color: #888; font-size: 10px; font-weight: 400; }
+.seller-photo-picker input { width: auto; max-width: 100%; margin-left: auto; font-size: 10px; }
