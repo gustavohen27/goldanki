@@ -1,0 +1,153 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { isModerator } from "@/lib/moderation";
+import AccountMenu from "@/app/components/account-menu";
+import { removeReportedListing, updateReportStatus } from "./actions";
+
+type Report = {
+  id: string;
+  reason: string;
+  details: string | null;
+  status: "open" | "reviewing" | "resolved" | "dismissed";
+  created_at: string;
+  listings: {
+    id: string;
+    slug: string;
+    title: string;
+    status: string;
+    seller_id: string;
+  } | null;
+  profiles: {
+    display_name: string | null;
+    username: string | null;
+  } | null;
+};
+
+const statusLabels: Record<Report["status"], string> = {
+  open: "Open",
+  reviewing: "Reviewing",
+  resolved: "Resolved",
+  dismissed: "Dismissed",
+};
+
+export default async function ModerationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; updated?: string; removed?: string }>;
+}) {
+  const params = await searchParams;
+  const supabase = await createClient();
+  const { data: authData, error: authError } = await supabase.auth.getUser();
+
+  if (authError || !isModerator(authData.user)) redirect("/account");
+
+  const { data, error } = await supabase
+    .from("listing_reports")
+    .select(`
+      id, reason, details, status, created_at,
+      listings!listing_reports_listing_id_fkey(id, slug, title, status, seller_id),
+      profiles!listing_reports_reporter_id_fkey(display_name, username)
+    `)
+    .order("created_at", { ascending: false });
+
+  const reports = (data ?? []) as unknown as Report[];
+  const openCount = reports.filter((report) => report.status === "open" || report.status === "reviewing").length;
+
+  return (
+    <main className="account-page account-page-wide">
+      <div className="account-dashboard">
+        <header className="dashboard-header">
+          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <AccountMenu />
+        </header>
+
+        <div className="dashboard-welcome">
+          <div>
+            <div className="eyebrow">Platform administration</div>
+            <h1>Listing moderation.</h1>
+            <p>Review user reports and take action on listings that violate the marketplace rules.</p>
+          </div>
+          <div className="dashboard-actions">
+            <Link className="btn btn-outline" href="/account">Back to my sales</Link>
+          </div>
+        </div>
+
+        {params.updated === "1" && <p className="dashboard-alert success">Report status updated.</p>}
+        {params.removed === "1" && <p className="dashboard-alert success">The listing was removed and the report was resolved.</p>}
+        {params.error && <p className="dashboard-alert">We couldn’t complete that moderation action. Please refresh and try again.</p>}
+
+        <div className="dashboard-stats">
+          <div className="dashboard-stat"><span>Total reports</span><strong>{reports.length}</strong></div>
+          <div className="dashboard-stat"><span>Awaiting review</span><strong>{openCount}</strong></div>
+          <div className="dashboard-stat"><span>Resolved or dismissed</span><strong>{reports.length - openCount}</strong></div>
+        </div>
+
+        <section className="moderation-list">
+          <div className="dashboard-section-heading">
+            <div><div className="eyebrow">Trust and safety</div><h2>Submitted reports</h2></div>
+          </div>
+
+          {error ? (
+            <div className="dashboard-empty"><h3>Reports could not be loaded.</h3><p>Refresh the page and try again.</p></div>
+          ) : reports.length === 0 ? (
+            <div className="dashboard-empty"><div className="dashboard-empty-icon">✓</div><h3>No reports yet.</h3><p>New listing reports will appear here.</p></div>
+          ) : (
+            <div className="moderation-report-list">
+              {reports.map((report) => (
+                <article className="moderation-report-card" key={report.id}>
+                  <div className="moderation-report-top">
+                    <div>
+                      <span className={"moderation-status moderation-status-" + report.status}>{statusLabels[report.status]}</span>
+                      <h3>{report.reason}</h3>
+                      <p className="moderation-report-date">{new Date(report.created_at).toLocaleString("en-GB")}</p>
+                    </div>
+                    <div className="moderation-report-reporter">
+                      <span>Reported by</span>
+                      <strong>{report.profiles?.display_name || "Goldanki user"}</strong>
+                      {report.profiles?.username && <span>@{report.profiles.username}</span>}
+                    </div>
+                  </div>
+
+                  <div className="moderation-reported-listing">
+                    <span>Reported listing</span>
+                    {report.listings ? (
+                      <>
+                        <strong>{report.listings.title}</strong>
+                        <span>Current listing status: {report.listings.status}</span>
+                        <Link href={"/marketplace/" + report.listings.slug}>View listing ↗</Link>
+                      </>
+                    ) : <strong>This listing is no longer available.</strong>}
+                  </div>
+
+                  {report.details && <div className="moderation-report-details"><span>Additional details</span><p>{report.details}</p></div>}
+
+                  <div className="moderation-report-actions">
+                    <form action={updateReportStatus} className="moderation-status-form">
+                      <input type="hidden" name="report_id" value={report.id} />
+                      <label htmlFor={"status-" + report.id}>Report status</label>
+                      <select id={"status-" + report.id} name="status" defaultValue={report.status}>
+                        <option value="open">Open</option>
+                        <option value="reviewing">Reviewing</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="dismissed">Dismissed</option>
+                      </select>
+                      <button className="btn btn-outline" type="submit">Save status</button>
+                    </form>
+                    {report.listings && report.listings.status !== "removed" && (
+                      <form action={removeReportedListing}>
+                        <input type="hidden" name="report_id" value={report.id} />
+                        <button className="btn moderation-remove-button" type="submit">Remove listing</button>
+                      </form>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+        <Link className="auth-back" href="/">← Back to marketplace</Link>
+      </div>
+    </main>
+  );
+}
