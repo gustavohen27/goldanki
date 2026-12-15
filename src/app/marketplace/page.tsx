@@ -133,7 +133,7 @@ export default async function MarketplacePage({
           <div className="marketplace-grid">
             {listings.map((listing) => (
               <article className="marketplace-card" key={listing.id}>
-                <div className="marketplace-card-top-actions"><SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} />{userId === listing.seller_id && <OwnerListingMenu listingId={listing.id} slug={listing.slug} />}</div>
+                <div className="marketplace-card-top-actions"><SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} /><OwnerListingMenu listingId={listing.id} slug={listing.slug} isOwner={userId === listing.seller_id} isAuthenticated={typeof userId === "string"} /></div>
                 <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
                   {listing.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={listing.title} /> : <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>}
                   <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
