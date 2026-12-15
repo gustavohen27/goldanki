@@ -71,7 +71,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
     .map((method) => paymentLabels[method] ?? method)
     .join(", ");
   const [{ data: wallet }, { data: contacts }] = await Promise.all([listing.accepted_payment_methods.includes("bitcoin")
-    ? await supabase.from("listing_bitcoin_wallets").select("bitcoin_address").eq("listing_id", listing.id).maybeSingle()
+    ? supabase.from("listing_bitcoin_wallets").select("bitcoin_address").eq("listing_id", listing.id).maybeSingle()
     : Promise.resolve({ data: null }),
     listing.profiles?.id ? supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", listing.profiles.id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
