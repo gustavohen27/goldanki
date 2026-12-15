@@ -122,8 +122,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
             <div className="listing-detail-price-row"><div className="listing-detail-price">{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><div className="listing-detail-actions"><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /><OwnerListingMenu listingId={listing.id} slug={slug} isOwner={userId === listing.seller_id} isAuthenticated={typeof userId === "string"} /></div></div>
             <div className="listing-detail-panel">
               <h2>Seller</h2>
-              <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
-              {listing.profiles?.username && <p><Link href={"/sellers/" + listing.profiles.username}>View public seller profile ↗</Link></p>}
+              <Link className="listing-seller-profile-link" href={"/sellers/" + (listing.profiles?.username || listing.profiles?.id || listing.seller_id)}><strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong><span>View seller profile ↗</span></Link>
               {(publicContacts?.contact_whatsapp || publicContacts?.contact_telegram || publicContacts?.contact_email) && <div className="listing-seller-contact"><strong>Contact</strong><div>{publicContacts.contact_whatsapp && <a href={"https://wa.me/" + publicContacts.contact_whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{publicContacts.contact_telegram && <a href={"https://t.me/" + publicContacts.contact_telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{publicContacts.contact_email && <a href={"mailto:" + publicContacts.contact_email}>Email</a>}</div></div>}
               {sellerLocation && <p>{sellerLocation}</p>}
             </div>
