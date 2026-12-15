@@ -547,3 +547,57 @@ button { cursor: pointer; }
   .listing-row { flex-wrap: wrap; align-items: flex-start; }
   .listing-row-actions { width: 100%; }
 }
+
+
+/* Listing form field sizing and payment option alignment */
+.listing-price-currency-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 12px;
+  width: 100%;
+}
+.listing-price-currency-grid > label,
+.listing-price-currency-grid input,
+.listing-price-currency-grid select {
+  min-width: 0;
+  width: 100%;
+}
+.listing-form .listing-price-currency-grid select {
+  min-height: 44px;
+}
+.listing-location-fields .settings-location-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+}
+.listing-location-fields .settings-location-grid > label,
+.listing-location-fields .settings-location-grid input {
+  min-width: 0;
+  width: 100%;
+}
+.payment-fieldset {
+  align-items: center;
+  gap: 12px 20px;
+}
+.payment-fieldset label {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  white-space: nowrap;
+}
+.payment-fieldset input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+}
+@media (max-width: 620px) {
+  .listing-price-currency-grid,
+  .listing-location-fields .settings-location-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    gap: 10px;
+  }
+  .payment-fieldset {
+    column-gap: 16px;
+    row-gap: 12px;
+  }
+}
