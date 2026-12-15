@@ -18,6 +18,25 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [message, setMessage] = useState("");
   const isSignup = mode === "signup";
 
+  async function handleGoogleSignIn() {
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=/account`
+        }
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Google sign-in could not be started.");
+      setLoading(false);
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
@@ -84,6 +103,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
           {loading ? "Please wait..." : isSignup ? "Create account" : "Sign in"}
         </button>
       </form>
+
+      <div className="auth-divider"><span>or continue with</span></div>
+      <button className="google-auth-button" type="button" onClick={handleGoogleSignIn} disabled={loading}>
+        <span className="google-g" aria-hidden="true">G</span> Continue with Google
+      </button>
 
       <p className="auth-switch">
         {isSignup ? "Already have an account? " : "New to Goldanki? "}
