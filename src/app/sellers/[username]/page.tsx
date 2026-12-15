@@ -103,7 +103,7 @@ export default async function PublicSellerPage({
             ) : (
               <>
                 {profile.bio && <p className="seller-profile-bio">{profile.bio}</p>}
-                {(whatsapp || telegram || contactEmail || publicBitcoinAddress) && <section className="seller-contact-section"><h2>Contact this seller</h2><div className="seller-public-contacts">{whatsapp && <a href={"https://wa.me/" + whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{telegram && <a href={"https://t.me/" + telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{contactEmail && <a href={"mailto:" + contactEmail}>Email</a>}{publicBitcoinAddress && <div className="seller-public-bitcoin"><strong>Bitcoin address</strong><code>{publicBitcoinAddress}</code></div>}</div></section>}
+                {(whatsapp || telegram || contactEmail || publicBitcoinAddress) && <section className="seller-contact-section"><h2>Contact this seller</h2><div className="seller-public-contacts">{whatsapp && <a href={"https://wa.me/" + whatsapp.replace(/\D/g, "")} target="_blank" rel="noreferrer">WhatsApp</a>}{telegram && <a href={"https://t.me/" + telegram.replace(/^@/, "")} target="_blank" rel="noreferrer">Telegram</a>}{contactEmail && <a href={"mailto:" + contactEmail}>Email</a>}{publicBitcoinAddress && <div className="seller-public-bitcoin"><span className="seller-public-bitcoin-label">Bitcoin address</span><code>{publicBitcoinAddress}</code></div>}</div></section>}
               </>
             )}
           </div>
