@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import { saveSellerProfile } from "../actions";
 import SellerProfileMedia from "./seller-profile-media";
+import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Profile = {
   id: string; display_name: string; username: string; bio: string | null;
@@ -103,7 +104,7 @@ export default async function PublicSellerPage({
         </div>
       </section>
       <section className="container marketplace-content"><div className="section-heading"><div><div className="eyebrow">Seller&apos;s offers</div><h2>Published listings</h2></div><span className="marketplace-result-count">{listings.length} listings</span></div>
-        {listings.length ? <div className="marketplace-grid">{listings.map(item => <article className="marketplace-card" key={item.id}><div className="marketplace-card-art"><span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span><small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2><Link href={"/marketplace/" + item.slug}>{item.title}</Link></h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: item.currency }).format(item.price)}</strong><Link href={"/marketplace/" + item.slug}>View offer ↗</Link></div></div></article>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
+        {listings.length ? <div className="marketplace-grid">{listings.map(item => <article className="marketplace-card" key={item.id}><div className="marketplace-card-art"><span className="marketplace-card-symbol">{item.kind === "service" ? "✳" : item.product_format === "digital" ? "◈" : "▱"}</span><small className="marketplace-card-type">{item.categories?.name ?? "Listing"}</small></div><div className="marketplace-card-body"><h2><Link href={"/marketplace/" + item.slug}>{item.title}</Link></h2><div className="marketplace-card-bottom"><strong>{item.price === null ? "Contact for price" : formatListingPrice(item.price, item.currency)}</strong><Link href={"/marketplace/" + item.slug}>View offer ↗</Link></div></div></article>)}</div> : <div className="marketplace-empty"><h2>No published listings yet.</h2><p>This seller has not published any offers.</p></div>}
       </section>
     </main>
   );
