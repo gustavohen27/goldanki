@@ -20,6 +20,7 @@ type Report = {
     seller_id: string;
   } | null;
   profiles: {
+    id: string;
     display_name: string | null;
     username: string | null;
   } | null;
@@ -48,11 +49,16 @@ export default async function ModerationPage({
     .select(`
       id, reason, details, status, created_at,
       listings!listing_reports_listing_id_fkey(id, slug, title, status, seller_id),
-      profiles!listing_reports_reporter_id_fkey(display_name, username)
+      profiles!listing_reports_reporter_id_fkey(id, display_name, username)
     `)
     .order("created_at", { ascending: false });
 
   const reports = (data ?? []) as unknown as Report[];
+  const sellerIds = [...new Set(reports.map((report) => report.listings?.seller_id).filter((id): id is string => Boolean(id)))];
+  const { data: sellerProfiles } = sellerIds.length
+    ? await supabase.from("profiles").select("id, display_name, username").in("id", sellerIds)
+    : { data: [] };
+  const sellerProfileById = new Map((sellerProfiles ?? []).map((seller) => [seller.id, seller]));
   const openCount = reports.filter((report) => report.status === "open" || report.status === "reviewing").length;
 
   return (
@@ -113,6 +119,11 @@ export default async function ModerationPage({
                       ) : (
                         <strong>{report.profiles?.display_name || "Goldanki user"}</strong>
                       )}
+                      {report.profiles?.id && (
+                        <Link className="moderation-profile-id" href={"/sellers/" + report.profiles.id}>
+                          ID: {report.profiles.id}
+                        </Link>
+                      )}
                     </div>
                   </div>
 
@@ -123,6 +134,22 @@ export default async function ModerationPage({
                         <strong>{report.listings.title}</strong>
                         <span>Current listing status: {report.listings.status}</span>
                         <Link href={"/marketplace/" + report.listings.slug}>View listing ↗</Link>
+                        {sellerProfileById.get(report.listings.seller_id) ? (
+                          <div className="moderation-related-seller">
+                            <span>Reported seller</span>
+                            <Link href={"/sellers/" + report.listings.seller_id}>
+                              {sellerProfileById.get(report.listings.seller_id)?.display_name || "Goldanki user"}
+                              {sellerProfileById.get(report.listings.seller_id)?.username ? " · @" + sellerProfileById.get(report.listings.seller_id)?.username : ""}
+                            </Link>
+                            <Link className="moderation-profile-id" href={"/sellers/" + report.listings.seller_id}>
+                              ID: {report.listings.seller_id}
+                            </Link>
+                          </div>
+                        ) : (
+                          <Link className="moderation-profile-id" href={"/sellers/" + report.listings.seller_id}>
+                            Open seller profile by ID: {report.listings.seller_id}
+                          </Link>
+                        )}
                       </>
                     ) : <strong>This listing is no longer available.</strong>}
                   </div>
