@@ -22,6 +22,7 @@ export async function saveSellerSettings(formData: FormData) {
   const whatsapp = String(formData.get("contact_whatsapp") ?? "").trim();
   const telegram = String(formData.get("contact_telegram") ?? "").trim();
   const email = String(formData.get("contact_email") ?? "").trim();
+  const bitcoinAddress = String(formData.get("bitcoin_address") ?? "").trim();
 
   if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.");
   if (!/^[a-z0-9_]{3,24}$/.test(username)) fail("Username must contain 3 to 24 lowercase letters, numbers, or underscores.");
@@ -35,7 +36,7 @@ export async function saveSellerSettings(formData: FormData) {
     }
     const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(
       sellerId + "/avatar",
-      new Uint8Array(await avatar.arrayBuffer()),
+      avatar,
       { upsert: true, contentType: avatar.type, cacheControl: "3600" }
     );
     if (uploadError) fail("We couldn't upload your profile photo. Please try again.");
@@ -50,6 +51,16 @@ export async function saveSellerSettings(formData: FormData) {
   if (profileError) {
     if (profileError.code === "23505") fail("That username is already taken.");
     fail("We couldn't save your public profile. Please try again.");
+  }
+
+  if (bitcoinAddress) {
+    const { error } = await supabase.from("seller_private_wallets").upsert({
+      seller_id: sellerId, bitcoin_address: bitcoinAddress, updated_at: new Date().toISOString(),
+    }, { onConflict: "seller_id" });
+    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be saved.");
+  } else {
+    const { error } = await supabase.from("seller_private_wallets").delete().eq("seller_id", sellerId);
+    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be updated.");
   }
 
   const { error: privateError } = await supabase.from("seller_private_contacts").upsert({
