@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import AccountMenu from "@/app/components/account-menu";
 
 const categories = [
   { icon: "◈", title: "Digital products", count: "Creative files, guides & more" },
@@ -39,7 +40,7 @@ export default function Home() {
           <nav className="nav" aria-label="Main navigation">
             <Link href="/#categories">Categories</Link><Link href="/marketplace">Marketplace</Link><Link href="/#how-it-works">How it works</Link>
           </nav>
-          <div className="header-actions"><Link className="text-link" href="/login">Sign in</Link><Link className="btn" href="/signup">Get started</Link></div>
+          <AccountMenu />
         </div>
       </header>
 
