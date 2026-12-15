@@ -87,10 +87,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             <Link href="/#categories">Categories</Link>
             <Link href="/#how-it-works">How it works</Link>
           </nav>
-          <div className="header-actions">
-            <Link className="text-link" href="/login">Sign in</Link>
-            <Link className="btn" href="/account/listings/new">Start selling</Link>
-          </div>
+          <AccountMenu />
         </div>
       </header>
 
