@@ -752,3 +752,12 @@ button { cursor: pointer; }
 
 /* Profile editor: center the save action */
 .seller-inline-editor > .auth-submit { display: block; width: fit-content; min-width: 180px; margin: 8px auto 0; }
+
+
+/* Public seller Bitcoin address and full-card links */
+.seller-public-bitcoin { display: grid; gap: 6px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fafaf9; }
+.seller-public-bitcoin strong { font-size: 11px; }
+.seller-public-bitcoin code { color: #555; font: 11px/1.6 'DM Sans',sans-serif; overflow-wrap: anywhere; }
+.seller-profile-listing-link { color: inherit; text-decoration: none; }
+.seller-profile-listing-link:focus-visible { outline: 3px solid #ffb300; outline-offset: 3px; }
+.seller-profile-listing-link .marketplace-card-bottom > span { font-size: 11px; font-weight: 800; }
