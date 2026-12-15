@@ -8,7 +8,7 @@ import SellerProfileMedia from "./seller-profile-media";
 import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Profile = {
-  id: string; display_name: string; username: string; bio: string | null;
+  id: string; display_name: string; username: string | null; bio: string | null;
   city: string | null; state: string | null; country: string;
   avatar_path: string | null; banner_path: string | null;
 };
@@ -61,7 +61,7 @@ export default async function PublicSellerPage({
           <div className="seller-profile-main">
             <div className="seller-profile-identity">
               <SellerProfileMedia kind="avatar" imageUrl={avatarUrl} initial={profile.display_name.slice(0, 1).toUpperCase()} editable={isOwner} />
-              <div className="seller-profile-title"><h1>{profile.display_name}</h1><p>@{profile.username}{location ? " · " + location : ""}</p></div>
+              <div className="seller-profile-title"><h1>{profile.display_name}</h1><p>{profile.username ? "@" + profile.username : "Profile username not set"}{location ? " · " + location : ""}</p></div>
               {isOwner && <Link className="btn btn-outline seller-edit-button" href={editing ? "/sellers/" + profileIdentifier : "/sellers/" + profileIdentifier + "?edit=1"}>{editing ? "Close editor" : "Edit profile"}</Link>}
             </div>
             {queryParams.saved === "1" && <p className="dashboard-alert success">Your profile has been saved.</p>}
@@ -72,7 +72,7 @@ export default async function PublicSellerPage({
                 <section className="settings-section">
                   <h2>About you</h2>
                   <label>Display name<input name="display_name" required minLength={2} maxLength={60} defaultValue={profile.display_name} /></label>
-                  <label>Username<input name="username" required minLength={3} maxLength={24} pattern="[a-z0-9_]+" defaultValue={profile.username} /></label>
+                  <label>Username<input name="username" minLength={3} maxLength={24} pattern="[a-z0-9_]+" defaultValue={profile.username ?? ""} placeholder="Optional — choose a public username" /><small className="settings-help">Optional. You can leave this blank and still use your profile.</small></label>
                   <label>Bio<textarea name="bio" rows={4} maxLength={500} defaultValue={profile.bio ?? ""} /></label>
                   <div className="settings-location-grid">
                     <label>City<input name="city" maxLength={80} defaultValue={profile.city ?? ""} /></label>
