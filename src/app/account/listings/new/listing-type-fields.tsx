@@ -10,7 +10,7 @@ const categoryGroups = [
   { slug: "services", title: "Services", description: "Skills, professional work and services.", icon: "✳" },
 ];
 
-export default function ListingTypeFields({ categories, children }: { categories: Category[]; children: ReactNode }) {
+export default function ListingTypeFields({ categories, children, condition, onConditionChange }: { categories: Category[]; children: ReactNode; condition: string; onConditionChange: (value: string) => void }) {
   const [selectedId, setSelectedId] = useState("");
   const selected = categories.find((category) => category.id === selectedId);
   const selectedSlug = selected?.slug ?? "";
@@ -26,13 +26,7 @@ export default function ListingTypeFields({ categories, children }: { categories
           if (!category) return null;
           const active = selectedId === category.id;
           return (
-            <button
-              className={`category-choice${active ? " selected" : ""}`}
-              type="button"
-              key={category.id}
-              aria-pressed={active}
-              onClick={() => setSelectedId(category.id)}
-            >
+            <button className={`category-choice${active ? " selected" : ""}`} type="button" key={category.id} aria-pressed={active} onClick={() => setSelectedId(category.id)}>
               <span className="category-choice-icon" aria-hidden="true">{group.icon}</span>
               <strong>{group.title}</strong>
               <small>{group.description}</small>
@@ -47,7 +41,7 @@ export default function ListingTypeFields({ categories, children }: { categories
           <input type="hidden" name="kind" value={isService ? "service" : "product"} />
           {!isService && isPhysical && (
             <label>Condition
-              <select name="condition" defaultValue="new">
+              <select name="condition" value={condition} onChange={(event) => onConditionChange(event.target.value)}>
                 <option value="new">New</option>
                 <option value="used">Used</option>
               </select>
