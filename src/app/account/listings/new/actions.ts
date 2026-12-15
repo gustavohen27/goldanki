@@ -70,7 +70,7 @@ export async function createListing(_previousState: ListingActionState, formData
   }).select("id").single();
 
   if (error) {
-    if (error.message.includes("five active listings")) return fail("You have reached the limit of five active listings. Pause or remove one before publishing another.");
+    if (error.message.includes("three active listings")) return fail("You have reached the limit of three active listings. Pause or remove one before publishing another.");
     return fail("We couldn't publish this listing. Please check the information and try again.");
   }
   if (!insertedListing) return fail("We couldn't confirm the new listing. Please try again.");
