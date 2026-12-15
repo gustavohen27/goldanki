@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-type MenuProfile = { display_name: string | null; username: string | null; avatar_path: string | null };
+type MenuProfile = { id: string; display_name: string | null; username: string | null; avatar_path: string | null };
 
 export default function AccountMenu() {
   const [profile, setProfile] = useState<MenuProfile | null>(null);
@@ -15,7 +15,7 @@ export default function AccountMenu() {
     const supabase = createClient();
     let active = true;
     const loadProfile = async (userId: string) => {
-      const { data } = await supabase.from("profiles").select("display_name, username, avatar_path").eq("id", userId).maybeSingle();
+      const { data } = await supabase.from("profiles").select("id, display_name, username, avatar_path").eq("id", userId).maybeSingle();
       if (active) setProfile(data as MenuProfile | null);
       if (active) setLoaded(true);
     };
@@ -57,7 +57,7 @@ export default function AccountMenu() {
           {avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{(profile?.display_name || "A").slice(0, 1).toUpperCase()}</span>}
         </summary>
         <div className="account-menu-popover">
-          {profile?.username && <Link href={"/sellers/" + profile.username}>My profile</Link>}
+          <Link href={profile?.username ? "/sellers/" + profile.username : profile?.id ? "/sellers/" + profile.id : "/account"}>My profile</Link>
           <Link href="/account">My sales</Link>
           <Link href="/account/favorites">My favorites</Link>
           <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
