@@ -7,6 +7,37 @@ function fail(message: string): never {
   redirect("/account?profile_error=" + encodeURIComponent(message));
 }
 
+
+export async function updateSellerMedia(formData: FormData) {
+  const supabase = await createClient();
+  const { data: authData, error: authError } = await supabase.auth.getClaims();
+  const sellerId = authData?.claims?.sub;
+  if (authError || typeof sellerId !== "string") redirect("/login");
+
+  const kind = String(formData.get("image_kind") ?? "");
+  const file = formData.get("image");
+  if ((kind !== "avatar" && kind !== "banner") || !(file instanceof File) || file.size === 0) {
+    redirect("/account?profile_error=" + encodeURIComponent("Choose a valid profile image."));
+  }
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+    redirect("/account?profile_error=" + encodeURIComponent("Images must be JPG, PNG, or WebP and no larger than 2 MB."));
+  }
+
+  const objectPath = sellerId + "/" + kind;
+  const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(
+    objectPath, file, { upsert: true, contentType: file.type, cacheControl: "3600" }
+  );
+  if (uploadError) redirect("/account?profile_error=" + encodeURIComponent("We couldn't upload your " + (kind === "avatar" ? "profile photo." : "profile banner.")));
+
+  const column = kind === "avatar" ? "avatar_path" : "banner_path";
+  const { error: updateError } = await supabase.from("profiles").update({ [column]: objectPath }).eq("id", sellerId);
+  if (updateError) redirect("/account?profile_error=" + encodeURIComponent("The image was uploaded, but the profile could not be updated."));
+
+  const { data: profile } = await supabase.from("profiles").select("username").eq("id", sellerId).maybeSingle();
+  if (!profile?.username) redirect("/account");
+  redirect("/sellers/" + profile.username + "?edit=1&image_saved=1");
+}
+
 export async function saveSellerProfile(formData: FormData) {
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
