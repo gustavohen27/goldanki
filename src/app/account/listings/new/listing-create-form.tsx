@@ -25,7 +25,7 @@ export default function ListingCreateForm({ categories }: { categories: Category
       <label>Description<textarea name="description" required minLength={20} maxLength={10000} rows={6} placeholder="Describe your product or service in at least 20 characters." /></label>
       <fieldset className="payment-fieldset"><legend>Accepted payment methods</legend><label><input type="checkbox" name="payment_methods" value="bitcoin" /> Bitcoin</label><label><input type="checkbox" name="payment_methods" value="pix" defaultChecked /> Pix</label><label><input type="checkbox" name="payment_methods" value="bank_transfer" /> Bank transfer</label><label><input type="checkbox" name="payment_methods" value="cash" /> Cash</label><label><input type="checkbox" name="payment_methods" value="other" /> Other</label></fieldset>
       <label className="bitcoin-listing-toggle"><input type="checkbox" name="show_bitcoin_wallet" /> Show my saved Bitcoin address on this listing <small>Set your address in Seller settings first. It will only appear here if Bitcoin is accepted.</small></label>
-      <p className="listing-form-note">Publishing is free. Each seller can have up to five active listings. Buyers and sellers arrange payment directly; Goldanki does not process or hold payments.</p>
+      <p className="listing-form-note">Publishing is free. Each seller can have up to three active listings. Buyers and sellers arrange payment directly; Goldanki does not process or hold payments.</p>
       <button className="btn auth-submit" type="submit" disabled={pending}>{pending ? "Publishing..." : "Publish listing"} <span aria-hidden="true">↗</span></button>
     </form>
   );
