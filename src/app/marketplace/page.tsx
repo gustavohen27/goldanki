@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
+import OwnerListingMenu from "@/app/components/owner-listing-menu";
 import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Listing = {
@@ -47,7 +48,7 @@ export default async function MarketplacePage({
   let query = supabase
     .from("listings")
     .select(`
-      id, title, slug, description, kind, product_format, condition,
+      id, seller_id, title, slug, description, kind, product_format, condition,
       price, currency, is_price_negotiable, city, state, created_at,
       categories!inner(name, slug),
       profiles!listings_seller_id_fkey(display_name, username),
@@ -131,7 +132,7 @@ export default async function MarketplacePage({
           <div className="marketplace-grid">
             {listings.map((listing) => (
               <article className="marketplace-card" key={listing.id}>
-                <SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} />
+                <div className="marketplace-card-top-actions"><SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} />{userId === listing.seller_id && <OwnerListingMenu listingId={listing.id} slug={listing.slug} />}</div>
                 <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
                   {listing.listing_images?.length ? <img className="marketplace-card-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt={listing.title} /> : <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>}
                   <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
