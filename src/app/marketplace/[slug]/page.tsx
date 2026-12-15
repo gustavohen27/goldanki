@@ -160,40 +160,6 @@ export default async function ListingDetailPage({ params, searchParams }: { para
                 <p><Link href="/login">Sign in</Link> to report this listing.</p>
               ) : null}
             </div>
-            {userId !== listing.profiles?.id && (
-              <div className="listing-report-section">
-                {queryParams.reported === "1" ? (
-                  <p className="dashboard-alert success">Thank you. Your report has been submitted for review.</p>
-                ) : (
-                  <>
-                    {queryParams.report_error && <p className="dashboard-alert">{queryParams.report_error === "duplicate" ? "You have already reported this listing." : queryParams.report_error === "unavailable" ? "This listing cannot be reported." : "We couldn't submit your report. Please try again."}</p>}
-                    <details>
-                      <summary>Report this listing</summary>
-                      {typeof userId === "string" ? (
-                        <form action={reportListing} className="listing-report-form">
-                          <input type="hidden" name="slug" value={slug} />
-                          <label htmlFor="report-reason">Reason</label>
-                          <select id="report-reason" name="reason" required defaultValue="">
-                            <option value="" disabled>Select a reason</option>
-                            <option value="Fraud or scam">Fraud or scam</option>
-                            <option value="Prohibited or illegal item">Prohibited or illegal item</option>
-                            <option value="Misleading information">Misleading information</option>
-                            <option value="Duplicate listing">Duplicate listing</option>
-                            <option value="Other">Other</option>
-                          </select>
-                          <label htmlFor="report-details">Additional details (optional)</label>
-                          <textarea id="report-details" name="details" rows={3} maxLength={1000} placeholder="Tell us more (up to 1,000 characters)." />
-                          <button className="btn" type="submit">Submit report</button>
-                        </form>
-                      ) : (
-                        <p><Link href="/login">Sign in</Link> to report this listing.</p>
-                      )}
-                    </details>
-                  </>
-                )}
-              </div>
-            )}
-            <div className="listing-contact-note">
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
               <p>Use the seller&apos;s public profile for available contact options. Goldanki does not process or hold payments.</p>
