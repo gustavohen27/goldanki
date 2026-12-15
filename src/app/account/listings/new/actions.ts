@@ -42,7 +42,7 @@ export async function createListing(_previousState: ListingActionState, formData
   if (rawPrice) {
     const decimalPlaces = rawPrice.split(".")[1]?.length ?? 0;
     const maxDecimals = currency === "BTC" ? 8 : 2;
-    if (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0 || decimalPlaces > maxDecimals) {
+    if (!/^(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/.test(rawPrice) || !Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0 || decimalPlaces > maxDecimals) {
       return fail(currency === "BTC" ? "Enter a valid Bitcoin price with up to 8 decimal places." : "Enter a valid price with up to 2 decimal places.");
     }
   }
