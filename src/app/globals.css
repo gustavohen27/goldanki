@@ -818,9 +818,13 @@ button { cursor: pointer; }
 
 /* Homepage layout corrections: How it works and stronger discovery surfaces */
 #how-it-works .how-it-works-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 34px 39px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: center;
+  align-content: start;
+  column-gap: 12px;
+  row-gap: 16px;
   min-width: 0;
   min-height: 260px;
   padding: 24px;
@@ -830,13 +834,12 @@ button { cursor: pointer; }
 }
 #how-it-works .how-it-works-card > span {
   position: static;
-  order: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 30px;
-  margin: 0 0 17px;
+  margin: 0;
   border: 1px solid #e4c36d;
   border-radius: 7px;
   background: #fff5d9;
@@ -844,15 +847,18 @@ button { cursor: pointer; }
   font: 800 12px Manrope,sans-serif;
 }
 #how-it-works .how-it-works-card .trust-icon {
+  grid-column: 2;
   flex: 0 0 auto;
-  margin: 0 0 16px;
+  margin: 0;
 }
 #how-it-works .how-it-works-card h3 {
+  grid-column: 1 / -1;
   width: 100%;
-  margin: 0 0 10px;
+  margin: 0 0 -6px;
   line-height: 1.3;
 }
 #how-it-works .how-it-works-card p {
+  grid-column: 1 / -1;
   width: 100%;
   overflow-wrap: anywhere;
 }
