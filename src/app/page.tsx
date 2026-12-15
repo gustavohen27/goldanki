@@ -38,7 +38,7 @@ export default function Home() {
           <nav className="nav" aria-label="Main navigation">
             <a href="#categories">Categories</a><a href="#marketplace">Marketplace</a><a href="#how-it-works">How it works</a>
           </nav>
-          <div className="header-actions"><a className="text-link" href="#sign-in">Sign in</a><a className="btn" href="#get-started">Get started</a></div>
+          <div className="header-actions"><a className="text-link" href="/login">Sign in</a><a className="btn" href="/signup">Get started</a></div>
         </div>
       </header>
 
@@ -96,7 +96,7 @@ export default function Home() {
             <div className="trust-item"><div className="trust-icon">₿</div><div><strong>Payment freedom</strong><span>Choose a method agreed with the seller.</span></div></div>
             <div className="trust-item"><div className="trust-icon">◎</div><div><strong>Your deal, your choice</strong><span>Buy and sell peer-to-peer.</span></div></div>
           </div>
-          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div><a className="btn" href="#sign-in">Start selling <span aria-hidden="true">↗</span></a></div>
+          <div style={{marginTop:58}} className="cta" id="get-started"><div><h2>Have something to share?</h2><p>Bring your products, ideas and services to Goldanki.</p></div><a className="btn" href="/signup">Start selling <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
 
