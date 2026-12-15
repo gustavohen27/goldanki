@@ -6,7 +6,6 @@ import SiteNavigation from "@/app/components/site-navigation";
 import SavedListingButton from "@/app/components/saved-listing-button";
 import OwnerListingMenu from "@/app/components/owner-listing-menu";
 import { formatListingPrice } from "@/lib/format-listing-price";
-import { reportListing } from "./actions";
 import ListingImageCarousel from "./listing-image-carousel";
 import BitcoinPaymentQr from "@/app/components/bitcoin-payment-qr";
 
