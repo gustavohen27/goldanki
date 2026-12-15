@@ -54,6 +54,13 @@ export async function removeReportedListing(formData: FormData) {
 
   if (listingError || !listing) redirect("/admin/moderation?error=listing");
 
+  const { data: imageRows } = await supabase.from("listing_images").select("storage_path").eq("listing_id", report.listing_id);
+  const imagePaths = (imageRows ?? []).map((image) => image.storage_path);
+  if (imagePaths.length) {
+    await supabase.storage.from("listing-images").remove(imagePaths);
+    await supabase.from("listing_images").delete().eq("listing_id", report.listing_id);
+  }
+
   const { error: updateError } = await supabase
     .from("listing_reports")
     .update({ status: "resolved" })
