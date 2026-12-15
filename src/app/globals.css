@@ -47,7 +47,7 @@ button { cursor: pointer; }
 .art-card-bottom { font-family: Manrope; font-weight: 800; font-size: 19px; }
 .floating-tag { position: absolute; z-index: 2; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; box-shadow: 0 12px 35px #00000012; font-size: 11px; font-weight: 800; }
 .tag-one { top: 42px; right: 0; transform: rotate(4deg); }
-.tag-two { bottom: 38px; left: 0; transform: rotate(-5deg); }
+.tag-two { bottom: -14px; left: 0; transform: rotate(-5deg); }
 .search-wrap { margin-top: 42px; background: white; border: 1px solid #e8e8e8; border-radius: 12px; box-shadow: 0 12px 35px #00000008; padding: 8px; display: flex; gap: 8px; max-width: 700px; }
 .search-wrap input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px 14px; font-size: 13px; color: #161616; }
 .search-icon { display: grid; place-items: center; padding-left: 12px; font-size: 18px; }
