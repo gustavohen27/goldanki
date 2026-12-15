@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createListing } from "./actions";
+import ListingTypeFields from "./listing-type-fields";
 
 type Category = { id: string; name: string };
 
@@ -23,9 +24,7 @@ export default async function NewListingPage({ searchParams }: { searchParams: P
         <form action={createListing} className="auth-form listing-form">
           <label>Listing title<input name="title" required minLength={5} maxLength={100} placeholder="What are you offering?" /></label>
           <label>Category<select name="category_id" required defaultValue=""><option value="" disabled>Select a category</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-          <label>Offer type<select name="kind" required defaultValue="product"><option value="product">Product</option><option value="service">Service</option></select></label>
-          <label>Product format<select name="product_format" defaultValue="physical"><option value="physical">Physical</option><option value="digital">Digital</option></select><small>For services, this field is ignored.</small></label>
-          <label>Condition<select name="condition" defaultValue="new"><option value="new">New</option><option value="used">Used</option></select><small>For services, this field is ignored.</small></label>
+          <ListingTypeFields />
           <label>Price (BRL)<input name="price" type="number" min="0" step="0.01" placeholder="Leave blank for contact price" /></label>
           <label>Description<textarea name="description" required minLength={20} maxLength={10000} rows={6} placeholder="Describe your product or service in at least 20 characters." /></label>
           <fieldset className="payment-fieldset"><legend>Accepted payment methods</legend><label><input type="checkbox" name="payment_methods" value="bitcoin" /> Bitcoin</label><label><input type="checkbox" name="payment_methods" value="pix" defaultChecked /> Pix</label><label><input type="checkbox" name="payment_methods" value="bank_transfer" /> Bank transfer</label><label><input type="checkbox" name="payment_methods" value="cash" /> Cash</label><label><input type="checkbox" name="payment_methods" value="other" /> Other</label></fieldset>
