@@ -29,3 +29,16 @@ Open http://localhost:3000 in your browser.
 ## Project status
 
 The first responsive homepage and visual foundation are in place. Authentication, listing management, image storage, search backed by real data, moderation, and seller profiles are planned for subsequent milestones.
+
+
+## Authentication setup
+
+The application includes email/password authentication and Google OAuth using Supabase Auth.
+
+1. Copy `.env.example` to `.env.local`.
+2. Add your Supabase Project URL and publishable key to `.env.local`.
+3. In Supabase Dashboard, configure Google under **Authentication → Sign In / Providers** and add the Google OAuth client credentials.
+4. Under **Authentication → URL Configuration**, add `http://localhost:3000/auth/callback` to the allowed redirect URLs for local development.
+5. Run `npm install` and then `npm run dev`.
+
+Never place a Supabase secret or service-role key in a `NEXT_PUBLIC_` variable or in browser code.
