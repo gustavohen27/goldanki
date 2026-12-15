@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
+import { formatListingPrice } from "@/lib/format-listing-price";
 import { reportListing } from "./actions";
 
 type Listing = {
@@ -31,15 +32,6 @@ type Listing = {
     id: string;
   } | null;
 };
-
-function formatPrice(price: number | null, currency: string, negotiable: boolean) {
-  if (price === null) return "Contact for price";
-  const formatted = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: currency.trim() || "BRL",
-  }).format(price);
-  return negotiable ? `From ${formatted}` : formatted;
-}
 
 const paymentLabels: Record<string, string> = {
   bitcoin: "Bitcoin",
@@ -118,7 +110,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
           </section>
 
           <aside className="listing-detail-sidebar">
-            <div className="listing-detail-price-row"><div className="listing-detail-price">{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /></div>
+            <div className="listing-detail-price-row"><div className="listing-detail-price">{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /></div>
             <div className="listing-detail-panel">
               <h2>Seller</h2>
               <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
