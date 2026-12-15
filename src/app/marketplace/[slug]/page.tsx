@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
+import { reportListing } from "./actions";
 
 type Listing = {
   id: string;
+  seller_id: string;
   title: string;
   description: string;
   kind: "product" | "service";
@@ -47,13 +49,13 @@ const paymentLabels: Record<string, string> = {
   other: "Other",
 };
 
-export default async function ListingDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function ListingDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ reported?: string; report_error?: string }> }) {
+  const [{ slug }, queryParams] = await Promise.all([params, searchParams]);
   const supabase = await createClient();
   const { data } = await supabase
     .from("listings")
     .select(`
-      id, title, description, kind, product_format, condition, price,
+      id, seller_id, title, description, kind, product_format, condition, price,
       currency, is_price_negotiable, accepted_payment_methods,
       city, state, country, created_at,
       categories(name, slug),
@@ -128,6 +130,34 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
               <h2>Payment methods</h2>
               <p>{paymentMethods || "Discuss directly with the seller."}</p>
               {wallet?.bitcoin_address && <div className="bitcoin-wallet-box"><strong>Bitcoin on-chain address</strong><code>{wallet.bitcoin_address}</code><p>Verify the address carefully before sending. Payment is arranged directly with the seller.</p></div>}
+            </div>
+            <div className="listing-report-section">
+              {queryParams.reported === "1" && <p className="dashboard-alert success">Thank you. Your report has been submitted for review.</p>}
+              {queryParams.report_error === "duplicate" && <p className="dashboard-alert">You have already reported this listing.</p>}
+              {queryParams.report_error === "unavailable" && <p className="dashboard-alert">This listing cannot be reported.</p>}
+              {queryParams.report_error === "failed" && <p className="dashboard-alert">We couldn’t submit your report. Please try again.</p>}
+              {userId && listing.seller_id !== userId ? (
+                <details>
+                  <summary>Report this listing</summary>
+                  <form action={reportListing} className="listing-report-form">
+                    <input type="hidden" name="slug" value={slug} />
+                    <label htmlFor="report-reason">Reason</label>
+                    <select id="report-reason" name="reason" required defaultValue="">
+                      <option value="" disabled>Select a reason</option>
+                      <option>Fraud or scam</option>
+                      <option>Prohibited or illegal item</option>
+                      <option>Misleading information</option>
+                      <option>Duplicate listing</option>
+                      <option>Other</option>
+                    </select>
+                    <label htmlFor="report-details">Additional details (optional)</label>
+                    <textarea id="report-details" name="details" rows={3} maxLength={1000} placeholder="Share relevant details..." />
+                    <button className="btn btn-outline" type="submit">Submit report</button>
+                  </form>
+                </details>
+              ) : !userId ? (
+                <p><Link href="/login">Sign in</Link> to report this listing.</p>
+              ) : null}
             </div>
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
