@@ -2,10 +2,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import ListingActions from "@/app/components/listing-actions";
 
-type Listing = { id: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
+type Listing = { id: string; slug: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; profile_error?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; profile_error?: string; deleted?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
@@ -14,7 +15,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const userId = authData.claims.sub;
   const email = typeof authData.claims.email === "string" ? authData.claims.email : "Account";
   const [{ data: listingsData }, { data: sellerProfile }] = await Promise.all([
-    supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false }),
+    supabase.from("listings").select("id, slug, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false }),
     supabase.from("profiles").select("username").eq("id", userId).maybeSingle(),
   ]);
   const listings = (listingsData ?? []) as Listing[];
@@ -31,7 +32,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <div><div className="eyebrow">Seller dashboard</div><h1>Your marketplace.</h1><p>Signed in as <strong>{email}</strong></p></div>
           <div className="dashboard-actions"><Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link>{sellerProfile?.username && <Link className="btn btn-outline" href={"/sellers/" + sellerProfile.username + "?edit=1"}>Edit profile</Link>}</div>
         </div>
-        {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}
+        {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}{params.deleted === "1" && <p className="dashboard-alert success">Your listing has been removed.</p>}
         {params.error && <p className="dashboard-alert">{params.error}</p>}
         {params.profile_error && <p className="dashboard-alert">{params.profile_error}</p>}
         <div className="dashboard-stats">
@@ -42,7 +43,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <section className="dashboard-listings">
           <div className="dashboard-section-heading"><div><div className="eyebrow">Your offers</div><h2>Listings</h2></div></div>
           {listings.length === 0 ? <div className="dashboard-empty"><div className="dashboard-empty-icon">◈</div><h3>Your first listing starts here.</h3><p>Show people what you sell or the services you offer.</p><Link className="btn" href="/account/listings/new">Create your first listing</Link></div> : (
-            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: listing.currency }).format(listing.price)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span></article>)}</div>
+            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: listing.currency }).format(listing.price)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
           )}
         </section>
         <Link className="auth-back" href="/">← Back to marketplace</Link>
