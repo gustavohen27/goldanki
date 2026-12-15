@@ -1,9 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { recordLegalAcceptance, TERMS_VERSION } from "@/lib/legal-acceptance";
 
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const requestedNext = request.nextUrl.searchParams.get("next") ?? "/account";
+  const legalAcceptanceVersion = request.nextUrl.searchParams.get("legal_acceptance");
   let safeNext = new URL("/account", request.url);
   try {
     const candidate = new URL(requestedNext, request.url);
@@ -23,6 +25,22 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
+      if (legalAcceptanceVersion !== null) {
+        if (legalAcceptanceVersion !== TERMS_VERSION) {
+          return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
+        }
+
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (userError || !user) {
+          return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
+        }
+
+        const { error: acceptanceError } = await recordLegalAcceptance(supabase, user.id);
+        if (acceptanceError) {
+          return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
+        }
+      }
+
       return NextResponse.redirect(safeNext);
     }
   }
