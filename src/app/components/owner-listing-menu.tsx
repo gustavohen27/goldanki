@@ -23,7 +23,6 @@ export default function OwnerListingMenu({
     try {
       if (navigator.share) {
         await navigator.share({ title: "Goldanki listing", url });
-        setShareMessage("Share options opened.");
       } else {
         await navigator.clipboard.writeText(url);
         setShareMessage("Link copied.");
