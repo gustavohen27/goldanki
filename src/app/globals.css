@@ -332,7 +332,7 @@ button { cursor: pointer; }
 .listing-detail-panel { padding: 18px 0; border-top: 1px solid var(--line); }
 .listing-seller-name { display: block; font-size: 13px; }
 .listing-detail-panel p { margin: 7px 0 0; color: #777; font-size: 11px; line-height: 1.6; }
-.listing-detail-panel .listing-seller-bio { margin-top: 12px; color: #555; }
+.listing-detail-panel .listing-seller-bio { margin-top: 12px; color: #555; } .listing-detail-panel .listing-seller-bio { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; }
 .listing-contact-note { padding: 14px; border-radius: 9px; background: #fff8e8; }
 .listing-contact-note strong { font-size: 12px; }
 .listing-contact-note p { margin: 6px 0 0; color: #77613a; font-size: 10px; line-height: 1.6; }
