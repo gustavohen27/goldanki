@@ -65,8 +65,9 @@ export default async function ModerationPage({
   return (
     <main className="account-page account-page-wide">
       <div className="account-dashboard">
-        <header className="dashboard-header"><SiteNavigation />
+        <header className="dashboard-header">
           <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <SiteNavigation />
           <AccountMenu />
         </header>
 
