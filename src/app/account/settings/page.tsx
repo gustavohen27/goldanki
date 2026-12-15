@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { saveSellerSettings } from "./actions";
 
-type Profile = { display_name: string; username: string | null; bio: string | null; city: string | null; state: string | null; country: string };
+type Profile = { display_name: string; username: string | null; bio: string | null; city: string | null; state: string | null; country: string; avatar_path: string | null };
 type Contacts = { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null };
 
 export default async function SellerSettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
@@ -14,7 +14,7 @@ export default async function SellerSettingsPage({ searchParams }: { searchParam
   if (authError || typeof sellerId !== "string") redirect("/login");
 
   const [{ data: profile }, { data: contacts }, { data: publicContacts }] = await Promise.all([
-    supabase.from("profiles").select("display_name, username, bio, city, state, country").eq("id", sellerId).maybeSingle(),
+    supabase.from("profiles").select("display_name, username, bio, city, state, country, avatar_path").eq("id", sellerId).maybeSingle(),
     supabase.from("seller_private_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", sellerId).maybeSingle(),
     supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", sellerId).maybeSingle(),
   ]);
@@ -36,6 +36,7 @@ export default async function SellerSettingsPage({ searchParams }: { searchParam
           <section className="settings-section">
             <h2>Public profile</h2>
             <p className="settings-help">These details appear on your seller page.</p>
+            <label>Profile photo <small>JPG, PNG, or WebP · maximum 2 MB</small><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" /></label>
             <label>Display name<input name="display_name" required minLength={2} maxLength={60} defaultValue={p?.display_name ?? ""} /></label>
             <label>Username <small>Your public profile address: /sellers/username</small><input name="username" required minLength={3} maxLength={24} pattern="[a-z0-9_]+" defaultValue={p?.username ?? ""} placeholder="your_username" /></label>
             <label>Bio<textarea name="bio" rows={4} maxLength={500} defaultValue={p?.bio ?? ""} placeholder="Tell buyers a little about yourself." /></label>
