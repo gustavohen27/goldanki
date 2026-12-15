@@ -18,7 +18,10 @@ export async function createListing(formData: FormData) {
   const rawPrice = String(formData.get("price") ?? "").trim();
   const paymentMethods = formData.getAll("payment_methods").map(String).filter((value) => allowedPayments.has(value));
   const showBitcoinWallet = formData.get("show_bitcoin_wallet") === "on";
+  const city = String(formData.get("city") ?? "").trim();
+  const state = String(formData.get("state") ?? "").trim();
 
+  if (city.length > 80 || state.length > 80) fail("City and state must contain no more than 80 characters each.");
   if (title.length < 5 || title.length > 100) fail("The title must contain between 5 and 100 characters.");
   if (description.length < 20 || description.length > 10000) fail("The description must contain between 20 and 10,000 characters.");
   if (!categoryId) fail("Choose a category.");
@@ -52,6 +55,7 @@ export async function createListing(formData: FormData) {
     condition,
     price: rawPrice ? Number(rawPrice) : null, currency: "BRL",
     is_price_negotiable: !rawPrice, accepted_payment_methods: paymentMethods,
+    city: city || null, state: state || null, country: "BR",
     status: "published", published_at: new Date().toISOString(),
   }).select("id").single();
 
