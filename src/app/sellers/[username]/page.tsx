@@ -17,7 +17,7 @@ export default async function PublicSellerPage({
   params, searchParams,
 }: {
   params: Promise<{ username: string }>;
-  searchParams: Promise<{ edit?: string; saved?: string; error?: string }>;
+  searchParams: Promise<{ edit?: string; saved?: string; image_saved?: string; error?: string }>;
 }) {
   const [{ username }, queryParams] = await Promise.all([params, searchParams]);
   const supabase = await createClient();
