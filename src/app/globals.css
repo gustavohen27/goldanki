@@ -708,3 +708,17 @@ button { cursor: pointer; }
   .listing-image-carousel { aspect-ratio: 4 / 3; }
   .listing-gallery-arrow { width: 38px; height: 54px; font-size: 40px; }
 }
+
+
+/* Owner actions beside the favorite control on marketplace cards */
+.marketplace-card-top-actions { position: absolute; z-index: 4; top: 12px; right: 12px; display: flex; align-items: center; gap: 7px; }
+.marketplace-card-top-actions > .saved-listing-button { position: static; }
+.owner-listing-menu { position: relative; }
+.owner-listing-menu > summary { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #e7e7e7; border-radius: 50%; background: #fff; color: #222; font: 800 23px/1 'DM Sans',sans-serif; cursor: pointer; list-style: none; }
+.owner-listing-menu > summary::-webkit-details-marker { display: none; }
+.owner-listing-menu > summary:hover { border-color: var(--accent); background: #fff8e8; }
+.owner-listing-menu-popover { position: absolute; top: calc(100% + 8px); right: 0; display: grid; min-width: 170px; padding: 6px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; box-shadow: 0 12px 30px #00000018; }
+.owner-listing-menu-popover a, .owner-listing-menu-popover button { display: block; width: 100%; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: #333; text-align: left; font: 600 12px 'DM Sans',sans-serif; cursor: pointer; }
+.owner-listing-menu-popover a:hover, .owner-listing-menu-popover button:hover { background: #fff7e5; }
+.owner-listing-menu-popover button { color: #a33b31; }
+.owner-listing-menu-popover button:hover { background: #fff1ef; }
