@@ -20,10 +20,13 @@ export default async function PublicSellerPage({
   params: Promise<{ username: string }>;
   searchParams: Promise<{ edit?: string; saved?: string; image_saved?: string; error?: string }>;
 }) {
-  const [{ username }, queryParams] = await Promise.all([params, searchParams]);
+  const [{ username: profileIdentifier }, queryParams] = await Promise.all([params, searchParams]);
   const supabase = await createClient();
+  const isProfileId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(profileIdentifier);
   const [{ data }, { data: authData }] = await Promise.all([
-    supabase.from("profiles").select("id, display_name, username, bio, city, state, country, avatar_path, banner_path").eq("username", username.toLowerCase()).maybeSingle(),
+    isProfileId
+      ? supabase.from("profiles").select("id, display_name, username, bio, city, state, country, avatar_path, banner_path").eq("id", profileIdentifier).maybeSingle()
+      : supabase.from("profiles").select("id, display_name, username, bio, city, state, country, avatar_path, banner_path").eq("username", profileIdentifier.toLowerCase()).maybeSingle(),
     supabase.auth.getClaims(),
   ]);
   if (!data) notFound();
