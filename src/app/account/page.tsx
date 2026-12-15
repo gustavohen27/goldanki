@@ -50,7 +50,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main">{listing.listing_images?.length ? <img className="listing-row-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt="" /> : null}<div className="listing-row-text"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : formatListingPrice(listing.price, listing.currency)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
           )}
         </section>
-        <Link className="auth-back" href="/">← Back to marketplace</Link>
+        <Link className="auth-back" href="/marketplace">← Back to marketplace</Link>
       </div>
     </main>
   );
