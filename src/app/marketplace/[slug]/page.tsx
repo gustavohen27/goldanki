@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
+import OwnerListingMenu from "@/app/components/owner-listing-menu";
 import { formatListingPrice } from "@/lib/format-listing-price";
 import { reportListing } from "./actions";
 import ListingImageCarousel from "./listing-image-carousel";
@@ -120,7 +121,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
           </section>
 
           <aside className="listing-detail-sidebar">
-            <div className="listing-detail-price-row"><div className="listing-detail-price">{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /></div>
+            <div className="listing-detail-price-row"><div className="listing-detail-price">{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div><div className="listing-detail-actions"><SavedListingButton listingId={listing.id} initialSaved={Boolean(savedRow)} /><OwnerListingMenu listingId={listing.id} slug={slug} isOwner={userId === listing.seller_id} isAuthenticated={typeof userId === "string"} /></div></div>
             <div className="listing-detail-panel">
               <h2>Seller</h2>
               <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
@@ -142,28 +143,6 @@ export default async function ListingDetailPage({ params, searchParams }: { para
               {queryParams.report_error === "duplicate" && <p className="dashboard-alert">You have already reported this listing.</p>}
               {queryParams.report_error === "unavailable" && <p className="dashboard-alert">This listing cannot be reported.</p>}
               {queryParams.report_error === "failed" && <p className="dashboard-alert">We couldn’t submit your report. Please try again.</p>}
-              {userId && listing.seller_id !== userId ? (
-                <details>
-                  <summary>Report this listing</summary>
-                  <form action={reportListing} className="listing-report-form">
-                    <input type="hidden" name="slug" value={slug} />
-                    <label htmlFor="report-reason">Reason</label>
-                    <select id="report-reason" name="reason" required defaultValue="">
-                      <option value="" disabled>Select a reason</option>
-                      <option>Fraud or scam</option>
-                      <option>Prohibited or illegal item</option>
-                      <option>Misleading information</option>
-                      <option>Duplicate listing</option>
-                      <option>Other</option>
-                    </select>
-                    <label htmlFor="report-details">Additional details (optional)</label>
-                    <textarea id="report-details" name="details" rows={3} maxLength={1000} placeholder="Share relevant details..." />
-                    <button className="btn btn-outline" type="submit">Submit report</button>
-                  </form>
-                </details>
-              ) : !userId ? (
-                <Link className="listing-report-signup" href="/signup">Create an account to report this listing.</Link>
-              ) : null}
             </div>
           </aside>
         </div>
