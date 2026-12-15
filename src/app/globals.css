@@ -215,3 +215,57 @@ button { cursor: pointer; }
 .google-auth-button:hover { background: #fafafa; border-color: #cfcfcf; }
 .google-auth-button:disabled { opacity: .6; cursor: wait; }
 .google-g { font: 800 16px Arial, sans-serif; color: #4285f4; }
+
+
+/* Seller dashboard and listing creation */
+.account-page-wide { display: block; padding: 42px 18px 70px; }
+.account-dashboard { width: min(100%, 1060px); margin: 0 auto; }
+.dashboard-header, .dashboard-welcome, .dashboard-section-heading, .listing-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.dashboard-header { padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+.text-link-button { border: 0; background: transparent; color: #666; font: inherit; font-size: 12px; cursor: pointer; }
+.dashboard-welcome { padding: 42px 0 30px; }
+.dashboard-welcome h1 { font: 800 38px/1.1 Manrope,sans-serif; letter-spacing: -1.8px; margin: 12px 0 8px; }
+.dashboard-welcome p { color: #777; font-size: 12px; margin: 0; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.dashboard-stat { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.dashboard-stat span { display: block; color: #888; font-size: 11px; }
+.dashboard-stat strong { display: block; margin-top: 10px; font: 800 27px Manrope,sans-serif; }
+.dashboard-stat strong small { color: #999; font: 600 13px 'DM Sans',sans-serif; }
+.dashboard-listings { margin-top: 44px; }
+.dashboard-section-heading h2 { margin: 8px 0 18px; font: 800 25px Manrope,sans-serif; letter-spacing: -1px; }
+.dashboard-empty { padding: 48px 20px; border: 1px dashed #ddd; border-radius: 14px; text-align: center; background: #fff; }
+.dashboard-empty-icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 12px; background: #fff3d2; font-size: 24px; }
+.dashboard-empty h3 { margin: 0 0 8px; font: 800 18px Manrope,sans-serif; }
+.dashboard-empty p { margin: 0 0 20px; color: #888; font-size: 12px; }
+.listing-table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.listing-row { padding: 17px 20px; border-bottom: 1px solid var(--line); }
+.listing-row:last-child { border-bottom: 0; }
+.listing-row-main { flex: 1; min-width: 0; }
+.listing-row-main strong, .listing-row-main span { display: block; }
+.listing-row-main strong { font-size: 13px; }
+.listing-row-main span { margin-top: 5px; color: #999; font-size: 10px; }
+.listing-row-price { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.listing-status { padding: 6px 9px; border-radius: 20px; background: #f2f2f2; color: #666; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.status-published { background: #eaf6ed; color: #28733c; }
+.status-paused { background: #fff4d8; color: #805900; }
+.dashboard-alert { margin: 0 0 18px; padding: 12px 14px; border-radius: 8px; background: #fff0ed; color: #8d3327; font-size: 12px; }
+.dashboard-alert.success { background: #edf8ef; color: #276b37; }
+.listing-form-card { width: min(100%, 620px); }
+.listing-form { gap: 15px; }
+.listing-form select, .listing-form textarea { width: 100%; border: 1px solid #e4e4e4; border-radius: 8px; padding: 13px 14px; color: #161616; background: #fff; outline: none; font: 13px 'DM Sans',sans-serif; }
+.listing-form select:focus, .listing-form textarea:focus { border-color: #ffb300; box-shadow: 0 0 0 3px #ffb30022; }
+.listing-form label small { color: #999; font-size: 10px; font-weight: 400; }
+.payment-fieldset { display: flex; flex-wrap: wrap; gap: 12px 18px; padding: 14px; border: 1px solid var(--line); border-radius: 9px; }
+.payment-fieldset legend { padding: 0 6px; color: #333; font-size: 11px; font-weight: 800; }
+.payment-fieldset label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; }
+.payment-fieldset input { accent-color: #ffb300; }
+.listing-form-note { margin: 0; color: #888; font-size: 10px; line-height: 1.6; }
+@media (max-width: 620px) {
+  .account-page-wide { padding: 25px 16px 50px; }
+  .dashboard-welcome { align-items: flex-start; flex-direction: column; }
+  .dashboard-welcome h1 { font-size: 32px; }
+  .dashboard-stats { grid-template-columns: 1fr; }
+  .listing-row { align-items: flex-start; flex-wrap: wrap; }
+  .listing-row-main { flex-basis: 100%; }
+  .listing-row-price { margin-right: auto; }
+}
