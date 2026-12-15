@@ -25,9 +25,11 @@ export async function createListing(formData: FormData) {
   if (!category) fail("Choose a valid category.");
   const kind = category.slug === "services" ? "service" : "product";
   const productFormat = category.slug === "digital-products" ? "digital" : "physical";
-  const condition = kind === "service" || productFormat === "digital"
+  const condition = kind === "service"
     ? "not_applicable"
-    : String(formData.get("condition") ?? "new");
+    : productFormat === "digital"
+      ? "new"
+      : String(formData.get("condition") ?? "new");
   if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) fail("Choose a valid product condition.");
   if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) fail("Enter a valid non-negative price.");
   if (paymentMethods.length === 0) fail("Select at least one payment method.");
