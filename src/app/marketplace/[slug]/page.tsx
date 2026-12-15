@@ -1,0 +1,129 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+type Listing = {
+  id: string;
+  title: string;
+  description: string;
+  kind: "product" | "service";
+  product_format: "physical" | "digital" | null;
+  condition: "new" | "used" | "not_applicable";
+  price: number | null;
+  currency: string;
+  is_price_negotiable: boolean;
+  accepted_payment_methods: string[];
+  city: string | null;
+  state: string | null;
+  country: string;
+  created_at: string;
+  categories: { name: string; slug: string } | null;
+  profiles: {
+    display_name: string;
+    username: string | null;
+    bio: string | null;
+    city: string | null;
+    state: string | null;
+    country: string;
+  } | null;
+};
+
+function formatPrice(price: number | null, currency: string, negotiable: boolean) {
+  if (price === null) return "Contact for price";
+  const formatted = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: currency.trim() || "BRL",
+  }).format(price);
+  return negotiable ? `From ${formatted}` : formatted;
+}
+
+const paymentLabels: Record<string, string> = {
+  bitcoin: "Bitcoin",
+  pix: "Pix",
+  bank_transfer: "Bank transfer",
+  cash: "Cash",
+  other: "Other",
+};
+
+export default async function ListingDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("listings")
+    .select(`
+      id, title, description, kind, product_format, condition, price,
+      currency, is_price_negotiable, accepted_payment_methods,
+      city, state, country, created_at,
+      categories(name, slug),
+      profiles!listings_seller_id_fkey(display_name, username, bio, city, state, country)
+    `)
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+
+  if (!data) notFound();
+  const listing = data as unknown as Listing;
+  const sellerLocation = [listing.profiles?.city || listing.city, listing.profiles?.state || listing.state]
+    .filter(Boolean).join(", ");
+  const paymentMethods = listing.accepted_payment_methods
+    .map((method) => paymentLabels[method] ?? method)
+    .join(", ");
+
+  return (
+    <main className="listing-detail-page">
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <nav className="nav" aria-label="Main navigation">
+            <Link href="/marketplace">Marketplace</Link>
+            <Link href="/#categories">Categories</Link>
+            <Link href="/#how-it-works">How it works</Link>
+          </nav>
+          <div className="header-actions">
+            <Link className="text-link" href="/login">Sign in</Link>
+            <Link className="btn" href="/account/listings/new">Start selling</Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="container listing-detail-wrap">
+        <Link className="auth-back" href="/marketplace">← Back to marketplace</Link>
+        <div className="listing-detail-grid">
+          <section className="listing-detail-main">
+            <div className="listing-detail-art">
+              <span>{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
+              <small>{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL PRODUCT" : "PHYSICAL PRODUCT"}</small>
+            </div>
+            <div className="listing-detail-heading">
+              <div className="eyebrow">{listing.categories?.name ?? "Listing"}</div>
+              <h1>{listing.title}</h1>
+              <p>{listing.kind === "service" ? "Service offered by an independent seller" : listing.product_format === "digital" ? "Digital product" : `Physical product · ${listing.condition === "used" ? "Used" : "New"}`}</p>
+            </div>
+            <section className="listing-description">
+              <h2>About this offer</h2>
+              <p>{listing.description}</p>
+            </section>
+          </section>
+
+          <aside className="listing-detail-sidebar">
+            <div className="listing-detail-price">{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</div>
+            <div className="listing-detail-panel">
+              <h2>Seller</h2>
+              <strong className="listing-seller-name">{listing.profiles?.display_name || "Goldanki seller"}</strong>
+              {sellerLocation && <p>{sellerLocation}</p>}
+              {listing.profiles?.bio && <p className="listing-seller-bio">{listing.profiles.bio}</p>}
+            </div>
+            <div className="listing-detail-panel">
+              <h2>Payment methods</h2>
+              <p>{paymentMethods || "Discuss directly with the seller."}</p>
+            </div>
+            <div className="listing-contact-note">
+              <strong>Connect directly.</strong>
+              <p>Contact details will be available when the seller profile contact options are set up. Goldanki does not process or hold payments.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  );
+}
