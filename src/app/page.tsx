@@ -130,7 +130,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><Link href="#categories">Explore</Link><Link href="#how-it-works">About</Link><Link href="mailto:hello@goldanki.com">Contact</Link></div></div></footer>
+      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><Link href="#categories">Explore</Link><Link href="#how-it-works">About</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="mailto:goldanki@protonmail.com">Contact</Link></div></div></footer>
     </main>
   );
 }
