@@ -21,6 +21,7 @@ export default function ListingCreateForm({ categories }: { categories: Category
   const [condition, setCondition] = useState("new");
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const selectedImageFiles = useRef<File[]>([]);
 
   useEffect(() => {
     if (state?.paymentMethods) setPaymentMethods(state.paymentMethods);
@@ -46,7 +47,7 @@ export default function ListingCreateForm({ categories }: { categories: Category
         <div><strong>Listing photos</strong><small>Up to 5 images · JPG, PNG, or WebP · 2 MB maximum per image.</small></div>
         <input ref={imageInputRef} className="listing-image-input-hidden" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => {
           const selected = Array.from(event.target.files ?? []);
-          const combined = [...(imageInputRef.current?.files ? Array.from(imageInputRef.current.files) : []), ...selected].slice(0, 5);
+          const combined = [...selectedImageFiles.current, ...selected].slice(0, 5);
           const transfer = new DataTransfer();
           combined.forEach((file) => transfer.items.add(file));
           if (imageInputRef.current) imageInputRef.current.files = transfer.files;
