@@ -915,20 +915,20 @@ button { cursor: pointer; }
 }
 
 
-/* Stack the two hero labels together with matching angles */
+/* Keep the two hero labels straight and neatly stacked higher */
 .hero-art .tag-one {
-  top: 42px;
+  top: 12px;
   right: 0;
-  transform: rotate(4deg);
+  transform: rotate(0deg);
 }
 .hero-art .tag-two {
-  top: 91px;
+  top: 59px;
   right: 0;
   bottom: auto;
   left: auto;
-  transform: rotate(4deg);
+  transform: rotate(0deg);
 }
 @media (max-width: 600px) {
-  .hero-art .tag-one { top: 15px; right: -3px; }
-  .hero-art .tag-two { top: 64px; right: -3px; bottom: auto; left: auto; }
+  .hero-art .tag-one { top: 4px; right: -3px; }
+  .hero-art .tag-two { top: 51px; right: -3px; bottom: auto; left: auto; }
 }
