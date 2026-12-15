@@ -163,7 +163,6 @@ export default async function ListingDetailPage({ params, searchParams }: { para
                 <Link className="listing-report-signup" href="/signup">Create an account to report this listing.</Link>
               ) : null}
             </div>
-      </div>
           </aside>
         </div>
       </div>
