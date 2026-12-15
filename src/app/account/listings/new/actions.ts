@@ -15,18 +15,20 @@ export async function createListing(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const categoryId = String(formData.get("category_id") ?? "");
-  const kind = String(formData.get("kind") ?? "product");
-  const productFormat = String(formData.get("product_format") ?? "physical");
-  const condition = String(formData.get("condition") ?? "new");
   const rawPrice = String(formData.get("price") ?? "").trim();
   const paymentMethods = formData.getAll("payment_methods").map(String).filter((value) => allowedPayments.has(value));
 
   if (title.length < 5 || title.length > 100) fail("The title must contain between 5 and 100 characters.");
   if (description.length < 20 || description.length > 10000) fail("The description must contain between 20 and 10,000 characters.");
-  if (!["product", "service"].includes(kind)) fail("Choose a valid offer type.");
-  if (kind === "product" && !["physical", "digital"].includes(productFormat)) fail("Choose a valid product format.");
-  if (kind === "product" && !["new", "used"].includes(condition)) fail("Choose a valid product condition.");
   if (!categoryId) fail("Choose a category.");
+  const { data: category } = await supabase.from("categories").select("slug").eq("id", categoryId).eq("is_active", true).maybeSingle();
+  if (!category) fail("Choose a valid category.");
+  const kind = category.slug === "services" ? "service" : "product";
+  const productFormat = category.slug === "digital-products" ? "digital" : "physical";
+  const condition = kind === "service" || productFormat === "digital"
+    ? "not_applicable"
+    : String(formData.get("condition") ?? "new");
+  if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) fail("Choose a valid product condition.");
   if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) fail("Enter a valid non-negative price.");
   if (paymentMethods.length === 0) fail("Select at least one payment method.");
 
@@ -35,7 +37,7 @@ export async function createListing(formData: FormData) {
   const { error } = await supabase.from("listings").insert({
     seller_id: sellerId, category_id: categoryId, title, slug, description, kind,
     product_format: kind === "product" ? productFormat : null,
-    condition: kind === "product" ? condition : "not_applicable",
+    condition,
     price: rawPrice ? Number(rawPrice) : null, currency: "BRL",
     is_price_negotiable: !rawPrice, accepted_payment_methods: paymentMethods,
     status: "published", published_at: new Date().toISOString(),
