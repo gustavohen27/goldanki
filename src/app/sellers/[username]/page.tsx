@@ -66,7 +66,7 @@ export default async function PublicSellerPage({
               <form action={saveSellerProfile} className="seller-inline-editor">
                 <section className="settings-section">
                   <h2>Profile appearance</h2>
-                  <label>Profile photo <small>JPG, PNG, or WebP · maximum 2 MB</small><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+                  <label className="seller-photo-picker">{avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{profile.display_name.slice(0, 1).toUpperCase()}</span>}<div><strong>Change profile photo</strong><small>Click the photo to choose a new image · JPG, PNG, or WebP · maximum 2 MB</small></div><input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" /></label>
                   <label>Profile banner <small>JPG, PNG, or WebP · maximum 2 MB</small><input name="banner" type="file" accept="image/jpeg,image/png,image/webp" /></label>
                 </section>
                 <section className="settings-section">
