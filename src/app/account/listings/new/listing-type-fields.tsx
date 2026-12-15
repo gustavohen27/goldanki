@@ -10,8 +10,8 @@ const categoryGroups = [
   { slug: "services", title: "Services", description: "Skills, professional work and services.", icon: "✳" },
 ];
 
-export default function ListingTypeFields({ categories, children, condition, onConditionChange }: { categories: Category[]; children: ReactNode; condition: string; onConditionChange: (value: string) => void }) {
-  const [selectedId, setSelectedId] = useState("");
+export default function ListingTypeFields({ categories, children, condition, onConditionChange, initialCategoryId = "" }: { categories: Category[]; children: ReactNode; condition: string; onConditionChange: (value: string) => void; initialCategoryId?: string }) {
+  const [selectedId, setSelectedId] = useState(initialCategoryId);
   const selected = categories.find((category) => category.id === selectedId);
   const selectedSlug = selected?.slug ?? "";
   const isService = selectedSlug === "services";
