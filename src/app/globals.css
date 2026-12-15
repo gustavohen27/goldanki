@@ -475,3 +475,21 @@ button { cursor: pointer; }
   .seller-inline-editor .settings-location-grid { grid-template-columns: 1fr; }
   .seller-media-edit { opacity: 1; transform: none; }
 }
+
+
+/* Center profile photo and banner camera controls */
+.seller-media-edit,
+.seller-media-avatar .seller-media-edit {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+.seller-media-form:hover .seller-media-edit,
+.seller-media-form:focus-within .seller-media-edit {
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 620px) {
+  .seller-media-edit { transform: translate(-50%, -50%); }
+}
