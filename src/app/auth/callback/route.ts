@@ -25,18 +25,34 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) {
+        return NextResponse.redirect(new URL("/login?error=confirmation", request.url));
+      }
+
       if (legalAcceptanceVersion !== null) {
         if (legalAcceptanceVersion !== TERMS_VERSION) {
           return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
         }
 
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
-        if (userError || !user) {
+        const { error: acceptanceError } = await recordLegalAcceptance(supabase, user.id);
+        if (acceptanceError) {
+          return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
+        }
+      } else {
+        const { data: existingAcceptance, error: lookupError } = await supabase
+          .from("legal_acceptances")
+          .select("user_id")
+          .eq("user_id", user.id)
+          .eq("terms_version", TERMS_VERSION)
+          .eq("privacy_version", TERMS_VERSION)
+          .maybeSingle();
+
+        if (lookupError) {
           return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
         }
 
-        const { error: acceptanceError } = await recordLegalAcceptance(supabase, user.id);
-        if (acceptanceError) {
+        if (!existingAcceptance) {
           return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
         }
       }
