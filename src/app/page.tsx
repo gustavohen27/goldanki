@@ -67,8 +67,7 @@ export default async function Home() {
             <div className="hero-art" aria-label="Goldanki marketplace illustration">
               <div className="art-circle" />
               <div className="floating-tag tag-one">✦ YOUR NEXT GREAT FIND</div>
-              <div className="art-card"><div className="art-card-top"><span>GOLDANKI MARKETPLACE</span><span>₿</span></div><div className="art-product">◈</div><div className="art-card-bottom">Made to be found.</div></div>
-              <div className="floating-tag tag-two">₿ PEER-TO-PEER BY DESIGN</div>
+              <div className="art-card"><div className="art-card-top"><span>GOLDANKI MARKETPLACE</span><span>₿</span></div><div className="art-product">◈</div><div className="art-card-bottom">Made to be found.</div><div className="floating-tag tag-two">₿ PEER-TO-PEER BY DESIGN</div></div>
             </div>
           </div>
           <form className="search-wrap" action="/marketplace" method="get">
