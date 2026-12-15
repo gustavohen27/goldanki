@@ -2,27 +2,44 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function AccountPage() {
+type Listing = { id: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string };
+
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string }> }) {
+  const params = await searchParams;
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
+  const { data: authData, error: authError } = await supabase.auth.getClaims();
+  if (authError || !authData?.claims?.sub) redirect("/login");
 
-  if (error || !data?.claims) {
-    redirect("/login");
-  }
-
-  const email = typeof data.claims.email === "string" ? data.claims.email : "Account";
+  const userId = authData.claims.sub;
+  const email = typeof authData.claims.email === "string" ? authData.claims.email : "Account";
+  const { data } = await supabase.from("listings").select("id, title, price, currency, status, kind, created_at").eq("seller_id", userId).order("created_at", { ascending: false });
+  const listings = (data ?? []) as Listing[];
+  const activeCount = listings.filter((listing) => listing.status === "published").length;
 
   return (
-    <main className="account-page">
-      <div className="account-panel">
-        <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
-        <div className="eyebrow">Your account</div>
-        <h1>Welcome to Goldanki.</h1>
-        <p>You are signed in as <strong>{email}</strong>.</p>
-        <p className="account-note">Your seller dashboard and listing management will be built in the next development step.</p>
-        <form action="/auth/signout" method="post">
-          <button className="btn" type="submit">Sign out</button>
-        </form>
+    <main className="account-page account-page-wide">
+      <div className="account-dashboard">
+        <header className="dashboard-header">
+          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <form action="/auth/signout" method="post"><button className="text-link-button" type="submit">Sign out</button></form>
+        </header>
+        <div className="dashboard-welcome">
+          <div><div className="eyebrow">Seller dashboard</div><h1>Your marketplace.</h1><p>Signed in as <strong>{email}</strong></p></div>
+          <Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link>
+        </div>
+        {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}
+        {params.error && <p className="dashboard-alert">{params.error}</p>}
+        <div className="dashboard-stats">
+          <div className="dashboard-stat"><span>Active listings</span><strong>{activeCount} <small>/ 5</small></strong></div>
+          <div className="dashboard-stat"><span>Total listings</span><strong>{listings.length}</strong></div>
+          <div className="dashboard-stat"><span>Remaining active slots</span><strong>{Math.max(0, 5 - activeCount)}</strong></div>
+        </div>
+        <section className="dashboard-listings">
+          <div className="dashboard-section-heading"><div><div className="eyebrow">Your offers</div><h2>Listings</h2></div></div>
+          {listings.length === 0 ? <div className="dashboard-empty"><div className="dashboard-empty-icon">◈</div><h3>Your first listing starts here.</h3><p>Show people what you sell or the services you offer.</p><Link className="btn" href="/account/listings/new">Create your first listing</Link></div> : (
+            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : new Intl.NumberFormat("pt-BR", { style: "currency", currency: listing.currency }).format(listing.price)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span></article>)}</div>
+          )}
+        </section>
         <Link className="auth-back" href="/">← Back to marketplace</Link>
       </div>
     </main>
