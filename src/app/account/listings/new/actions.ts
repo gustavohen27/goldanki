@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 const allowedPayments = new Set(["bitcoin", "pix", "bank_transfer", "cash", "other"]);
+const allowedCurrencies = new Set(["BRL", "USD", "EUR", "BTC"]);
 type ListingActionState = { error: string } | null;
 function fail(message: string): ListingActionState { return { error: message }; }
 
@@ -17,11 +18,13 @@ export async function createListing(_previousState: ListingActionState, formData
   const description = String(formData.get("description") ?? "").trim();
   const categoryId = String(formData.get("category_id") ?? "");
   const rawPrice = String(formData.get("price") ?? "").trim();
+  const currency = String(formData.get("currency") ?? "BRL").trim().toUpperCase();
   const paymentMethods = formData.getAll("payment_methods").map(String).filter((value) => allowedPayments.has(value));
   const showBitcoinWallet = formData.get("show_bitcoin_wallet") === "on";
   const city = String(formData.get("city") ?? "").trim();
   const state = String(formData.get("state") ?? "").trim();
 
+  if (!allowedCurrencies.has(currency)) return fail("Choose a supported price currency.");
   if (city.length > 80 || state.length > 80) return fail("City and state must contain no more than 80 characters each.");
   if (title.length < 5 || title.length > 100) return fail("The title must contain between 5 and 100 characters.");
   if (description.length < 20 || description.length > 10000) return fail("The description must contain between 20 and 10,000 characters.");
@@ -36,7 +39,13 @@ export async function createListing(_previousState: ListingActionState, formData
       ? "new"
       : String(formData.get("condition") ?? "new");
   if (kind === "product" && !["new", "used", "not_applicable"].includes(condition)) return fail("Choose a valid product condition.");
-  if (rawPrice && (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0)) return fail("Enter a valid non-negative price.");
+  if (rawPrice) {
+    const decimalPlaces = rawPrice.split(".")[1]?.length ?? 0;
+    const maxDecimals = currency === "BTC" ? 8 : 2;
+    if (!Number.isFinite(Number(rawPrice)) || Number(rawPrice) < 0 || decimalPlaces > maxDecimals) {
+      return fail(currency === "BTC" ? "Enter a valid Bitcoin price with up to 8 decimal places." : "Enter a valid price with up to 2 decimal places.");
+    }
+  }
   if (paymentMethods.length === 0) return fail("Select at least one payment method.");
   if (showBitcoinWallet && !paymentMethods.includes("bitcoin")) {
     return fail("Select Bitcoin as a payment method to display your Bitcoin address.");
@@ -54,7 +63,7 @@ export async function createListing(_previousState: ListingActionState, formData
     seller_id: sellerId, category_id: categoryId, title, slug, description, kind,
     product_format: kind === "product" ? productFormat : null,
     condition,
-    price: rawPrice ? Number(rawPrice) : null, currency: "BRL",
+    price: rawPrice ? Number(rawPrice) : null, currency,
     is_price_negotiable: !rawPrice, accepted_payment_methods: paymentMethods,
     city: city || null, state: state || null, country: "BR",
     status: "published", published_at: new Date().toISOString(),
