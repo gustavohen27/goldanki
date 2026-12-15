@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import SiteNavigation from "@/app/components/site-navigation";
 import SavedListingButton from "@/app/components/saved-listing-button";
 import OwnerListingMenu from "@/app/components/owner-listing-menu";
 import { formatListingPrice } from "@/lib/format-listing-price";
@@ -78,11 +79,7 @@ export default async function MarketplacePage({
       <header className="site-header">
         <div className="container header-inner">
           <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
-          <nav className="nav" aria-label="Main navigation">
-            <Link href="/marketplace">Marketplace</Link>
-            <Link href="/#categories">Categories</Link>
-            <Link href="/#how-it-works">How it works</Link>
-          </nav>
+          <SiteNavigation />
           <AccountMenu />
         </div>
       </header>
