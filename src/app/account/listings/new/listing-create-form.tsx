@@ -17,9 +17,9 @@ export default function ListingCreateForm({ categories }: { categories: Category
       <ListingTypeFields categories={categories}>
         <label>Listing title<input name="title" required minLength={5} maxLength={100} placeholder="Give your listing a clear title" /></label>
       </ListingTypeFields>
-      <div className="settings-location-grid">
-        <label>Price<input name="price" type="number" min="0" step={currency === "BTC" ? "0.00000001" : "0.01"} placeholder="Leave blank for contact price" /></label>
+      <div className="listing-price-currency-grid">
         <label>Currency<select name="currency" value={currency} onChange={(event) => setCurrency(event.target.value)}><option value="BRL">BRL — Brazilian real</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="BTC">BTC — Bitcoin</option></select></label>
+        <label>Price<input name="price" type="number" min="0" step={currency === "BTC" ? "0.00000001" : "0.01"} placeholder="Leave blank for contact price" /></label>
       </div>
       <section className="listing-location-fields"><div><h2>Listing location</h2><p className="listing-form-note">Help nearby buyers find your offer. You can leave these fields blank for fully digital products or remote services.</p></div><div className="settings-location-grid"><label>City<input name="city" maxLength={80} placeholder="e.g. Your city" /></label><label>State / Region<input name="state" maxLength={80} placeholder="e.g. Your state or region" /></label></div></section>
       <label>Description<textarea name="description" required minLength={20} maxLength={10000} rows={6} placeholder="Describe your product or service in at least 20 characters." /></label>
