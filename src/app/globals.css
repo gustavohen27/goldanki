@@ -913,27 +913,3 @@ button { cursor: pointer; }
   #how-it-works .cta { align-items: flex-start; flex-direction: column; }
   #how-it-works .cta > .btn { max-width: 100%; }
 }
-
-
-/* Keep the peer-to-peer label inside the central hero card */
-.hero-art .art-card { position: absolute; }
-.hero-art .art-card .tag-two {
-  top: 60%;
-  right: auto;
-  bottom: auto;
-  left: 0;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  justify-content: flex-start;
-  text-align: left;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-}
-@media (max-width: 600px) {
-  .hero-art .art-card .tag-two {
-    top: 60%;
-    left: 0;
-    max-width: calc(100% - 18px);
-    transform: translate(-50%, -50%);
-  }
-}
