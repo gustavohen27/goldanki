@@ -134,7 +134,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
               <p>Use the seller&apos;s public profile for available contact options. Goldanki does not process or hold payments.</p>
-      
+            </div>
             <div className="listing-report-section">
               {queryParams.reported === "1" && <p className="dashboard-alert success">Thank you. Your report has been submitted for review.</p>}
               {queryParams.report_error === "duplicate" && <p className="dashboard-alert">You have already reported this listing.</p>}
