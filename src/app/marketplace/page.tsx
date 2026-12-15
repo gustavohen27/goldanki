@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
+import { formatListingPrice } from "@/lib/format-listing-price";
 
 type Listing = {
   id: string;
@@ -27,15 +28,6 @@ const categories = [
   { value: "physical-goods", label: "Physical goods" },
   { value: "services", label: "Services" },
 ];
-
-function formatPrice(price: number | null, currency: string, negotiable: boolean) {
-  if (price === null) return "Contact for price";
-  const formatted = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: currency.trim() || "BRL",
-  }).format(price);
-  return negotiable ? `From ${formatted}` : formatted;
-}
 
 export default async function MarketplacePage({
   searchParams,
@@ -151,7 +143,7 @@ export default async function MarketplacePage({
                   <p className="marketplace-card-seller">By {listing.profiles?.username ? <Link href={"/sellers/" + listing.profiles.username}>{listing.profiles.display_name || "Goldanki seller"}</Link> : listing.profiles?.display_name || "Goldanki seller"}</p>
                   {(listing.city || listing.state) && <p className="marketplace-card-location">⌖ {[listing.city, listing.state].filter(Boolean).join(", ")}</p> }
                   <div className="marketplace-card-bottom">
-                    <strong>{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
+                    <strong>{formatListingPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
                     <Link href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>View offer ↗</Link>
                   </div>
                 </div>
