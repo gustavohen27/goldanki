@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import SavedListingButton from "@/app/components/saved-listing-button";
 
 type Listing = {
   id: string;
@@ -65,6 +66,12 @@ export default async function MarketplacePage({
 
   const { data, error } = await query;
   const listings = (data ?? []) as unknown as Listing[];
+  const { data: authData } = await supabase.auth.getClaims();
+  const userId = authData?.claims?.sub;
+  const { data: savedRows } = typeof userId === "string"
+    ? await supabase.from("saved_listings").select("listing_id").eq("user_id", userId)
+    : { data: [] };
+  const savedIds = new Set((savedRows ?? []).map((row) => row.listing_id));
 
   return (
     <main className="marketplace-page">
@@ -124,6 +131,7 @@ export default async function MarketplacePage({
           <div className="marketplace-grid">
             {listings.map((listing) => (
               <article className="marketplace-card" key={listing.id}>
+                <SavedListingButton listingId={listing.id} initialSaved={savedIds.has(listing.id)} />
                 <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
                   <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
                   <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
