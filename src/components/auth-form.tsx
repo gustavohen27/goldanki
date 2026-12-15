@@ -40,6 +40,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
   }
 
   async function handleAcceptanceRetry() {
+    if (!acceptedLegal) {
+      setMessage("Please accept the Terms and Conditions and Privacy Policy before continuing.");
+      return;
+    }
+
     setLoading(true);
     setMessage("");
 
