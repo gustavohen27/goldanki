@@ -4,16 +4,26 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const requestedNext = request.nextUrl.searchParams.get("next") ?? "/account";
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-    ? requestedNext
-    : "/account";
+  let safeNext = new URL("/account", request.url);
+  try {
+    const candidate = new URL(requestedNext, request.url);
+    if (
+      requestedNext.startsWith("/")
+      && !requestedNext.startsWith("//")
+      && candidate.origin === request.nextUrl.origin
+    ) {
+      safeNext = candidate;
+    }
+  } catch {
+    // Keep the safe /account fallback for malformed redirect targets.
+  }
 
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      return NextResponse.redirect(new URL(next, request.url));
+      return NextResponse.redirect(safeNext);
     }
   }
 
