@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import QRCode from "qrcode";
 
 type Props = {
@@ -46,7 +47,7 @@ export default function BitcoinPaymentQr({ address, amount }: Props) {
       <button className="bitcoin-qr-button" type="button" onClick={openQrCode}>
         Show Bitcoin QR Code
       </button>
-      {isOpen && (
+      {isOpen && typeof document !== "undefined" && createPortal(
         <div className="bitcoin-qr-backdrop" role="presentation" onClick={() => setIsOpen(false)}>
           <section
             className="bitcoin-qr-dialog"
@@ -72,7 +73,8 @@ export default function BitcoinPaymentQr({ address, amount }: Props) {
             <button className="bitcoin-qr-done" type="button" onClick={() => setIsOpen(false)}>Close</button>
             {error && <p className="bitcoin-qr-error" role="status">{error}</p>}
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
