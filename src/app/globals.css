@@ -918,9 +918,8 @@ button { cursor: pointer; }
 /* Keep the two hero labels straight and neatly stacked higher */
 .hero-art .tag-one {
   top: 12px;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
+  right: 0;
+  transform: rotate(0deg);
 }
 .hero-art .tag-two {
   top: 59px;
@@ -930,6 +929,6 @@ button { cursor: pointer; }
   transform: rotate(0deg);
 }
 @media (max-width: 600px) {
-  .hero-art .tag-one { top: 4px; left: 50%; right: auto; transform: translateX(-50%); }
+  .hero-art .tag-one { top: 4px; right: -3px; }
   .hero-art .tag-two { top: 51px; right: -3px; bottom: auto; left: auto; }
 }
