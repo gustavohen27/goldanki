@@ -149,6 +149,7 @@ export default async function MarketplacePage({
                   </div>
                   <h2><Link href={`/marketplace/${listing.slug}`}>{listing.title}</Link></h2>
                   <p className="marketplace-card-seller">By {listing.profiles?.username ? <Link href={"/sellers/" + listing.profiles.username}>{listing.profiles.display_name || "Goldanki seller"}</Link> : listing.profiles?.display_name || "Goldanki seller"}</p>
+                  {(listing.city || listing.state) && <p className="marketplace-card-location">⌖ {[listing.city, listing.state].filter(Boolean).join(", ")}</p> }
                   <div className="marketplace-card-bottom">
                     <strong>{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
                     <Link href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>View offer ↗</Link>
