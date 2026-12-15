@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import AccountMenu from "@/app/components/account-menu";
 
 type Listing = {
   id: string;
