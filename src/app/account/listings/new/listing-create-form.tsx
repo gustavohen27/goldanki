@@ -59,7 +59,7 @@ export default function ListingCreateForm({
     combined.forEach((file) => transfer.items.add(file));
     if (imageInputRef.current) imageInputRef.current.files = transfer.files;
     selectedImageFiles.current = combined;
-    const newItems = combined.map((file) => ({ key: URL.createObjectURL(file), src: URL.createObjectURL(file), file }));
+    const newItems = combined.map((file) => { const src = URL.createObjectURL(file); return { key: src, src, file }; });
     setImageItems((current) => [...current.filter((item) => item.storagePath), ...newItems]);
   }
 
