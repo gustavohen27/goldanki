@@ -27,8 +27,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <main className="account-page account-page-wide">
       <div className="account-dashboard">
-        <header className="dashboard-header"><SiteNavigation />
+        <header className="dashboard-header">
           <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <SiteNavigation />
           <AccountMenu />
         </header>
         <div className="dashboard-welcome">
