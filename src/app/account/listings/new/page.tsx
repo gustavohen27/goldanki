@@ -22,8 +22,9 @@ export default async function NewListingPage({ searchParams }: { searchParams: P
         <p className="auth-intro">Add the essentials now. You can improve your offer as Goldanki grows.</p>
         {params.error && <p className="dashboard-alert">{params.error}</p>}
         <form action={createListing} className="auth-form listing-form">
-          <ListingTypeFields categories={categories} />
-          <label>Listing title<input name="title" required minLength={5} maxLength={100} placeholder="What are you offering?" /></label>
+          <ListingTypeFields categories={categories}>
+            <label>Listing title<input name="title" required minLength={5} maxLength={100} placeholder="Give your listing a clear title" /></label>
+          </ListingTypeFields>
           <label>Price (BRL)<input name="price" type="number" min="0" step="0.01" placeholder="Leave blank for contact price" /></label>
           <label>Description<textarea name="description" required minLength={20} maxLength={10000} rows={6} placeholder="Describe your product or service in at least 20 characters." /></label>
           <fieldset className="payment-fieldset"><legend>Accepted payment methods</legend><label><input type="checkbox" name="payment_methods" value="bitcoin" /> Bitcoin</label><label><input type="checkbox" name="payment_methods" value="pix" defaultChecked /> Pix</label><label><input type="checkbox" name="payment_methods" value="bank_transfer" /> Bank transfer</label><label><input type="checkbox" name="payment_methods" value="cash" /> Cash</label><label><input type="checkbox" name="payment_methods" value="other" /> Other</label></fieldset>
