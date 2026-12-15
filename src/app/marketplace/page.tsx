@@ -1,0 +1,153 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+
+type Listing = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  kind: "product" | "service";
+  product_format: "physical" | "digital" | null;
+  condition: "new" | "used" | "not_applicable";
+  price: number | null;
+  currency: string;
+  is_price_negotiable: boolean;
+  city: string | null;
+  state: string | null;
+  created_at: string;
+  categories: { name: string; slug: string } | null;
+  profiles: { display_name: string; username: string | null } | null;
+};
+
+const categories = [
+  { value: "all", label: "All offers" },
+  { value: "digital-products", label: "Digital products" },
+  { value: "physical-goods", label: "Physical goods" },
+  { value: "services", label: "Services" },
+];
+
+function formatPrice(price: number | null, currency: string, negotiable: boolean) {
+  if (price === null) return "Contact for price";
+  const formatted = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: currency.trim() || "BRL",
+  }).format(price);
+  return negotiable ? `From ${formatted}` : formatted;
+}
+
+export default async function MarketplacePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; category?: string }>;
+}) {
+  const params = await searchParams;
+  const search = (params.q ?? "").trim().slice(0, 80);
+  const activeCategory = categories.some((item) => item.value === params.category)
+    ? params.category!
+    : "all";
+
+  const supabase = await createClient();
+  let query = supabase
+    .from("listings")
+    .select(`
+      id, title, slug, description, kind, product_format, condition,
+      price, currency, is_price_negotiable, city, state, created_at,
+      categories!inner(name, slug),
+      profiles!listings_seller_id_fkey(display_name, username)
+    `)
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(60);
+
+  if (search) query = query.ilike("title", `%${search.replace(/[%_,]/g, " ")}%`);
+  if (activeCategory !== "all") query = query.eq("categories.slug", activeCategory);
+
+  const { data, error } = await query;
+  const listings = (data ?? []) as unknown as Listing[];
+
+  return (
+    <main className="marketplace-page">
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <nav className="nav" aria-label="Main navigation">
+            <Link href="/marketplace">Marketplace</Link>
+            <Link href="/#categories">Categories</Link>
+            <Link href="/#how-it-works">How it works</Link>
+          </nav>
+          <div className="header-actions">
+            <Link className="text-link" href="/login">Sign in</Link>
+            <Link className="btn" href="/account/listings/new">Start selling</Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="marketplace-intro">
+        <div className="container">
+          <div className="eyebrow">Discover something good</div>
+          <h1>The marketplace.</h1>
+          <p>Explore products and services offered directly by people.</p>
+          <form className="marketplace-search" action="/marketplace" method="get">
+            <input name="q" aria-label="Search listings" placeholder="Search listings by title..." defaultValue={search} maxLength={80} />
+            {activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory} />}
+            <button className="btn" type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section className="container marketplace-content">
+        <div className="marketplace-toolbar">
+          <div className="marketplace-filters" aria-label="Filter by category">
+            {categories.map((category) => (
+              <Link
+                key={category.value}
+                className={activeCategory === category.value ? "marketplace-filter active" : "marketplace-filter"}
+                href={category.value === "all"
+                  ? search ? `/marketplace?q=${encodeURIComponent(search)}` : "/marketplace"
+                  : `/marketplace?category=${category.value}${search ? `&q=${encodeURIComponent(search)}` : ""}`}
+              >
+                {category.label}
+              </Link>
+            ))}
+          </div>
+          <span className="marketplace-result-count">{listings.length} {listings.length === 1 ? "listing" : "listings"}</span>
+        </div>
+
+        {error ? (
+          <div className="marketplace-empty"><h2>We couldn’t load the marketplace.</h2><p>Please refresh the page and try again.</p></div>
+        ) : listings.length === 0 ? (
+          <div className="marketplace-empty">
+            <div className="dashboard-empty-icon">◈</div>
+            <h2>No listings found.</h2>
+            <p>Try another search or choose a different category.</p>
+            <Link className="btn" href="/marketplace">View all listings</Link>
+          </div>
+        ) : (
+          <div className="marketplace-grid">
+            {listings.map((listing) => (
+              <article className="marketplace-card" key={listing.id}>
+                <Link className="marketplace-card-art" href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>
+                  <span className="marketplace-card-symbol">{listing.kind === "service" ? "✳" : listing.product_format === "digital" ? "◈" : "▱"}</span>
+                  <span className="marketplace-card-type">{listing.kind === "service" ? "SERVICE" : listing.product_format === "digital" ? "DIGITAL" : "PHYSICAL"}</span>
+                </Link>
+                <div className="marketplace-card-body">
+                  <div className="marketplace-card-meta">
+                    <span>{listing.categories?.name ?? "Listing"}</span>
+                    {listing.kind === "product" && listing.product_format === "physical" && <span>{listing.condition === "used" ? "Used" : "New"}</span>}
+                  </div>
+                  <h2><Link href={`/marketplace/${listing.slug}`}>{listing.title}</Link></h2>
+                  <p className="marketplace-card-seller">By {listing.profiles?.display_name || "Goldanki seller"}</p>
+                  <div className="marketplace-card-bottom">
+                    <strong>{formatPrice(listing.price, listing.currency, listing.is_price_negotiable)}</strong>
+                    <Link href={`/marketplace/${listing.slug}`} aria-label={`View ${listing.title}`}>View offer ↗</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        <p className="marketplace-disclaimer">Goldanki connects buyers and sellers. Payments and delivery are arranged directly between them.</p>
+      </section>
+    </main>
+  );
+}
