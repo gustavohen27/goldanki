@@ -59,6 +59,7 @@ export default function AccountMenu() {
         <div className="account-menu-popover">
           {profile?.username && <Link href={"/sellers/" + profile.username}>My profile</Link>}
           <Link href="/account">My sales</Link>
+          <Link href="/account/favorites">My favorites</Link>
           <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
         </div>
       </details>
