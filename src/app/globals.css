@@ -953,3 +953,33 @@ button { cursor: pointer; }
 .legal-operator { margin-top: 28px !important; color: #161616 !important; font-weight: 800; }
 .legal-review-note { margin: 18px 0 0; color: #888; font-size: 11px; line-height: 1.7; text-align: center; }
 @media (max-width: 600px) { .legal-page { padding-top: 24px; } .legal-section { padding: 28px 22px; } .legal-section h2 { font-size: 16px; } }
+
+
+/* Required legal consent on new account registrations */
+.auth-legal-consent {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  color: #555 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.6;
+}
+.auth-form .auth-legal-consent input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: #ffb300;
+  box-shadow: none;
+}
+.auth-legal-consent span { display: block; }
+.auth-legal-consent a {
+  color: #161616;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #ffb300;
+  text-underline-offset: 3px;
+}
+.auth-legal-consent a:hover { color: #8a5b00; }
