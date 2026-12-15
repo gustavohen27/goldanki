@@ -36,7 +36,7 @@ export default function Home() {
         <div className="container header-inner">
           <a className="brand" href="#" aria-label="Goldanki home"><span className="brand-mark">₿</span>goldanki</a>
           <nav className="nav" aria-label="Main navigation">
-            <a href="#categories">Categories</a><a href="#marketplace">Marketplace</a><a href="#how-it-works">How it works</a>
+            <a href="/#categories">Categories</a><a href="/marketplace">Marketplace</a><a href="/#how-it-works">How it works</a>
           </nav>
           <div className="header-actions"><a className="text-link" href="/login">Sign in</a><a className="btn" href="/signup">Get started</a></div>
         </div>
@@ -59,9 +59,9 @@ export default function Home() {
               <div className="floating-tag tag-two">₿ PEER-TO-PEER BY DESIGN</div>
             </div>
           </div>
-          <form className="search-wrap" onSubmit={(event) => { event.preventDefault(); document.getElementById("marketplace")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <form className="search-wrap" action="/marketplace" method="get">
             <span className="search-icon" aria-hidden="true">⌕</span>
-            <input aria-label="Search marketplace" placeholder="What are you looking for?" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <input aria-label="Search marketplace" name="q" placeholder="What are you looking for?" value={query} onChange={(event) => setQuery(event.target.value)} />
             <button className="btn" type="submit">Search</button>
           </form>
         </div>
@@ -69,7 +69,7 @@ export default function Home() {
 
       <section className="section" id="categories">
         <div className="container">
-          <div className="section-heading"><div><div className="eyebrow">Explore your interests</div><h2>One place. Many possibilities.</h2><p>Find what you need, or share what you create.</p></div><a className="view-all" href="#marketplace">Browse all offers ↗</a></div>
+          <div className="section-heading"><div><div className="eyebrow">Explore your interests</div><h2>One place. Many possibilities.</h2><p>Find what you need, or share what you create.</p></div><a className="view-all" href="/marketplace">Browse all offers ↗</a></div>
           <div className="category-grid">
             {categories.map((category) => <a className="category-card" href="#marketplace" key={category.title} onClick={() => setActiveCategory(category.title === "Digital products" || category.title === "Physical goods" || category.title === "Services" ? category.title : "All")}><div className="category-icon">{category.icon}</div><strong>{category.title}</strong><span>{category.count}</span></a>)}
           </div>
@@ -78,7 +78,7 @@ export default function Home() {
 
       <section className="section section-soft" id="marketplace">
         <div className="container">
-          <div className="section-heading"><div><div className="eyebrow">The marketplace</div><h2>Discover something good.</h2><p>A small preview of what you can find on Goldanki.</p></div><a className="view-all" href="#get-started">See all listings ↗</a></div>
+          <div className="section-heading"><div><div className="eyebrow">The marketplace</div><h2>Discover something good.</h2><p>A small preview of what you can find on Goldanki.</p></div><a className="view-all" href="/marketplace">See all listings ↗</a></div>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:22}}>
             {["All","Digital products","Physical goods","Services"].map((category) => <button key={category} onClick={() => setActiveCategory(category)} style={{border:"1px solid "+(activeCategory===category?"#161616":"#e7e7e7"),background:activeCategory===category?"#161616":"#fff",color:activeCategory===category?"#fff":"#555",borderRadius:30,padding:"9px 14px",fontSize:11,fontWeight:700}}>{category}</button>)}
           </div>
