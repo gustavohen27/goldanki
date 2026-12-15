@@ -8,6 +8,7 @@ import OwnerListingMenu from "@/app/components/owner-listing-menu";
 import { formatListingPrice } from "@/lib/format-listing-price";
 import { reportListing } from "./actions";
 import ListingImageCarousel from "./listing-image-carousel";
+import BitcoinPaymentQr from "@/app/components/bitcoin-payment-qr";
 
 type Listing = {
   id: string;
@@ -129,7 +130,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
             <div className="listing-detail-panel">
               <h2>Payment methods</h2>
               <p>{paymentMethods || "Discuss directly with the seller."}</p>
-              {wallet?.bitcoin_address && <div className="bitcoin-wallet-box"><strong>Bitcoin on-chain address</strong><code>{wallet.bitcoin_address}</code><p>Verify the address carefully before sending. Payment is arranged directly with the seller.</p></div>}
+              {wallet?.bitcoin_address && <div className="bitcoin-wallet-box"><strong>Bitcoin on-chain address</strong><code>{wallet.bitcoin_address}</code><BitcoinPaymentQr address={wallet.bitcoin_address} amount={listing.currency === "BTC" && listing.price !== null ? listing.price : null} /><p>Verify the address carefully before sending. Payment is arranged directly with the seller.</p></div>}
             </div>
             <div className="listing-contact-note">
               <strong>Connect directly.</strong>
