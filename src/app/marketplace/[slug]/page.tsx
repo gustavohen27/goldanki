@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
 import SavedListingButton from "@/app/components/saved-listing-button";
 import { reportListing } from "./actions";
-import { reportListing } from "./actions";
 
 type Listing = {
   id: string;
