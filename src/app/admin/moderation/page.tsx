@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isModerator } from "@/lib/moderation";
 import AccountMenu from "@/app/components/account-menu";
 import { removeReportedListing, updateReportStatus } from "./actions";
+import ConfirmRemoveListingButton from "./confirm-remove-listing-button";
 
 type Report = {
   id: string;
@@ -137,7 +138,7 @@ export default async function ModerationPage({
                     {report.listings && report.listings.status !== "removed" && (
                       <form action={removeReportedListing}>
                         <input type="hidden" name="report_id" value={report.id} />
-                        <button className="btn moderation-remove-button" type="submit">Remove listing</button>
+                        <ConfirmRemoveListingButton />
                       </form>
                     )}
                   </div>
