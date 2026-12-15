@@ -52,7 +52,6 @@ export default function AccountMenu() {
   }
   return (
     <div className="header-actions account-menu-wrap">
-      <Link className="btn" href="/account/listings/new">Start selling</Link>
       <details className="account-menu">
         <summary aria-label="Open your account menu">
           {avatarUrl ? <img src={avatarUrl} alt="" /> : <span>{(profile?.display_name || "A").slice(0, 1).toUpperCase()}</span>}
