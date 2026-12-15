@@ -672,3 +672,6 @@ button { cursor: pointer; }
   .listing-detail-gallery { gap: 8px; }
   .listing-detail-gallery img:first-child { aspect-ratio: 4 / 3; }
 }
+
+.listing-image-preview-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
+.listing-image-preview-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; border: 1px solid #e6e6e6; }
