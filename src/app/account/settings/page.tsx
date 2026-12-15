@@ -5,6 +5,7 @@ import { saveSellerSettings } from "./actions";
 
 type Profile = { display_name: string; username: string | null; bio: string | null; city: string | null; state: string | null; country: string; avatar_path: string | null };
 type Contacts = { contact_whatsapp: string | null; contact_telegram: string | null; contact_email: string | null };
+type Wallet = { bitcoin_address: string };
 
 export default async function SellerSettingsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const params = await searchParams;
@@ -13,14 +14,16 @@ export default async function SellerSettingsPage({ searchParams }: { searchParam
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
 
-  const [{ data: profile }, { data: contacts }, { data: publicContacts }] = await Promise.all([
+  const [{ data: profile }, { data: contacts }, { data: publicContacts }, { data: wallet }] = await Promise.all([
     supabase.from("profiles").select("display_name, username, bio, city, state, country, avatar_path").eq("id", sellerId).maybeSingle(),
     supabase.from("seller_private_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", sellerId).maybeSingle(),
     supabase.from("seller_public_contacts").select("contact_whatsapp, contact_telegram, contact_email").eq("seller_id", sellerId).maybeSingle(),
+    supabase.from("seller_private_wallets").select("bitcoin_address").eq("seller_id", sellerId).maybeSingle(),
   ]);
   const p = profile as Profile | null;
   const c = contacts as Contacts | null;
   const visible = publicContacts as Contacts | null;
+  const savedWallet = wallet as Wallet | null;
 
   return (
     <main className="account-page account-page-wide">
@@ -45,6 +48,12 @@ export default async function SellerSettingsPage({ searchParams }: { searchParam
               <label>State / Region<input name="state" maxLength={80} defaultValue={p?.state ?? ""} /></label>
               <label>Country<input name="country" maxLength={80} defaultValue={p?.country ?? "Brazil"} /></label>
             </div>
+          </section>
+          <section className="settings-section">
+            <h2>Crypto payment details</h2>
+            <p className="settings-help">Save your Bitcoin on-chain receiving address privately. You can choose which listings display it. Your wallet address is never shown on your seller profile automatically.</p>
+            <label>Bitcoin receiving address<input name="bitcoin_address" maxLength={90} defaultValue={savedWallet?.bitcoin_address ?? ""} placeholder="bc1..." /></label>
+            <p className="listing-form-note">Only enter a public receiving address. Never enter a recovery phrase, private key, or wallet password.</p>
           </section>
           <section className="settings-section">
             <h2>Contact details</h2>
