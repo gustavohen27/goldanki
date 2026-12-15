@@ -59,6 +59,7 @@ export async function createListing(formData: FormData) {
     if (error.message.includes("five active listings")) fail("You have reached the limit of five active listings. Pause or remove one before publishing another.");
     fail("We couldn't publish this listing. Please check the information and try again.");
   }
+  if (!insertedListing) fail("We couldn't confirm the new listing. Please try again.");
 
   if (bitcoinAddress) {
     const { error: walletError } = await supabase.from("listing_bitcoin_wallets").insert({
