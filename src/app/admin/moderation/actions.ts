@@ -7,43 +7,6 @@ import { isModerator } from "@/lib/moderation";
 import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 const allowedStatuses = new Set(["open", "reviewing", "resolved", "dismissed"]);
-
-async function requireModerator() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) redirect("/login");
-  if (!(await hasCurrentLegalAcceptance(supabase, data.user.id))) redirect("/legal-acceptance?next=%2Fadmin%2Fmoderation");
-  if (!isModerator(data.user)) redirect("/account");
-  return supabase;
-}
-
-export async function updateReportStatus(formData: FormData) {
-  const reportId = String(formData.get("report_id") ?? "").trim();
-  const status = String(formData.get("status") ?? "").trim();
-  if (!reportId || !allowedStatuses.has(status)) redirect("/admin/moderation?error=invalid");
-
-  const supabase = await requireModerator();
-  const { data, error } = await supabase
-    .from("listing_reports")
-    .update({ status })
-    .eq("id", reportId)
-    .select("id")
-    .maybeSingle();
-
-  if (error || !data) redirect("/admin/moderation?error=update");
-  revalidatePath("/admin/moderation");
-  redirect("/admin/moderation?updated=1");
-}
-
-"use server";
-
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { isModerator } from "@/lib/moderation";
-import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
-
-const allowedStatuses = new Set(["open", "reviewing", "resolved", "dismissed"]);
 const MAX_ACTIVE_LISTINGS = 3;
 
 async function requireModerator() {
@@ -103,7 +66,7 @@ export async function removeReportedListing(formData: FormData) {
 
   if (listingError || !listing) redirect("/admin/moderation?error=listing");
 
-  // Keep image records and Storage objects so a moderator can restore the listing later.
+  // Preserve photo records and Storage objects so the listing can be restored.
   const { error: updateError } = await supabase
     .from("listing_reports")
     .update({ status: "resolved" })
