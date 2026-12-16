@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import BrandLogo from "@/app/components/brand-logo";
 import SiteNavigation from "@/app/components/site-navigation";
 import SavedListingButton from "@/app/components/saved-listing-button";
 import OwnerListingMenu from "@/app/components/owner-listing-menu";
@@ -85,7 +86,7 @@ export default async function ListingDetailPage({ params, searchParams }: { para
     <main className="listing-detail-page">
       <header className="site-header">
         <div className="container header-inner">
-          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <BrandLogo />
           <SiteNavigation />
           <AccountMenu />
         </div>
