@@ -51,7 +51,7 @@ export async function updateSellerMedia(formData: FormData) {
   if (updateError) mediaError("The image was uploaded, but the profile could not be updated.");
 
   const { data: profile } = await supabase.from("profiles").select("username").eq("id", sellerId).maybeSingle();
-  redirect("/sellers/" + (profile?.username || sellerId) + "?edit=1&image_saved=1");
+  redirect("/sellers/" + (profile?.username || sellerId) + "?image_saved=1");
 }
 
 export async function saveSellerProfile(formData: FormData) {
