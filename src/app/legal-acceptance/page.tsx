@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/legal-acceptance";
 
 export default function LegalAcceptancePage() {
   const router = useRouter();
@@ -36,7 +37,11 @@ export default function LegalAcceptancePage() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/legal/acceptance", { method: "POST" });
+      const response = await fetch("/api/legal/acceptance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accepted: true, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION }),
+      });
       if (!response.ok) {
         const result = await response.json().catch(() => null);
         throw new Error(result?.error ?? "We could not save your acceptance. Please try again.");
