@@ -148,5 +148,6 @@ export async function updateListing(formData: FormData) {
     if (error) redirect("/marketplace/" + current.slug + "?edit_error=wallet");
   }
 
+  if (current.status === "removed") redirect("/account?moderated_edit=1");
   redirect("/marketplace/" + current.slug + "?updated=1");
 }
