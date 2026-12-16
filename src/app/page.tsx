@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import BrandLogo from "@/app/components/brand-logo";
 import SiteNavigation from "@/app/components/site-navigation";
 import { formatListingPrice } from "@/lib/format-listing-price";
 
@@ -48,7 +49,7 @@ export default async function Home() {
     <main>
       <header className="site-header">
         <div className="container header-inner">
-          <Link className="brand" href="/" aria-label="Goldanki home"><span className="brand-mark">₿</span>goldanki</Link>
+          <BrandLogo />
           <SiteNavigation />
           <AccountMenu />
         </div>
@@ -130,7 +131,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><Link href="#categories">Explore</Link><Link href="#how-it-works">About</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="mailto:goldanki@protonmail.com">Contact</Link></div></div></footer>
+      <footer className="site-footer" id="sign-in"><div className="container footer-inner"><BrandLogo /><span>Defiatize. A new way to buy and sell.</span><div className="footer-links"><Link href="#categories">Explore</Link><Link href="#how-it-works">About</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="mailto:goldanki@protonmail.com">Contact</Link></div></div></footer>
     </main>
   );
 }
