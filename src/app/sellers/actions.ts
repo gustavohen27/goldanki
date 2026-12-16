@@ -33,17 +33,17 @@ export async function updateSellerMedia(formData: FormData) {
   const kind = String(formData.get("image_kind") ?? "");
   const file = formData.get("image");
   if (kind !== "avatar" && kind !== "banner") {
-    mediaError("Choose a valid profile image.");
+    return mediaError("Choose a valid profile image.");
   }
   if (!(file instanceof File)) {
-    mediaError("Choose a valid profile image.");
+    return mediaError("Choose a valid profile image.");
   }
   if (file.size === 0) {
-    mediaError("Choose a valid profile image.");
+    return mediaError("Choose a valid profile image.");
   }
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
     || !(await hasValidImageSignature(file))) {
-    mediaError("Images must be valid JPG, PNG, or WebP files and no larger than 2 MB.");
+    return mediaError("Images must be valid JPG, PNG, or WebP files and no larger than 2 MB.");
   }
 
   const objectPath = sellerId + "/" + kind;
