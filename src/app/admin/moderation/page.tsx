@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isModerator } from "@/lib/moderation";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 import AccountMenu from "@/app/components/account-menu";
 import SiteNavigation from "@/app/components/site-navigation";
 import { removeReportedListing, updateReportStatus } from "./actions";
@@ -43,7 +44,9 @@ export default async function ModerationPage({
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getUser();
 
-  if (authError || !isModerator(authData.user)) redirect("/account");
+  if (authError || !authData.user) redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, authData.user.id))) redirect("/legal-acceptance?next=%2Fadmin%2Fmoderation");
+  if (!isModerator(authData.user)) redirect("/account");
 
   const { data, error } = await supabase
     .from("listing_reports")
