@@ -1373,3 +1373,37 @@ html[data-theme="dark"] .account-menu-popover select option {
   background-color: var(--input-background) !important;
   color: var(--foreground) !important;
 }
+
+/* Strong theme-aware text rules for the profile-photo dropdown on every route. */
+.account-menu .account-menu-popover a,
+.account-menu .account-menu-popover button,
+.account-menu .account-menu-popover label,
+.account-menu .account-menu-popover span,
+.account-menu .account-menu-popover strong,
+.account-menu .account-menu-popover small,
+.account-menu .account-menu-popover select,
+.account-menu .account-menu-popover option {
+  color: var(--foreground) !important;
+}
+.account-menu .account-menu-popover {
+  background: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+.account-menu .account-menu-popover select,
+.account-menu .account-menu-popover option {
+  background-color: var(--input-background) !important;
+}
+html[data-theme="dark"] .account-menu .account-menu-popover a,
+html[data-theme="dark"] .account-menu .account-menu-popover button,
+html[data-theme="dark"] .account-menu .account-menu-popover label,
+html[data-theme="dark"] .account-menu .account-menu-popover span,
+html[data-theme="dark"] .account-menu .account-menu-popover strong,
+html[data-theme="dark"] .account-menu .account-menu-popover small,
+html[data-theme="dark"] .account-menu .account-menu-popover select,
+html[data-theme="dark"] .account-menu .account-menu-popover option {
+  color: var(--foreground) !important;
+}
+
+/* Brand wordmarks and clickable brand titles use the official capitalization. */
+.brand > span:not(.brand-mark) { text-transform: none; }
