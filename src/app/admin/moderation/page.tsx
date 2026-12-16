@@ -173,10 +173,15 @@ export default async function ModerationPage({
                       </select>
                       <button className="btn btn-outline" type="submit">Save status</button>
                     </form>
-                    {report.listings && report.listings.status !== "removed" && (
+                    {report.listings && (report.listings.status !== "removed" || report.status !== "resolved") && (
                       <form action={removeReportedListing}>
                         <input type="hidden" name="report_id" value={report.id} />
-                        <ConfirmRemoveListingButton />
+                        <ConfirmRemoveListingButton
+                          label={report.listings.status === "removed" ? "Retry photo cleanup" : "Remove listing"}
+                          confirmationMessage={report.listings.status === "removed"
+                            ? "Retry photo cleanup for this removed listing?"
+                            : "Remove this listing from the marketplace? This action can be reversed only by an administrator."}
+                        />
                       </form>
                     )}
                   </div>
