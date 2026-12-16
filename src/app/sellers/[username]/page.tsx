@@ -71,7 +71,8 @@ export default async function PublicSellerPage({
             {queryParams.image_saved === "1" && <p className="dashboard-alert success">Your profile image has been updated.</p>}
             {queryParams.error && isOwner && <p className="dashboard-alert" role="alert">{queryParams.error}</p>}
             {editing ? (
-              <form action={saveSellerProfile} className="seller-inline-editor">\n                <input type="hidden" name="profile_identifier" value={profile.username || profile.id} />
+              <form action={saveSellerProfile} className="seller-inline-editor">
+                <input type="hidden" name="profile_identifier" value={profile.username || profile.id} />
                 <section className="settings-section">
                   <h2>About you</h2>
                   <label>Display name<input name="display_name" required minLength={2} maxLength={60} defaultValue={profile.display_name} /></label>
