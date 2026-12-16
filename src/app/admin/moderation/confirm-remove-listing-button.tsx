@@ -2,7 +2,7 @@
 
 type Props = {
   label?: string;
-  confirmationMessage?: string;
+  confirmationMessage?: string;\n  buttonClassName?: string;
 };
 
 export default function ConfirmRemoveListingButton({
@@ -11,7 +11,7 @@ export default function ConfirmRemoveListingButton({
 }: Props) {
   return (
     <button
-      className="btn moderation-remove-button"
+      className={buttonClassName}
       type="submit"
       onClick={(event) => {
         if (!window.confirm(confirmationMessage)) {
