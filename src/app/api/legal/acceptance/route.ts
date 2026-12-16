@@ -1,8 +1,23 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { recordLegalAcceptance } from "@/lib/legal-acceptance";
+import { PRIVACY_VERSION, recordLegalAcceptance, TERMS_VERSION } from "@/lib/legal-acceptance";
 
-export async function POST() {
+export async function POST(request: Request) {
+  let body: { accepted?: unknown; termsVersion?: unknown; privacyVersion?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Explicit acceptance is required." }, { status: 400 });
+  }
+
+  if (
+    body?.accepted !== true
+    || body.termsVersion !== TERMS_VERSION
+    || body.privacyVersion !== PRIVACY_VERSION
+  ) {
+    return NextResponse.json({ error: "Please accept the current Terms and Conditions and Privacy Policy." }, { status: 400 });
+  }
+
   const supabase = await createClient();
   const { data: { user }, error: userError } = await supabase.auth.getUser();
 
