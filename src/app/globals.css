@@ -396,8 +396,9 @@ button { cursor: pointer; }
 .settings-form input[type="file"] { padding: 10px; font-size: 11px; }
 @media (max-width: 520px) { .seller-profile-avatar { width: 60px; height: 60px; } .seller-profile-heading { gap: 13px; } }
 
-.bitcoin-listing-toggle { display: flex !important; flex-direction: row; align-items: flex-start; gap: 9px !important; padding: 13px; border: 1px solid #f0d58e; border-radius: 9px; background: #fffaf0; }
-.bitcoin-listing-toggle input { width: auto !important; margin-top: 2px; accent-color: var(--accent); }
+.bitcoin-listing-toggle { display: flex !important; flex-direction: row; align-items: center; gap: 9px !important; padding: 13px; border: 1px solid #f0d58e; border-radius: 9px; background: #fffaf0; }
+.bitcoin-listing-toggle input { flex: 0 0 auto; width: auto !important; margin: 0; accent-color: var(--accent); }
+.bitcoin-listing-toggle-copy { display: block; min-width: 0; line-height: 1.45; }
 .bitcoin-listing-toggle small { display: block; margin-top: 4px; color: #8b7447; font-size: 10px; font-weight: 400; line-height: 1.5; }
 
 
