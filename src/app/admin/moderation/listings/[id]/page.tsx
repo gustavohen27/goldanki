@@ -48,14 +48,14 @@ export default async function ModerationListingPreview({ params }: { params: Pro
 
   const { data, error } = await supabase
     .from("listings")
-    .select(\`
+    .select(`
       id, seller_id, title, description, kind, product_format, condition, price,
       currency, is_price_negotiable, accepted_payment_methods,
       city, state, country, created_at, status,
       categories(name, slug),
       profiles!listings_seller_id_fkey(display_name, username, city, state, country),
       listing_images(storage_path, alt_text, sort_order)
-    \`)
+    `)
     .eq("id", id)
     .maybeSingle();
 
