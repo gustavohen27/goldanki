@@ -2,16 +2,15 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function ResetPasswordPage() {
-  const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
   const [validSession, setValidSession] = useState(false);
+  const [completed, setCompleted] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -47,8 +46,8 @@ export default function ResetPasswordPage() {
 
       await supabase.auth.signOut();
       setValidSession(false);
+      setCompleted(true);
       setMessage("Your password has been updated. You can now sign in with your new password.");
-      router.replace("/login?password_reset=success");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "We could not update your password. Please request a new reset link.");
     } finally {
@@ -66,7 +65,13 @@ export default function ResetPasswordPage() {
         <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
         <div className="eyebrow">Account recovery</div>
         <h1>Choose a new password.</h1>
-        {!validSession ? (
+        {completed ? (
+          <>
+            <p className="auth-intro">Your password has been changed successfully.</p>
+            {message && <p className="auth-message" role="status">{message}</p>}
+            <Link className="btn auth-submit" href="/login">Sign in</Link>
+          </>
+        ) : !validSession ? (
           <>
             <p className="auth-intro">This recovery link is invalid, expired, or has already been used. Request a new one to continue.</p>
             {message && <p className="auth-message" role="status">{message}</p>}
