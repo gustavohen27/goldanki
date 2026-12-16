@@ -107,6 +107,17 @@ export default async function ModerationPage({
         </div>
 
         <section className="moderation-list">
+          <form method="get" className="moderation-date-filter">
+            <div className="moderation-date-filter-fields">
+              <label>From<input type="date" name="from" defaultValue={fromDate} /></label>
+              <label>To<input type="date" name="to" defaultValue={toDate} /></label>
+            </div>
+            <div className="moderation-date-filter-actions">
+              <button className="btn" type="submit">Apply filter</button>
+              <Link className="btn btn-outline" href="/admin/moderation">Clear</Link>
+            </div>
+            {!dateRangeValid && <p className="dashboard-alert">The start date must be before or equal to the end date.</p>}
+          </form>
           <div className="dashboard-section-heading">
             <div><div className="eyebrow">Trust and safety</div><h2>Submitted reports</h2></div>
           </div>
