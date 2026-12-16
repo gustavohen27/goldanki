@@ -81,7 +81,6 @@ export default function PrivacyPage() {
           <p>Esta Política poderá ser atualizada conforme a plataforma evoluir. A versão mais recente e a data de atualização serão publicadas nesta página. Alterações relevantes também poderão ser comunicadas pela plataforma quando apropriado.</p>
           <p className="legal-operator">Goldanki — operada por Gustavo Henrique.</p>
         </section>
-        <p className="legal-review-note">These are initial platform documents and should receive legal review before public launch. / Estes são documentos iniciais e devem passar por revisão jurídica antes do lançamento público.</p>
       </div>
     </main>
   );
