@@ -46,7 +46,7 @@ export async function removeReportedListing(formData: FormData) {
     .eq("id", reportId)
     .maybeSingle();
 
-  if (reportError || !report) redirect("/admin/moderation?error=report");
+  if (reportError || !report || !report.listing_id) redirect("/admin/moderation?error=report");
 
   const { data: listing, error: listingError } = await supabase
     .from("listings")
