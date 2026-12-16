@@ -3,6 +3,15 @@ import { createClient } from "@/lib/supabase/server";
 import { PRIVACY_VERSION, recordLegalAcceptance, TERMS_VERSION } from "@/lib/legal-acceptance";
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (
+    (origin && origin !== new URL(request.url).origin)
+    || (fetchSite && fetchSite !== "same-origin" && fetchSite !== "same-site" && fetchSite !== "none")
+  ) {
+    return NextResponse.json({ error: "This request is not allowed." }, { status: 403 });
+  }
+
   let body: { accepted?: unknown; termsVersion?: unknown; privacyVersion?: unknown };
   try {
     body = await request.json();
