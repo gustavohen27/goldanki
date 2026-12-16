@@ -4,13 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isModerator } from "@/lib/moderation";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 const allowedStatuses = new Set(["open", "reviewing", "resolved", "dismissed"]);
 
 async function requireModerator() {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
-  if (error || !isModerator(data.user)) redirect("/account");
+  if (error || !data.user) redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, data.user.id))) redirect("/legal-acceptance?next=%2Fadmin%2Fmoderation");
+  if (!isModerator(data.user)) redirect("/account");
   return supabase;
 }
 
