@@ -57,7 +57,10 @@ export async function removeReportedListing(formData: FormData) {
 
   if (listingError || !listing) redirect("/admin/moderation?error=listing");
 
-  const { data: imageRows } = await supabase.from("listing_images").select("storage_path").eq("listing_id", report.listing_id);
+  const { data: imageRows, error: imageRowsError } = await supabase.from("listing_images").select("storage_path").eq("listing_id", report.listing_id);
+  if (imageRowsError) {
+    redirect("/admin/moderation?error=" + encodeURIComponent("The listing was removed, but its photos could not be loaded for cleanup. Please retry."));
+  }
   const imagePaths = (imageRows ?? []).map((image) => image.storage_path);
   if (imagePaths.length) {
     const { error: storageError } = await supabase.storage.from("listing-images").remove(imagePaths);
