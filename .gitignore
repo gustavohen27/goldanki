@@ -3,8 +3,10 @@ node_modules
 out
 build
 dist
+.vercel
+coverage
 .DS_Store
 *.log
-.env
-.env.local
-.env.*.local
+*.pem
+.env*
+!.env.example
