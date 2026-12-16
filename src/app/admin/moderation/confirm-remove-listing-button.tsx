@@ -1,17 +1,25 @@
 "use client";
 
-export default function ConfirmRemoveListingButton() {
+type Props = {
+  label?: string;
+  confirmationMessage?: string;
+};
+
+export default function ConfirmRemoveListingButton({
+  label = "Remove listing",
+  confirmationMessage = "Remove this listing from the marketplace? This action can be reversed only by an administrator.",
+}: Props) {
   return (
     <button
       className="btn moderation-remove-button"
       type="submit"
       onClick={(event) => {
-        if (!window.confirm("Remove this listing from the marketplace? This action can be reversed only by an administrator.")) {
+        if (!window.confirm(confirmationMessage)) {
           event.preventDefault();
         }
       }}
     >
-      Remove listing
+      {label}
     </button>
   );
 }
