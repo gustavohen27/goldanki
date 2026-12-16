@@ -1729,48 +1729,27 @@ html[data-theme="dark"] .cta p { margin-bottom: 0 !important; }
 }
 
 
-/* Keep every action inside the shared three-dot listing menu consistently white. */
-.owner-listing-menu-popover a,
-.owner-listing-menu-popover button,
-.owner-listing-menu-popover form button {
-  background: #ffffff !important;
-  color: #161616 !important;
+/* Listing menus: preserve the dark surface in dark mode and fix text contrast. */
+html[data-theme="dark"] .owner-listing-menu-popover a,
+html[data-theme="dark"] .owner-listing-menu-popover button,
+html[data-theme="dark"] .seller-profile-listing-menu-popover a {
+  background: transparent !important;
+  color: #ffffff !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-.owner-listing-menu-popover a:hover,
-.owner-listing-menu-popover button:hover,
-.owner-listing-menu-popover form button:hover,
-.owner-listing-menu-popover a:focus-visible,
-.owner-listing-menu-popover button:focus-visible {
-  background: #fff7e5 !important;
-  color: #161616 !important;
-}
-.owner-listing-menu-popover form button {
-  color: #a33b31 !important;
-}
-.owner-listing-menu-popover .listing-share-feedback {
-  background: #ffffff !important;
-  color: #666666 !important;
-}
-
-
-/* Apply the same white menu actions in both themes and legacy seller menus. */
-.seller-profile-listing-menu-popover a,
-.seller-profile-listing-menu-popover button,
-html[data-theme="dark"] .owner-listing-menu-popover a,
-html[data-theme="dark"] .owner-listing-menu-popover button,
-html[data-theme="dark"] .owner-listing-menu-popover form button,
-html[data-theme="dark"] .seller-profile-listing-menu-popover a,
-html[data-theme="dark"] .seller-profile-listing-menu-popover button {
-  background: #ffffff !important;
-  color: #161616 !important;
-  border-color: #e7e7e7 !important;
-}
 html[data-theme="dark"] .owner-listing-menu-popover a:hover,
 html[data-theme="dark"] .owner-listing-menu-popover button:hover,
-html[data-theme="dark"] .seller-profile-listing-menu-popover a:hover,
-html[data-theme="dark"] .seller-profile-listing-menu-popover button:hover {
-  background: #fff7e5 !important;
-  color: #161616 !important;
+html[data-theme="dark"] .seller-profile-listing-menu-popover a:hover {
+  background: #ffffff14 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .owner-listing-menu-popover form button,
+html[data-theme="dark"] .owner-listing-menu-popover form button:hover {
+  background: transparent !important;
+  color: #e06b61 !important;
+}
+html[data-theme="dark"] .owner-listing-menu-popover .listing-share-feedback {
+  background: transparent !important;
+  color: #ffffff !important;
 }
