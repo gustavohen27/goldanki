@@ -144,7 +144,8 @@ export async function updateListing(formData: FormData) {
     const { error } = await supabase.from("listing_bitcoin_wallets").upsert({ listing_id: listingId, seller_id: sellerId, bitcoin_address: bitcoinAddress }, { onConflict: "listing_id" });
     if (error) redirect("/marketplace/" + current.slug + "?edit_error=wallet");
   } else {
-    await supabase.from("listing_bitcoin_wallets").delete().eq("listing_id", listingId).eq("seller_id", sellerId);
+    const { error } = await supabase.from("listing_bitcoin_wallets").delete().eq("listing_id", listingId).eq("seller_id", sellerId);
+    if (error) redirect("/marketplace/" + current.slug + "?edit_error=wallet");
   }
 
   redirect("/marketplace/" + current.slug + "?updated=1");
