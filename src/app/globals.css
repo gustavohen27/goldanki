@@ -1407,3 +1407,88 @@ html[data-theme="dark"] .account-menu .account-menu-popover option {
 
 /* Brand wordmarks and clickable brand titles use the official capitalization. */
 .brand > span:not(.brand-mark) { text-transform: none; }
+
+
+/* Seller dashboard layout refinements */
+.dashboard-header {
+  align-items: center;
+}
+.dashboard-header > .brand {
+  align-self: center;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.dashboard-header > .brand .brand-logo {
+  display: block;
+  flex: 0 0 auto;
+}
+.dashboard-header > .nav,
+.dashboard-header > .header-actions {
+  align-self: center;
+}
+.listing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.listing-row-main {
+  min-width: 0;
+}
+.listing-row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.listing-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.listing-row-actions > a,
+.listing-row-actions > form {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.listing-row-actions .btn,
+.listing-row-actions .listing-delete-button {
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .listing-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .listing-row-price,
+  .listing-status {
+    justify-self: start;
+  }
+  .listing-row-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 620px) {
+  .dashboard-header {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .dashboard-header > .brand {
+    margin-right: auto;
+  }
+  .listing-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .listing-row-main {
+    grid-column: 1 / -1;
+  }
+  .listing-row-actions {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
