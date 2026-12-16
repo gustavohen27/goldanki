@@ -1134,3 +1134,72 @@ html[data-theme="dark"] .status-paused { background: #3a301b; color: #f5dfa5; }
 html[data-theme="dark"] .listing-status { background: #33332e; color: #dddcd5; }
 html[data-theme="dark"] .legal-section a, html[data-theme="dark"] .auth-forgot-password a { color: #ffcf55; }
 @media (max-width: 600px) { .brand-logo { width: 19px; height: 29px; } .brand { gap: 7px; font-size: 20px; } }
+
+
+/* Dark surfaces for secondary marketplace, seller, moderation and dialog views */
+html[data-theme="dark"] .marketplace-card,
+html[data-theme="dark"] .settings-section,
+html[data-theme="dark"] .moderation-report-card,
+html[data-theme="dark"] .moderation-reported-listing,
+html[data-theme="dark"] .moderation-report-details,
+html[data-theme="dark"] .listing-report-dialog,
+html[data-theme="dark"] .bitcoin-qr-dialog,
+html[data-theme="dark"] .seller-profile-shell,
+html[data-theme="dark"] .listing-contact-note,
+html[data-theme="dark"] .seller-public-bitcoin,
+html[data-theme="dark"] .listing-image-field,
+html[data-theme="dark"] .listing-image-picker-tile,
+html[data-theme="dark"] .listing-image-add-tile,
+html[data-theme="dark"] .marketplace-search,
+html[data-theme="dark"] .listing-detail-sidebar,
+html[data-theme="dark"] .owner-listing-menu-popover {
+  background: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .listing-form select,
+html[data-theme="dark"] .listing-form textarea,
+html[data-theme="dark"] .listing-report-form select,
+html[data-theme="dark"] .listing-report-form textarea,
+html[data-theme="dark"] .moderation-status-form select,
+html[data-theme="dark"] .seller-inline-editor input:not([type="checkbox"]),
+html[data-theme="dark"] .seller-inline-editor textarea,
+html[data-theme="dark"] .listing-image-field input {
+  background: var(--input-background) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .moderation-reported-listing,
+html[data-theme="dark"] .moderation-report-details,
+html[data-theme="dark"] .bitcoin-qr-address,
+html[data-theme="dark"] .listing-contact-note,
+html[data-theme="dark"] .seller-public-bitcoin {
+  background: var(--surface-raised) !important;
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .listing-report-close,
+html[data-theme="dark"] .owner-listing-menu > summary,
+html[data-theme="dark"] .saved-listing-button,
+html[data-theme="dark"] .seller-public-contacts a {
+  background: var(--surface-raised) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .listing-image-add-tile:hover,
+html[data-theme="dark"] .owner-listing-menu-popover a:hover,
+html[data-theme="dark"] .owner-listing-menu-popover button:hover,
+html[data-theme="dark"] .account-menu-popover a:hover,
+html[data-theme="dark"] .account-menu-popover button:hover {
+  background: #343126 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .listing-row-image,
+html[data-theme="dark"] .listing-detail-gallery img,
+html[data-theme="dark"] .listing-image-carousel {
+  background-color: var(--surface-raised);
+  border-color: var(--line);
+}
+html[data-theme="dark"] .listing-report-dialog p,
+html[data-theme="dark"] .moderation-report-card p,
+html[data-theme="dark"] .settings-section p,
+html[data-theme="dark"] .seller-profile-shell p { color: var(--muted); }
