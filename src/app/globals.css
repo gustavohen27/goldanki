@@ -1018,3 +1018,12 @@ button { cursor: pointer; }
 .auth-forgot-password { display: flex; justify-content: flex-end; margin-top: -8px; }
 .auth-forgot-password a { color: #765000; font-size: 11px; font-weight: 700; text-decoration: underline; text-decoration-color: #ffb300; text-underline-offset: 3px; }
 .auth-forgot-password a:hover { color: #161616; }
+
+/* Center the sign-in action below the password reset confirmation */
+.reset-success-signin {
+  display: block;
+  width: fit-content;
+  min-width: 160px;
+  margin: 22px auto 0;
+  text-align: center;
+}
