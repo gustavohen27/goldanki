@@ -1032,3 +1032,12 @@ button { cursor: pointer; }
 /* Seller dashboard section for listings removed by moderation */
 .moderated-removed-listings { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
 .moderated-removed-notice { margin: -8px 0 18px; color: #777; font-size: 12px; line-height: 1.6; }
+
+
+/* Moderation date range filter */
+.moderation-date-filter { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin: 0 0 24px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.moderation-date-filter-fields { display: flex; flex: 1 1 320px; flex-wrap: wrap; gap: 12px; }
+.moderation-date-filter-fields label { display: grid; flex: 1 1 140px; gap: 6px; color: var(--foreground); font-size: 11px; font-weight: 700; }
+.moderation-date-filter-fields input { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--background); color: var(--foreground); font: 12px 'DM Sans',sans-serif; }
+.moderation-date-filter-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.moderation-date-filter-actions .btn { min-height: 40px; }
