@@ -9,7 +9,7 @@ import { MODERATOR_EMAILS } from "@/lib/moderation";
 
 type Listing = { id: string; slug: string; title: string; price: number | null; currency: string; status: string; kind: string; created_at: string; listing_images: { storage_path: string; sort_order: number }[] };
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; profile_error?: string; deleted?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ created?: string; error?: string; profile_error?: string; deleted?: string; moderated_edit?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: authData, error: authError } = await supabase.auth.getClaims();
@@ -38,7 +38,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <div><div className="eyebrow">Seller dashboard</div><h1>Your marketplace.</h1><p>Signed in as <strong>{email}</strong></p></div>
           <div className="dashboard-actions"><Link className="btn" href="/account/listings/new">Create listing <span aria-hidden="true">＋</span></Link>{sellerProfile?.username && <Link className="btn btn-outline" href={"/sellers/" + sellerProfile.username + "?edit=1"}>Edit profile</Link>}{MODERATOR_EMAILS.includes(email.trim().toLowerCase() as (typeof MODERATOR_EMAILS)[number]) && <Link className="btn btn-outline" href="/admin/moderation">Moderation</Link>}</div>
         </div>
-        {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}{params.deleted === "1" && <p className="dashboard-alert success">Your listing has been removed.</p>}
+        {params.created === "1" && <p className="dashboard-alert success">Your listing has been published.</p>}{params.deleted === "1" && <p className="dashboard-alert success">Your listing has been removed.</p>}{params.moderated_edit === "1" && <p className="dashboard-alert success">Your changes were saved. This listing remains removed by moderation and was not republished.</p>}
         {params.error && <p className="dashboard-alert">{params.error}</p>}
         {params.profile_error && <p className="dashboard-alert">{params.profile_error}</p>}
         <div className="dashboard-stats">
