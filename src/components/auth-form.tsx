@@ -110,7 +110,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         </label>
         <label>
           Password
-          <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" />
+          <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={isSignup ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignup ? "At least 8 characters" : "Your password"} />
         </label>
         {isSignup && <label className="auth-legal-consent">
           <input
