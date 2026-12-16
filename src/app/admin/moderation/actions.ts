@@ -60,8 +60,14 @@ export async function removeReportedListing(formData: FormData) {
   const { data: imageRows } = await supabase.from("listing_images").select("storage_path").eq("listing_id", report.listing_id);
   const imagePaths = (imageRows ?? []).map((image) => image.storage_path);
   if (imagePaths.length) {
-    await supabase.storage.from("listing-images").remove(imagePaths);
-    await supabase.from("listing_images").delete().eq("listing_id", report.listing_id);
+    const { error: storageError } = await supabase.storage.from("listing-images").remove(imagePaths);
+    if (storageError) {
+      redirect("/admin/moderation?error=" + encodeURIComponent("The listing was removed, but its photos could not be deleted. Please retry the cleanup."));
+    }
+    const { error: imageRowsError } = await supabase.from("listing_images").delete().eq("listing_id", report.listing_id);
+    if (imageRowsError) {
+      redirect("/admin/moderation?error=" + encodeURIComponent("The listing was removed, but its photo records could not be cleaned up. Please retry."));
+    }
   }
 
   const { error: updateError } = await supabase
