@@ -1203,3 +1203,35 @@ html[data-theme="dark"] .listing-report-dialog p,
 html[data-theme="dark"] .moderation-report-card p,
 html[data-theme="dark"] .settings-section p,
 html[data-theme="dark"] .seller-profile-shell p { color: var(--muted); }
+
+
+html[data-theme="dark"] .search-wrap,
+html[data-theme="dark"] .floating-tag,
+html[data-theme="dark"] .marketplace-card-type,
+html[data-theme="dark"] .bitcoin-wallet-box,
+html[data-theme="dark"] .seller-public-contacts a,
+html[data-theme="dark"] .listing-image-field,
+html[data-theme="dark"] .listing-image-add-tile,
+html[data-theme="dark"] .owner-listing-menu-popover,
+html[data-theme="dark"] .listing-report-close {
+  background: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .search-wrap input,
+html[data-theme="dark"] .bitcoin-qr-address {
+  background: var(--surface-raised) !important;
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .art-card {
+  background: #f7f7f5;
+  color: #161616;
+}
+html[data-theme="dark"] .art-card * { color: #161616; }
+html[data-theme="dark"] .marketplace-toolbar,
+html[data-theme="dark"] .listing-detail-wrap,
+html[data-theme="dark"] .seller-profile-content,
+html[data-theme="dark"] .dashboard-section-heading { color: var(--foreground); }
+html[data-theme="dark"] .auth-form input::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #898982; }
