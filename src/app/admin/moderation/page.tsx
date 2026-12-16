@@ -160,7 +160,8 @@ export default async function ModerationPage({
                       <>
                         <strong>{report.listings.title}</strong>
                         <span>Current listing status: {report.listings.status}</span>
-                        <Link href={"/admin/moderation/listings/" + report.listings.id}>Preview listing ↗</Link>\n                        {report.listings.status === "published" && <Link href={"/marketplace/" + report.listings.slug}>Public page ↗</Link>}
+                        <Link href={"/admin/moderation/listings/" + report.listings.id}>Preview listing ↗</Link>
+                        {report.listings.status === "published" && <Link href={"/marketplace/" + report.listings.slug}>Public page ↗</Link>}
                         {sellerProfileById.get(report.listings.seller_id) ? (
                           <div className="moderation-related-seller">
                             <span>Reported seller</span>
