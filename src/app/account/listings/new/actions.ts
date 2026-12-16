@@ -89,7 +89,7 @@ export async function createListing(_previousState: ListingActionState, formData
     price: normalizedPrice ? Number(normalizedPrice) : null, currency,
     is_price_negotiable: !rawPrice, accepted_payment_methods: paymentMethods,
     city: city || null, state: state || null, country: "BR",
-    status: "published", published_at: new Date().toISOString(),
+    status: "published",
   }).select("id").single();
 
   if (error) {
