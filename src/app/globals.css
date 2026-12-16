@@ -1624,3 +1624,12 @@ html[data-theme="dark"] .seller-profile-listing-card > .owner-listing-menu > sum
 html[data-theme="dark"] .seller-profile-listing-card > .owner-listing-menu[open] > summary {
   background: #ffffff12 !important;
 }
+
+
+/* Keep homepage offer links readable in dark mode. */
+html[data-theme="dark"] .homepage-view-offer {
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .homepage-view-offer:hover {
+  color: #ffcf55 !important;
+}
