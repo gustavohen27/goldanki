@@ -1014,3 +1014,7 @@ button { cursor: pointer; }
   text-underline-offset: 3px;
 }
 .auth-legal-consent a:hover { color: #8a5b00; }
+
+.auth-forgot-password { display: flex; justify-content: flex-end; margin-top: -8px; }
+.auth-forgot-password a { color: #765000; font-size: 11px; font-weight: 700; text-decoration: underline; text-decoration-color: #ffb300; text-underline-offset: 3px; }
+.auth-forgot-password a:hover { color: #161616; }
