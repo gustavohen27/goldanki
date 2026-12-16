@@ -1,5 +1,6 @@
-import BrandLogo from "@/app/components/brand-logo";
 "use client";
+
+import BrandLogo from "@/app/components/brand-logo";
 
 import { useState } from "react";
 import Link from "next/link";
