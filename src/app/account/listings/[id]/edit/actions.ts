@@ -87,7 +87,12 @@ export async function updateListing(formData: FormData) {
   const uploadedPaths: string[] = [];
   const insertedImageIds: string[] = [];
   const newImageRows: { listing_id: string; seller_id: string; storage_path: string; alt_text: string; sort_order: number }[] = [];
-  const nextSortOrder = Math.max(-1, ...existingImages.map((image) => image.sort_order)) + 1;
+  const usedSortOrders = new Set(
+    existingImages
+      .filter((image) => keptPaths.includes(image.storage_path))
+      .map((image) => image.sort_order)
+  );
+  const availableSortOrders = [0, 1, 2, 3, 4].filter((order) => !usedSortOrders.has(order));
   for (const [index, file] of newFiles.entries()) {
     const extension = await getValidatedImageExtension(file);
     if (!extension) continue;
@@ -98,7 +103,7 @@ export async function updateListing(formData: FormData) {
       redirect("/account/listings/" + listingId + "/edit?error=" + encodeURIComponent("We could not upload your photos. Try smaller JPG, PNG, or WebP files."));
     }
     uploadedPaths.push(storagePath);
-    newImageRows.push({ listing_id: listingId, seller_id: sellerId, storage_path: storagePath, alt_text: title, sort_order: nextSortOrder + index });
+    newImageRows.push({ listing_id: listingId, seller_id: sellerId, storage_path: storagePath, alt_text: title, sort_order: availableSortOrders[index] });
   }
 
   if (newImageRows.length) {
