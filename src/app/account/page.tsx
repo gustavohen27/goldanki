@@ -23,6 +23,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   ]);
   const listings = (listingsData ?? []) as Listing[];
   const activeCount = listings.filter((listing) => listing.status === "published").length;
+  const moderatedRemovedListings = listings.filter((listing) => listing.status === "removed");
+  const visibleListings = listings.filter((listing) => listing.status !== "removed");
 
   return (
     <main className="account-page account-page-wide">
@@ -46,10 +48,36 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
         <section className="dashboard-listings">
           <div className="dashboard-section-heading"><div><div className="eyebrow">Your offers</div><h2>Listings</h2></div></div>
-          {listings.length === 0 ? <div className="dashboard-empty"><div className="dashboard-empty-icon">◈</div><h3>Your first listing starts here.</h3><p>Show people what you sell or the services you offer.</p><Link className="btn" href="/account/listings/new">Create your first listing</Link></div> : (
-            <div className="listing-table">{listings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main">{listing.listing_images?.length ? <img className="listing-row-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt="" /> : null}<div className="listing-row-text"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : formatListingPrice(listing.price, listing.currency)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
+          {visibleListings.length === 0 ? <div className="dashboard-empty"><div className="dashboard-empty-icon">◈</div><h3>Your first listing starts here.</h3><p>Show people what you sell or the services you offer.</p><Link className="btn" href="/account/listings/new">Create your first listing</Link></div> : (
+            <div className="listing-table">{visibleListings.map((listing) => <article className="listing-row" key={listing.id}><div className="listing-row-main">{listing.listing_images?.length ? <img className="listing-row-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt="" /> : null}<div className="listing-row-text"><strong>{listing.title}</strong><span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span></div></div><div className="listing-row-price">{listing.price === null ? "Contact for price" : formatListingPrice(listing.price, listing.currency)}</div><span className={"listing-status status-" + listing.status}>{listing.status}</span><ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} /></article>)}</div>
           )}
         </section>
+        {moderatedRemovedListings.length > 0 && (
+          <section className="dashboard-listings moderated-removed-listings">
+            <div className="dashboard-section-heading">
+              <div><div className="eyebrow">Moderation</div><h2>Removed by moderation</h2></div>
+            </div>
+            <p className="moderated-removed-notice">
+              These listings are no longer visible in the marketplace and do not count toward your active listing limit.
+            </p>
+            <div className="listing-table">
+              {moderatedRemovedListings.map((listing) => (
+                <article className="listing-row" key={listing.id}>
+                  <div className="listing-row-main">
+                    {listing.listing_images?.length ? <img className="listing-row-image" src={supabase.storage.from("listing-images").getPublicUrl([...listing.listing_images].sort((a, b) => a.sort_order - b.sort_order)[0].storage_path).data.publicUrl} alt="" /> : null}
+                    <div className="listing-row-text">
+                      <strong>{listing.title}</strong>
+                      <span>{listing.kind === "service" ? "Service" : "Product"} · {new Date(listing.created_at).toLocaleDateString("en-GB")}</span>
+                    </div>
+                  </div>
+                  <div className="listing-row-price">{listing.price === null ? "Contact for price" : formatListingPrice(listing.price, listing.currency)}</div>
+                  <span className="listing-status status-removed">Removed</span>
+                  <ListingActions listingId={listing.id} slug={listing.slug} status={listing.status} />
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <Link className="auth-back" href="/marketplace">← Back to marketplace</Link>
       </div>
     </main>
