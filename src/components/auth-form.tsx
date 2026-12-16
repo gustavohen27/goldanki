@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { TERMS_VERSION } from "@/lib/legal-acceptance";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/legal-acceptance";
 
 type AuthFormProps = {
   mode: "login" | "signup";
@@ -22,7 +22,9 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   async function saveLegalAcceptance() {
     const response = await fetch("/api/legal/acceptance", {
-      method: "POST"
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accepted: true, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION })
     });
 
     if (!response.ok) {
