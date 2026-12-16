@@ -3,12 +3,28 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LegalAcceptancePage() {
   const router = useRouter();
   const [accepted, setAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+
+  async function handleDecline() {
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      window.location.replace("/");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "We could not sign you out. Please try again.");
+      setLoading(false);
+    }
+  }
 
   async function handleContinue() {
     if (!accepted) {
@@ -67,9 +83,9 @@ export default function LegalAcceptancePage() {
         <button className="btn auth-submit" type="button" onClick={handleContinue} disabled={loading}>
           {loading ? "Please wait..." : "Accept and continue"}
         </button>
-        <p className="auth-switch">
-          Not ready to accept? <Link href="/">Return to marketplace</Link>
-        </p>
+        <button className="auth-switch" type="button" onClick={handleDecline} disabled={loading}>
+          Not ready to accept? Sign out and return to marketplace
+        </button>
       </section>
     </main>
   );
