@@ -53,7 +53,9 @@ export async function GET(request: NextRequest) {
         }
 
         if (!existingAcceptance) {
-          return NextResponse.redirect(new URL("/signup?error=legal_acceptance", request.url));
+          const acceptanceUrl = new URL("/legal-acceptance", request.url);
+          acceptanceUrl.searchParams.set("next", `${safeNext.pathname}${safeNext.search}`);
+          return NextResponse.redirect(acceptanceUrl);
         }
       }
 
