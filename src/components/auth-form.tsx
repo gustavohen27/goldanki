@@ -95,8 +95,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="auth-card">
-      <BrandLogo className="auth-brand" />
-      <div className="eyebrow">{isSignup ? "Join the marketplace" : "Welcome back"}</div>
+      <div className="auth-brand-row"><BrandLogo className="auth-brand" /><div className="eyebrow">{isSignup ? "Join the marketplace" : "Welcome back"}</div></div>
       <h1>{isSignup ? "Create your account." : "Sign in."}</h1>
       <p className="auth-intro">{isSignup ? "Create an account to start discovering and listing on Goldanki." : "Sign in to manage your Goldanki account and listings."}</p>
 
