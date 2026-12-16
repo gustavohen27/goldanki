@@ -179,7 +179,7 @@ export default async function ModerationPage({
                           <input type="hidden" name="report_id" value={report.id} />
                           <ConfirmRemoveListingButton
                             label="Restore listing"
-                            buttonClassName="btn moderation-restore-button"
+                            buttonClassName="btn btn-outline"
                             confirmationMessage="Restore this listing to the marketplace? It will become publicly visible again."
                           />
                         </form>
