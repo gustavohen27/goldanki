@@ -1551,3 +1551,37 @@ html[data-theme="dark"] .account-menu .account-menu-popover option {
 .seller-profile-listing-menu-popover a:hover {
   background: var(--soft, #f7f7f5);
 }
+
+
+/* Align the page section label with the existing Goldanki logo and wordmark. */
+.auth-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 38px;
+}
+.auth-brand-row .auth-brand {
+  flex: 0 0 auto;
+  margin: 0;
+  align-self: center;
+}
+.auth-brand-row > .eyebrow {
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1;
+  align-self: center;
+}
+.auth-brand-row > .eyebrow::before {
+  flex: 0 0 30px;
+  width: 30px;
+}
+@media (max-width: 420px) {
+  .auth-brand-row { gap: 10px; }
+  .auth-brand-row > .eyebrow { font-size: 9px; letter-spacing: 1px; }
+  .auth-brand-row > .eyebrow::before { flex-basis: 18px; width: 18px; }
+}
