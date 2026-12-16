@@ -55,6 +55,7 @@ export async function saveSellerProfile(formData: FormData) {
   const { data: authData, error: authError } = await supabase.auth.getClaims();
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
   const displayName = String(formData.get("display_name") ?? "").trim();
   const usernameInput = String(formData.get("username") ?? "").trim().toLowerCase();
