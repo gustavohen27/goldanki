@@ -1027,3 +1027,8 @@ button { cursor: pointer; }
   margin: 22px auto 0;
   text-align: center;
 }
+
+
+/* Seller dashboard section for listings removed by moderation */
+.moderated-removed-listings { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+.moderated-removed-notice { margin: -8px 0 18px; color: #777; font-size: 12px; line-height: 1.6; }
