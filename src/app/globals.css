@@ -1078,7 +1078,11 @@ body { background: var(--background); color: var(--foreground); transition: back
 .brand-mark { display: none !important; }
 .nav { color: #161616 !important; }
 .account-menu-popover { background: var(--surface) !important; color: var(--foreground) !important; border: 1px solid var(--line) !important; box-shadow: 0 12px 32px #00000022; }
-.account-menu-popover a, .account-menu-popover button { color: var(--foreground) !important; }
+.account-menu-popover a, .account-menu-popover button,
+.account-menu-popover .theme-menu-control,
+.account-menu-popover #goldanki-theme {
+  color: var(--foreground) !important;
+}
 .theme-menu-control { display: block; padding: 11px 14px 4px; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; }
 .account-menu-popover select { display: block; width: calc(100% - 28px); margin: 4px 14px 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--input-background); color: var(--foreground); font: inherit; font-size: 12px; }
 html[data-theme="dark"] body, html[data-theme="dark"] .auth-page,
@@ -1244,13 +1248,15 @@ html[data-theme="dark"] .marketplace-intro {
 html[data-theme="dark"] .marketplace-intro h1 { color: var(--foreground) !important; }
 html[data-theme="dark"] .marketplace-intro p { color: var(--muted) !important; }
 
-/* The account appearance control is intentionally high-contrast in every theme. */
-.account-menu-popover .theme-menu-control { color: #161616 !important; }
+/* Account menu text and appearance selector follow the active theme on every page. */
+.account-menu-popover .theme-menu-control {
+  color: var(--foreground) !important;
+}
 .account-menu-popover #goldanki-theme {
-  background: #ffffff !important;
-  color: #161616 !important;
-  border-color: #d8d8d8 !important;
-  color-scheme: light;
+  background: var(--input-background) !important;
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+  color-scheme: inherit;
 }
 
 /* Keep decorative symbols legible on their intentionally light icon tiles. */
