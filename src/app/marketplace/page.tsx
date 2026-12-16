@@ -37,15 +37,22 @@ const categories = [
 export default async function MarketplacePage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; category?: string; city?: string; state?: string }>;
+  searchParams: Promise<{ q?: string; category?: string; city?: string; state?: string; currency?: string }>;
 }) {
   const params = await searchParams;
   const search = (params.q ?? "").trim().slice(0, 80);
   const city = (params.city ?? "").trim().slice(0, 80);
   const state = (params.state ?? "").trim().slice(0, 80);
+  const currency = ["BRL", "USD", "EUR", "BTC"].includes((params.currency ?? "").toUpperCase()) ? (params.currency ?? "").toUpperCase() : "";
   const activeCategory = categories.some((item) => item.value === params.category)
     ? params.category!
     : "all";
+  const preservedFilters = {
+    ...(search ? { q: search } : {}),
+    ...(city ? { city } : {}),
+    ...(state ? { state } : {}),
+    ...(currency ? { currency } : {}),
+  };
 
   const supabase = await createClient();
   let query = supabase
@@ -65,6 +72,7 @@ export default async function MarketplacePage({
   if (activeCategory !== "all") query = query.eq("categories.slug", activeCategory);
   if (city) query = query.ilike("city", `%${city.replace(/[%_,]/g, " ")}%`);
   if (state) query = query.ilike("state", `%${state.replace(/[%_,]/g, " ")}%`);
+  if (currency) query = query.eq("currency", currency);
 
   const { data, error } = await query;
   const listings = (data ?? []) as unknown as Listing[];
@@ -94,7 +102,8 @@ export default async function MarketplacePage({
             <input name="q" aria-label="Search listings" placeholder="Search listings by title..." defaultValue={search} maxLength={80} />
             {activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory} />}
             <input name="city" aria-label="Filter by city" placeholder="City" defaultValue={city} maxLength={80} />
-            <input name="state" aria-label="Filter by state" placeholder="State / region" defaultValue={state} maxLength={80} />
+            <input name="state" aria-label="Filter by state or region" placeholder="State / region" defaultValue={state} maxLength={80} />
+            <select name="currency" aria-label="Filter by currency" defaultValue={currency}><option value="">Any currency</option><option value="BTC">Bitcoin</option><option value="BRL">BRL</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
             <button className="btn" type="submit">Search</button>
           </form>
         </div>
@@ -108,8 +117,8 @@ export default async function MarketplacePage({
                 key={category.value}
                 className={activeCategory === category.value ? "marketplace-filter active" : "marketplace-filter"}
                 href={category.value === "all"
-                  ? new URLSearchParams({ ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString() ? `/marketplace?${new URLSearchParams({ ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString()}` : "/marketplace"
-                  : `/marketplace?${new URLSearchParams({ category: category.value, ...(search ? { q: search } : {}), ...(city ? { city } : {}), ...(state ? { state } : {}) }).toString()}`}
+                  ? (new URLSearchParams(preservedFilters).toString() ? `/marketplace?${new URLSearchParams(preservedFilters).toString()}` : "/marketplace")
+                  : `/marketplace?${new URLSearchParams({ category: category.value, ...preservedFilters }).toString()}`}
               >
                 {category.label}
               </Link>

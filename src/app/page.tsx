@@ -25,7 +25,7 @@ const categories = [
   { icon: "◈", title: "Digital products", count: "Creative files, guides & more", href: "/marketplace?category=digital-products" },
   { icon: "✳", title: "Physical goods", count: "Find something worth keeping", href: "/marketplace?category=physical-goods" },
   { icon: "⌘", title: "Services", count: "Skills, talent & expertise", href: "/marketplace?category=services" },
-  { icon: "₿", title: "Bitcoin-friendly", count: "Explore peer-to-peer offers", href: "/marketplace" }
+  { icon: "₿", title: "Bitcoin-friendly", count: "Explore peer-to-peer offers", href: "/marketplace?currency=BTC" }
 ];
 
 export default async function Home() {

@@ -5,14 +5,14 @@ export const listingCurrencies = [
   { value: "BTC", label: "BTC — Bitcoin" },
 ] as const;
 
-export function formatListingPrice(price: number | null, currency: string, negotiable = false) {
+export function formatListingPrice(price: number | string | null, currency: string, negotiable = false) {
   if (price === null) return "Contact for price";
   const normalizedCurrency = currency.trim().toUpperCase() || "BRL";
   const formatted = normalizedCurrency === "BTC"
-    ? `BTC ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 }).format(price)}`
+    ? `₿${new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 8, useGrouping: false }).format(Number(price))}`
     : new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency: normalizedCurrency,
-      }).format(price);
+      }).format(Number(price));
   return negotiable ? `From ${formatted}` : formatted;
 }

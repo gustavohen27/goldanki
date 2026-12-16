@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
-function fail(message: string): never {
-  redirect("/account?profile_error=" + encodeURIComponent(message));
+function fail(message: string, profileIdentifier = ""): never {
+  const destination = profileIdentifier ? "/sellers/" + encodeURIComponent(profileIdentifier) + "?edit=1&error=" : "/account?profile_error=";
+  redirect(destination + encodeURIComponent(message));
 }
 
 async function hasValidImageSignature(file: File): Promise<boolean> {
@@ -25,29 +26,38 @@ export async function updateSellerMedia(formData: FormData) {
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
   if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
+  const { data: mediaProfile } = await supabase.from("profiles").select("username").eq("id", sellerId).maybeSingle();
+  const mediaProfileIdentifier = mediaProfile?.username || sellerId;
+  const mediaError = (message: string): never => redirect("/sellers/" + encodeURIComponent(mediaProfileIdentifier) + "?edit=1&error=" + encodeURIComponent(message));
 
   const kind = String(formData.get("image_kind") ?? "");
   const file = formData.get("image");
-  if ((kind !== "avatar" && kind !== "banner") || !(file instanceof File) || file.size === 0) {
-    redirect("/account?profile_error=" + encodeURIComponent("Choose a valid profile image."));
+  if (kind !== "avatar" && kind !== "banner") {
+    return mediaError("Choose a valid profile image.");
+  }
+  if (!(file instanceof File)) {
+    return mediaError("Choose a valid profile image.");
+  }
+  if (file.size === 0) {
+    return mediaError("Choose a valid profile image.");
   }
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
     || !(await hasValidImageSignature(file))) {
-    redirect("/account?profile_error=" + encodeURIComponent("Images must be valid JPG, PNG, or WebP files and no larger than 2 MB."));
+    return mediaError("Images must be valid JPG, PNG, or WebP files and no larger than 2 MB.");
   }
 
   const objectPath = sellerId + "/" + kind;
   const { error: uploadError } = await supabase.storage.from("seller-avatars").upload(
     objectPath, file, { upsert: true, contentType: file.type, cacheControl: "3600" }
   );
-  if (uploadError) redirect("/account?profile_error=" + encodeURIComponent("We couldn't upload your " + (kind === "avatar" ? "profile photo." : "profile banner.")));
+  if (uploadError) mediaError("We couldn't upload your " + (kind === "avatar" ? "profile photo." : "profile banner."));
 
   const column = kind === "avatar" ? "avatar_path" : "banner_path";
   const { error: updateError } = await supabase.from("profiles").update({ [column]: objectPath }).eq("id", sellerId);
-  if (updateError) redirect("/account?profile_error=" + encodeURIComponent("The image was uploaded, but the profile could not be updated."));
+  if (updateError) mediaError("The image was uploaded, but the profile could not be updated.");
 
   const { data: profile } = await supabase.from("profiles").select("username").eq("id", sellerId).maybeSingle();
-  redirect("/sellers/" + (profile?.username || sellerId) + "?edit=1&image_saved=1");
+  redirect("/sellers/" + (profile?.username || sellerId) + "?image_saved=1");
 }
 
 export async function saveSellerProfile(formData: FormData) {
@@ -57,6 +67,7 @@ export async function saveSellerProfile(formData: FormData) {
   if (authError || typeof sellerId !== "string") redirect("/login");
   if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
+  const profileIdentifier = String(formData.get("profile_identifier") ?? "");
   const displayName = String(formData.get("display_name") ?? "").trim();
   const usernameInput = String(formData.get("username") ?? "").trim().toLowerCase();
   const username = usernameInput || null;
@@ -70,30 +81,30 @@ export async function saveSellerProfile(formData: FormData) {
   const bitcoinAddress = String(formData.get("bitcoin_address") ?? "").trim();
   const showBitcoinPublicly = formData.get("show_bitcoin_publicly") === "on";
 
-  if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.");
-  if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.");
-  if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
-  if (city.length > 80 || state.length > 80 || country.length > 80) fail("Location fields must contain no more than 80 characters each.");
+  if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.", profileIdentifier);
+  if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.", profileIdentifier);
+  if (bio.length > 500) fail("Bio must contain no more than 500 characters.", profileIdentifier);
+  if (city.length > 80 || state.length > 80 || country.length > 80) fail("Location fields must contain no more than 80 characters each.", profileIdentifier);
   if (whatsapp && (!/^[+0-9().\s-]+$/.test(whatsapp) || whatsapp.replace(/\D/g, "").length < 8 || whatsapp.replace(/\D/g, "").length > 15)) {
-    fail("Enter a valid WhatsApp number with 8 to 15 digits.");
+    fail("Enter a valid WhatsApp number with 8 to 15 digits.", profileIdentifier);
   }
-  if (telegram && !/^@?[A-Za-z0-9_]{5,32}$/.test(telegram)) fail("Enter a valid Telegram username (5 to 32 letters, numbers, or underscores).");
-  if (email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) fail("Enter a valid contact email.");
-  if (bitcoinAddress && !/^(bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{11,71}|[13][123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
-  if (showBitcoinPublicly && !bitcoinAddress) fail("Add a Bitcoin receiving address before making it public.");
+  if (telegram && !/^@?[A-Za-z0-9_]{5,32}$/.test(telegram)) fail("Enter a valid Telegram username (5 to 32 letters, numbers, or underscores).", profileIdentifier);
+  if (email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) fail("Enter a valid contact email.", profileIdentifier);
+  if (bitcoinAddress && !/^(bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{11,71}|[13][123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.", profileIdentifier);
+  if (showBitcoinPublicly && !bitcoinAddress) fail("Add a Bitcoin receiving address before making it public.", profileIdentifier);
 
   const uploadImage = async (field: string, objectName: string, label: string) => {
     const file = formData.get(field);
     if (!(file instanceof File) || file.size === 0) return null;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
       || !(await hasValidImageSignature(file))) {
-      fail(label + " must be a valid JPG, PNG, or WebP file and no larger than 2 MB.");
+      fail(label + " must be a valid JPG, PNG, or WebP file and no larger than 2 MB.", profileIdentifier);
     }
     const { error } = await supabase.storage.from("seller-avatars").upload(
       sellerId + "/" + objectName, file,
       { upsert: true, contentType: file.type, cacheControl: "3600" }
     );
-    if (error) fail("We couldn't upload your " + label.toLowerCase() + ".");
+    if (error) fail("We couldn't upload your " + label.toLowerCase() + ".", profileIdentifier);
     return sellerId + "/" + objectName;
   };
 
@@ -108,8 +119,8 @@ export async function saveSellerProfile(formData: FormData) {
 
   const { error: profileError } = await supabase.from("profiles").update(profileUpdate).eq("id", sellerId);
   if (profileError) {
-    if (profileError.code === "23505") fail("That username is already taken.");
-    fail("We couldn't save your profile.");
+    if (profileError.code === "23505") fail("That username is already taken.", profileIdentifier);
+    fail("We couldn't save your profile.", profileIdentifier);
   }
 
   const { error: privateError } = await supabase.from("seller_private_contacts").upsert({
@@ -117,7 +128,7 @@ export async function saveSellerProfile(formData: FormData) {
     contact_telegram: telegram || null, contact_email: email || null,
     updated_at: new Date().toISOString(),
   }, { onConflict: "seller_id" });
-  if (privateError) fail("Your profile was saved, but private contact details could not be saved.");
+  if (privateError) fail("Your profile was saved, but private contact details could not be saved.", profileIdentifier);
 
   const publicContacts = {
     seller_id: sellerId,
@@ -129,20 +140,20 @@ export async function saveSellerProfile(formData: FormData) {
   };
   if (publicContacts.contact_whatsapp || publicContacts.contact_telegram || publicContacts.contact_email || publicContacts.bitcoin_address) {
     const { error } = await supabase.from("seller_public_contacts").upsert(publicContacts, { onConflict: "seller_id" });
-    if (error) fail("Your profile was saved, but public contact settings could not be updated.");
+    if (error) fail("Your profile was saved, but public contact settings could not be updated.", profileIdentifier);
   } else {
     const { error } = await supabase.from("seller_public_contacts").delete().eq("seller_id", sellerId);
-    if (error) fail("Your profile was saved, but public contact settings could not be updated.");
+    if (error) fail("Your profile was saved, but public contact settings could not be updated.", profileIdentifier);
   }
 
   if (bitcoinAddress) {
     const { error } = await supabase.from("seller_private_wallets").upsert({
       seller_id: sellerId, bitcoin_address: bitcoinAddress, updated_at: new Date().toISOString(),
     }, { onConflict: "seller_id" });
-    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be saved.");
+    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be saved.", profileIdentifier);
   } else {
     const { error } = await supabase.from("seller_private_wallets").delete().eq("seller_id", sellerId);
-    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be updated.");
+    if (error) fail("Your profile was saved, but the Bitcoin wallet could not be updated.", profileIdentifier);
   }
 
   redirect("/sellers/" + (username || sellerId) + "?saved=1");
