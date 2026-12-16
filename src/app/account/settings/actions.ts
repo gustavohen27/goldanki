@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 function fail(message: string): never {
   redirect("/account/settings?error=" + encodeURIComponent(message));
@@ -12,6 +13,7 @@ export async function saveSellerSettings(formData: FormData) {
   const { data: authData, error: authError } = await supabase.auth.getClaims();
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
   const displayName = String(formData.get("display_name") ?? "").trim();
   const username = String(formData.get("username") ?? "").trim().toLowerCase();
