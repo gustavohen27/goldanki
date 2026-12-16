@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountMenu from "@/app/components/account-menu";
+import BrandLogo from "@/app/components/brand-logo";
 import SiteNavigation from "@/app/components/site-navigation";
 import ListingActions from "@/app/components/listing-actions";
 import { formatListingPrice } from "@/lib/format-listing-price";
@@ -30,7 +31,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     <main className="account-page account-page-wide">
       <div className="account-dashboard">
         <header className="dashboard-header">
-          <Link className="brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+          <BrandLogo />
           <SiteNavigation />
           <AccountMenu />
         </header>
