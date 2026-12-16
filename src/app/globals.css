@@ -1727,3 +1727,29 @@ html[data-theme="dark"] .cta p { margin-bottom: 0 !important; }
   #get-started > div { width: 100%; }
   #get-started .btn { align-self: flex-start; }
 }
+
+
+/* Keep every action inside the shared three-dot listing menu consistently white. */
+.owner-listing-menu-popover a,
+.owner-listing-menu-popover button,
+.owner-listing-menu-popover form button {
+  background: #ffffff !important;
+  color: #161616 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.owner-listing-menu-popover a:hover,
+.owner-listing-menu-popover button:hover,
+.owner-listing-menu-popover form button:hover,
+.owner-listing-menu-popover a:focus-visible,
+.owner-listing-menu-popover button:focus-visible {
+  background: #fff7e5 !important;
+  color: #161616 !important;
+}
+.owner-listing-menu-popover form button {
+  color: #a33b31 !important;
+}
+.owner-listing-menu-popover .listing-share-feedback {
+  background: #ffffff !important;
+  color: #666666 !important;
+}
