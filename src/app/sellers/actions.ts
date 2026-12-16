@@ -73,7 +73,12 @@ export async function saveSellerProfile(formData: FormData) {
   if (displayName.length < 2 || displayName.length > 60) fail("Display name must contain 2 to 60 characters.");
   if (username && !/^[a-z0-9_]{3,24}$/.test(username)) fail("If you choose a username, use 3 to 24 lowercase letters, numbers, or underscores. You can also leave it blank.");
   if (bio.length > 500) fail("Bio must contain no more than 500 characters.");
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("Enter a valid contact email.");
+  if (city.length > 80 || state.length > 80 || country.length > 80) fail("Location fields must contain no more than 80 characters each.");
+  if (whatsapp && (!/^[+0-9().\s-]+$/.test(whatsapp) || whatsapp.replace(/\D/g, "").length < 8 || whatsapp.replace(/\D/g, "").length > 15)) {
+    fail("Enter a valid WhatsApp number with 8 to 15 digits.");
+  }
+  if (telegram && !/^@?[A-Za-z0-9_]{5,32}$/.test(telegram)) fail("Enter a valid Telegram username (5 to 32 letters, numbers, or underscores).");
+  if (email.length > 254 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) fail("Enter a valid contact email.");
   if (bitcoinAddress && !/^(bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{11,71}|[13][123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{25,34})$/.test(bitcoinAddress)) fail("Enter a valid Bitcoin on-chain receiving address.");
   if (showBitcoinPublicly && !bitcoinAddress) fail("Add a Bitcoin receiving address before making it public.");
 
