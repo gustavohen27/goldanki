@@ -1,3 +1,4 @@
+import BrandLogo from "@/app/components/brand-logo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -15,7 +16,7 @@ export default async function NewListingPage() {
   return (
     <main className="account-page">
       <div className="auth-card listing-form-card">
-        <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+        <BrandLogo className="auth-brand" />
         <div className="eyebrow">Seller dashboard</div><h1>Create a listing.</h1>
         <p className="auth-intro">Add the essentials now. You can improve your offer as Goldanki grows.</p>
         <ListingCreateForm categories={categories} />
