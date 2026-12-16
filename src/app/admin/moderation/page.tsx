@@ -38,7 +38,7 @@ const statusLabels: Record<Report["status"], string> = {
 export default async function ModerationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; updated?: string; removed?: string; restored?: string }>;
+  searchParams: Promise<{ error?: string; updated?: string; removed?: string; restored?: string; from?: string; to?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -48,7 +48,12 @@ export default async function ModerationPage({
   if (!(await hasCurrentLegalAcceptance(supabase, authData.user.id))) redirect("/legal-acceptance?next=%2Fadmin%2Fmoderation");
   if (!isModerator(authData.user)) redirect("/account");
 
-  const { data, error } = await supabase
+  const validDate = (value?: string) => Boolean(value && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00.000Z")));
+  const fromDate = validDate(params.from) ? params.from : "";
+  const toDate = validDate(params.to) ? params.to : "";
+  const dateRangeValid = !fromDate || !toDate || fromDate <= toDate;
+
+  let reportsQuery = supabase
     .from("listing_reports")
     .select(`
       id, reason, details, status, created_at,
@@ -56,6 +61,10 @@ export default async function ModerationPage({
       profiles!listing_reports_reporter_id_fkey(id, display_name, username)
     `)
     .order("created_at", { ascending: false });
+
+  if (dateRangeValid && fromDate) reportsQuery = reportsQuery.gte("created_at", fromDate + "T00:00:00.000Z");
+  if (dateRangeValid && toDate) reportsQuery = reportsQuery.lte("created_at", toDate + "T23:59:59.999Z");
+  const { data, error } = dateRangeValid ? await reportsQuery : { data: [], error: null };
 
   const reports = (data ?? []) as unknown as Report[];
   const sellerIds = [...new Set(reports.map((report) => report.listings?.seller_id).filter((id): id is string => Boolean(id)))];
@@ -140,7 +149,7 @@ export default async function ModerationPage({
                       <>
                         <strong>{report.listings.title}</strong>
                         <span>Current listing status: {report.listings.status}</span>
-                        {report.listings.status === "published" && <Link href={"/marketplace/" + report.listings.slug}>View listing ↗</Link>}
+                        <Link href={"/admin/moderation/listings/" + report.listings.id}>Preview listing ↗</Link>\n                        {report.listings.status === "published" && <Link href={"/marketplace/" + report.listings.slug}>Public page ↗</Link>}
                         {sellerProfileById.get(report.listings.seller_id) ? (
                           <div className="moderation-related-seller">
                             <span>Reported seller</span>
