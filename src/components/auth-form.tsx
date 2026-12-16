@@ -31,6 +31,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
   }
 
   async function handleGoogleSignIn() {
+    if (isSignup && !acceptedLegal) {
+      setMessage("Please accept the Terms and Conditions and Privacy Policy before continuing.");
+      return;
+    }
+
     setLoading(true);
     setMessage("");
 
