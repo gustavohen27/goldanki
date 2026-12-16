@@ -38,8 +38,8 @@ export default async function EditListingPage({ params, searchParams }: {
   return (
     <main className="account-page">
       <div className="auth-card listing-form-card">
-        <BrandLogo className="auth-brand" />
-        <div className="eyebrow">Seller dashboard</div><h1>Edit your listing.</h1>
+        <div className="auth-brand-row"><BrandLogo className="auth-brand" /><div className="eyebrow">Seller dashboard</div></div>
+        <h1>Edit your listing.</h1>
         <p className="auth-intro">Update your offer. Your listing link and favorites will stay the same.</p>
         {query.error && <p className="dashboard-alert" role="alert">{query.error}</p>}
         <ListingCreateForm categories={(categories ?? []) as Category[]} mode="edit" listing={{
