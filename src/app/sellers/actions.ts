@@ -32,7 +32,13 @@ export async function updateSellerMedia(formData: FormData) {
 
   const kind = String(formData.get("image_kind") ?? "");
   const file = formData.get("image");
-  if ((kind !== "avatar" && kind !== "banner") || !(file instanceof File) || file.size === 0) {
+  if (kind !== "avatar" && kind !== "banner") {
+    mediaError("Choose a valid profile image.");
+  }
+  if (!(file instanceof File)) {
+    mediaError("Choose a valid profile image.");
+  }
+  if (file.size === 0) {
     mediaError("Choose a valid profile image.");
   }
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024
