@@ -114,6 +114,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
           Password
           <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={isSignup ? 8 : undefined} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignup ? "At least 8 characters" : "Your password"} />
         </label>
+        {!isSignup && (
+          <div className="auth-forgot-password">
+            <Link href="/forgot-password">Forgot password?</Link>
+          </div>
+        )}
         {isSignup && <label className="auth-legal-consent">
           <input
             type="checkbox"
