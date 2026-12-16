@@ -1753,3 +1753,24 @@ html[data-theme="dark"] .cta p { margin-bottom: 0 !important; }
   background: #ffffff !important;
   color: #666666 !important;
 }
+
+
+/* Apply the same white menu actions in both themes and legacy seller menus. */
+.seller-profile-listing-menu-popover a,
+.seller-profile-listing-menu-popover button,
+html[data-theme="dark"] .owner-listing-menu-popover a,
+html[data-theme="dark"] .owner-listing-menu-popover button,
+html[data-theme="dark"] .owner-listing-menu-popover form button,
+html[data-theme="dark"] .seller-profile-listing-menu-popover a,
+html[data-theme="dark"] .seller-profile-listing-menu-popover button {
+  background: #ffffff !important;
+  color: #161616 !important;
+  border-color: #e7e7e7 !important;
+}
+html[data-theme="dark"] .owner-listing-menu-popover a:hover,
+html[data-theme="dark"] .owner-listing-menu-popover button:hover,
+html[data-theme="dark"] .seller-profile-listing-menu-popover a:hover,
+html[data-theme="dark"] .seller-profile-listing-menu-popover button:hover {
+  background: #fff7e5 !important;
+  color: #161616 !important;
+}
