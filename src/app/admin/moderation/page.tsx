@@ -48,7 +48,7 @@ export default async function ModerationPage({
   if (!(await hasCurrentLegalAcceptance(supabase, authData.user.id))) redirect("/legal-acceptance?next=%2Fadmin%2Fmoderation");
   if (!isModerator(authData.user)) redirect("/account");
 
-  const validDate = (value?: string) => Boolean(value && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00.000Z")));
+  const validDate = (value?: string) => Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00.000Z")));
   const fromDate = validDate(params.from) ? params.from : "";
   const toDate = validDate(params.to) ? params.to : "";
   const dateRangeValid = !fromDate || !toDate || fromDate <= toDate;
