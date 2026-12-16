@@ -65,7 +65,7 @@ export default function LegalAcceptancePage() {
         <div className="eyebrow">One more step</div>
         <h1>Before you continue.</h1>
         <p className="auth-intro">
-          Your Google account is ready, but you need to accept Goldanki&apos;s Terms and Conditions
+          Your account is ready, but you need to accept Goldanki&apos;s Terms and Conditions
           and Privacy Policy before using the marketplace.
         </p>
         <label className="auth-legal-consent">
