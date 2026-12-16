@@ -30,36 +30,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
     }
   }
 
-  async function handleGoogleSignIn() {
-    if (isSignup && !acceptedLegal) {
-      setMessage("Please accept the Terms and Conditions and Privacy Policy before continuing.");
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    try {
-      const supabase = createClient();
-      const callbackUrl = new URL("/auth/callback", window.location.origin);
-      callbackUrl.searchParams.set("next", "/account");
-
-      if (isSignup) {
-        callbackUrl.searchParams.set("legal_acceptance", TERMS_VERSION);
-      }
-
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: callbackUrl.toString()
-        }
-      });
-      if (error) throw error;
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Google sign-in could not be started.");
-      setLoading(false);
-    }
-  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -159,10 +129,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
         </button>
       </form>
 
-      <div className="auth-divider"><span>or continue with</span></div>
-      <button className="google-auth-button" type="button" onClick={handleGoogleSignIn} disabled={loading}>
-        <span className="google-g" aria-hidden="true">G</span> Continue with Google
-      </button>
 
       <p className="auth-switch">
         {isSignup ? "Already have an account? " : "New to Goldanki? "}
