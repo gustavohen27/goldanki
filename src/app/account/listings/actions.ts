@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 export async function deleteListing(formData: FormData) {
   const listingId = String(formData.get("listing_id") ?? "").trim();
@@ -10,6 +11,7 @@ export async function deleteListing(formData: FormData) {
   const { data: authData, error: authError } = await supabase.auth.getClaims();
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
   const { data: images } = await supabase.from("listing_images").select("storage_path").eq("listing_id", listingId).eq("seller_id", sellerId);
   const imagePaths = (images ?? []).map((image) => image.storage_path);
