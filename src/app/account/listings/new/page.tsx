@@ -16,8 +16,8 @@ export default async function NewListingPage() {
   return (
     <main className="account-page">
       <div className="auth-card listing-form-card">
-        <BrandLogo className="auth-brand" />
-        <div className="eyebrow">Seller dashboard</div><h1>Create a listing.</h1>
+        <div className="auth-brand-row"><BrandLogo className="auth-brand" /><div className="eyebrow">Seller dashboard</div></div>
+        <h1>Create a listing.</h1>
         <p className="auth-intro">Add the essentials now. You can improve your offer as Goldanki grows.</p>
         <ListingCreateForm categories={categories} />
         <Link className="auth-back" href="/account">← Back to dashboard</Link>
