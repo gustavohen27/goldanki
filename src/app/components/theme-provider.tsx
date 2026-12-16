@@ -7,7 +7,13 @@ type ThemeContextValue = { theme: ThemePreference; setTheme: (theme: ThemePrefer
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemePreference>("system");
+  const [theme, setThemeState] = useState<ThemePreference>(() => {
+    if (typeof document !== "undefined") {
+      const preference = document.documentElement.dataset.themePreference;
+      if (preference === "system" || preference === "light" || preference === "dark") return preference;
+    }
+    return "system";
+  });
 
   useEffect(() => {
     try {
