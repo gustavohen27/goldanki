@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/app/components/brand-logo";
 import { redirect, notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ListingCreateForm from "@/app/account/listings/new/listing-create-form";
@@ -37,7 +38,7 @@ export default async function EditListingPage({ params, searchParams }: {
   return (
     <main className="account-page">
       <div className="auth-card listing-form-card">
-        <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+        <BrandLogo className="auth-brand" />
         <div className="eyebrow">Seller dashboard</div><h1>Edit your listing.</h1>
         <p className="auth-intro">Update your offer. Your listing link and favorites will stay the same.</p>
         {query.error && <p className="dashboard-alert" role="alert">{query.error}</p>}
