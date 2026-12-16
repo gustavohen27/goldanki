@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -16,18 +16,9 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [acceptedLegal, setAcceptedLegal] = useState(false);
-  const [needsAcceptanceRetry, setNeedsAcceptanceRetry] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const isSignup = mode === "signup";
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("error") === "legal_acceptance") {
-      setNeedsAcceptanceRetry(true);
-      setMessage("Your account is signed in, but we could not save your acceptance. Please retry below.");
-    }
-  }, []);
 
   async function saveLegalAcceptance() {
     const response = await fetch("/api/legal/acceptance", {
@@ -39,32 +30,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
     }
   }
 
-  async function handleAcceptanceRetry() {
-    if (!acceptedLegal) {
-      setMessage("Please accept the Terms and Conditions and Privacy Policy before continuing.");
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    try {
-      await saveLegalAcceptance();
-      router.replace("/account");
-      router.refresh();
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Please try saving your acceptance again.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   async function handleGoogleSignIn() {
-    if (isSignup && !acceptedLegal) {
-      setMessage("Please accept the Terms and Conditions and Privacy Policy before continuing.");
-      return;
-    }
-
     setLoading(true);
     setMessage("");
 
@@ -73,7 +39,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
       const callbackUrl = new URL("/auth/callback", window.location.origin);
       callbackUrl.searchParams.set("next", "/account");
 
-      if (acceptedLegal) {
+      if (isSignup) {
         callbackUrl.searchParams.set("legal_acceptance", TERMS_VERSION);
       }
 
@@ -171,7 +137,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
           Password
           <input type="password" autoComplete={isSignup ? "new-password" : "current-password"} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" />
         </label>
-        <label className="auth-legal-consent">
+        {isSignup && <label className="auth-legal-consent">
           <input
             type="checkbox"
             required={isSignup}
@@ -181,17 +147,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
           <span>
             I agree to the <Link href="/terms" target="_blank">Terms and Conditions</Link> and <Link href="/privacy" target="_blank">Privacy Policy</Link>.
           </span>
-        </label>
+        </label>}
         {message && <p className="auth-message" role="status">{message}</p>}
-        {needsAcceptanceRetry ? (
-          <button className="btn auth-submit" type="button" onClick={handleAcceptanceRetry} disabled={loading}>
-            {loading ? "Please wait..." : "Retry saving acceptance"}
-          </button>
-        ) : (
-          <button className="btn auth-submit" type="submit" disabled={loading}>
-            {loading ? "Please wait..." : isSignup ? "Create account" : "Sign in"}
-          </button>
-        )}
+        <button className="btn auth-submit" type="submit" disabled={loading}>
+          {loading ? "Please wait..." : isSignup ? "Create account" : "Sign in"}
+        </button>
       </form>
 
       <div className="auth-divider"><span>or continue with</span></div>
