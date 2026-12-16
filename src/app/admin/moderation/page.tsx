@@ -5,7 +5,7 @@ import { isModerator } from "@/lib/moderation";
 import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 import AccountMenu from "@/app/components/account-menu";
 import SiteNavigation from "@/app/components/site-navigation";
-import { removeReportedListing, updateReportStatus } from "./actions";
+import { removeReportedListing, restoreReportedListing, updateReportStatus } from "./actions";
 import ConfirmRemoveListingButton from "./confirm-remove-listing-button";
 
 type Report = {
@@ -38,7 +38,7 @@ const statusLabels: Record<Report["status"], string> = {
 export default async function ModerationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; updated?: string; removed?: string }>;
+  searchParams: Promise<{ error?: string; updated?: string; removed?: string; restored?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -86,7 +86,7 @@ export default async function ModerationPage({
         </div>
 
         {params.updated === "1" && <p className="dashboard-alert success">Report status updated.</p>}
-        {params.removed === "1" && <p className="dashboard-alert success">The listing was removed and the report was resolved.</p>}
+        {params.removed === "1" && <p className="dashboard-alert success">The listing was removed from the marketplace. Its photos were preserved for possible restoration.</p>}\n        {params.restored === "1" && <p className="dashboard-alert success">The listing was restored and is visible in the marketplace again.</p>}\n        {params.error === "restore_limit" && <p className="dashboard-alert">This seller already has three active listings. Remove one of their active listings before restoring this one.</p>}
         {params.error && <p className="dashboard-alert">We couldn’t complete that moderation action. Please refresh and try again.</p>}
 
         <div className="dashboard-stats">
@@ -138,7 +138,7 @@ export default async function ModerationPage({
                       <>
                         <strong>{report.listings.title}</strong>
                         <span>Current listing status: {report.listings.status}</span>
-                        <Link href={"/marketplace/" + report.listings.slug}>View listing ↗</Link>
+                        {report.listings.status === "published" && <Link href={"/marketplace/" + report.listings.slug}>View listing ↗</Link>}
                         {sellerProfileById.get(report.listings.seller_id) ? (
                           <div className="moderation-related-seller">
                             <span>Reported seller</span>
@@ -173,16 +173,25 @@ export default async function ModerationPage({
                       </select>
                       <button className="btn btn-outline" type="submit">Save status</button>
                     </form>
-                    {report.listings && (report.listings.status !== "removed" || report.status !== "resolved") && (
-                      <form action={removeReportedListing}>
-                        <input type="hidden" name="report_id" value={report.id} />
-                        <ConfirmRemoveListingButton
-                          label={report.listings.status === "removed" ? "Retry photo cleanup" : "Remove listing"}
-                          confirmationMessage={report.listings.status === "removed"
-                            ? "Retry photo cleanup for this removed listing?"
-                            : "Remove this listing from the marketplace? This action can be reversed only by an administrator."}
-                        />
-                      </form>
+                    {report.listings && (
+                      report.listings.status === "removed" ? (
+                        <form action={restoreReportedListing}>
+                          <input type="hidden" name="report_id" value={report.id} />
+                          <ConfirmRemoveListingButton
+                            label="Restore listing"
+                            buttonClassName="btn moderation-restore-button"
+                            confirmationMessage="Restore this listing to the marketplace? It will become publicly visible again."
+                          />
+                        </form>
+                      ) : (
+                        <form action={removeReportedListing}>
+                          <input type="hidden" name="report_id" value={report.id} />
+                          <ConfirmRemoveListingButton
+                            label="Remove listing"
+                            confirmationMessage="Remove this listing from the marketplace? Its photos will be preserved so it can be restored later."
+                          />
+                        </form>
+                      )
                     )}
                   </div>
                 </article>
