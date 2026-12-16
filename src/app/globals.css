@@ -955,6 +955,37 @@ button { cursor: pointer; }
 @media (max-width: 600px) { .legal-page { padding-top: 24px; } .legal-section { padding: 28px 22px; } .legal-section h2 { font-size: 16px; } }
 
 
+/* Legal acceptance decline action: reset native button styling */
+.auth-decline-button {
+  display: block;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #777;
+  font: 600 12px/1.6 'DM Sans',sans-serif;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
+}
+.auth-decline-button:hover:not(:disabled) {
+  background: transparent;
+  color: #161616;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-decline-button:focus-visible {
+  outline: 2px solid #ffb300;
+  outline-offset: 3px;
+}
+.auth-decline-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 /* Required legal consent on new account registrations */
 .auth-legal-consent {
   display: flex !important;
