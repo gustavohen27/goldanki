@@ -13,7 +13,8 @@ export async function deleteListing(formData: FormData) {
   if (authError || typeof sellerId !== "string") redirect("/login");
   if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
-  const { data: images } = await supabase.from("listing_images").select("storage_path").eq("listing_id", listingId).eq("seller_id", sellerId);
+  const { data: images, error: imagesError } = await supabase.from("listing_images").select("storage_path").eq("listing_id", listingId).eq("seller_id", sellerId);
+  if (imagesError) redirect("/account?error=" + encodeURIComponent("We could not load the listing photos. Please try again."));
   const imagePaths = (images ?? []).map((image) => image.storage_path);
   if (imagePaths.length) {
     const { error: storageError } = await supabase.storage.from("listing-images").remove(imagePaths);
