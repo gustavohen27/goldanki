@@ -49,9 +49,19 @@ export default function LegalAcceptancePage() {
 
       const params = new URLSearchParams(window.location.search);
       const requestedNext = params.get("next") ?? "/account";
-      const safeNext = requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-        ? requestedNext
-        : "/account";
+      let safeNext = "/account";
+      try {
+        const candidate = new URL(requestedNext, window.location.origin);
+        if (
+          requestedNext.startsWith("/")
+          && !requestedNext.startsWith("//")
+          && candidate.origin === window.location.origin
+        ) {
+          safeNext = candidate.pathname + candidate.search + candidate.hash;
+        }
+      } catch {
+        // Keep the safe /account fallback for malformed redirect targets.
+      }
       router.replace(safeNext);
       router.refresh();
     } catch (error) {
