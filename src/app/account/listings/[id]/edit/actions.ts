@@ -134,8 +134,10 @@ export async function updateListing(formData: FormData) {
 
   const removedImages = existingImages.filter((image) => !keptPaths.includes(image.storage_path));
   if (removedImages.length) {
-    await supabase.from("listing_images").delete().in("id", removedImages.map((image) => image.id));
-    await supabase.storage.from("listing-images").remove(removedImages.map((image) => image.storage_path));
+    const { error: imageRowsError } = await supabase.from("listing_images").delete().in("id", removedImages.map((image) => image.id));
+    if (imageRowsError) redirect("/account/listings/" + listingId + "/edit?error=" + encodeURIComponent("Your listing was updated, but the removed photo records could not be cleaned up. Please retry."));
+    const { error: storageError } = await supabase.storage.from("listing-images").remove(removedImages.map((image) => image.storage_path));
+    if (storageError) redirect("/account/listings/" + listingId + "/edit?error=" + encodeURIComponent("Your listing was updated, but some old photo files could not be deleted."));
   }
 
   if (bitcoinAddress) {
