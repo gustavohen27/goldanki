@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/legal-acceptance";
+import BrandLogo from "@/app/components/brand-logo";
 
 type AuthFormProps = {
   mode: "login" | "signup";
@@ -94,7 +95,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="auth-card">
-      <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+      <BrandLogo className="auth-brand" />
       <div className="eyebrow">{isSignup ? "Join the marketplace" : "Welcome back"}</div>
       <h1>{isSignup ? "Create your account." : "Sign in."}</h1>
       <p className="auth-intro">{isSignup ? "Create an account to start discovering and listing on Goldanki." : "Sign in to manage your Goldanki account and listings."}</p>
