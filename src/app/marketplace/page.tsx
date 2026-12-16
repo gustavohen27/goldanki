@@ -103,7 +103,7 @@ export default async function MarketplacePage({
             {activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory} />}
             <input name="city" aria-label="Filter by city" placeholder="City" defaultValue={city} maxLength={80} />
             <input name="state" aria-label="Filter by state or region" placeholder="State / region" defaultValue={state} maxLength={80} />
-            <select name="currency" aria-label="Filter by currency" defaultValue={currency}><option value="">Any currency</option><option value="BTC">₿ Bitcoin</option><option value="BRL">BRL</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
+            <select name="currency" aria-label="Filter by currency" defaultValue={currency}><option value="">Any currency</option><option value="BTC">Bitcoin</option><option value="BRL">BRL</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
             <button className="btn" type="submit">Search</button>
           </form>
         </div>
