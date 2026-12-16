@@ -1,3 +1,4 @@
+import BrandLogo from "@/app/components/brand-logo";
 "use client";
 
 import { useState } from "react";
@@ -74,9 +75,7 @@ export default function LegalAcceptancePage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <Link className="brand auth-brand" href="/">
-          <span className="brand-mark">₿</span>goldanki
-        </Link>
+        <BrandLogo className="auth-brand" />
         <div className="eyebrow">One more step</div>
         <h1>Before you continue.</h1>
         <p className="auth-intro">
