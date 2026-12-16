@@ -1328,3 +1328,15 @@ html[data-theme="dark"] .account-panel .brand span {
   border-color: #161616 !important;
 }
 
+/* My Sales: remove the top gutter so the orange navigation touches the viewport edge. */
+.account-page.account-page-wide {
+  padding-top: 0 !important;
+}
+.account-page-wide > .account-dashboard {
+  margin-top: 0 !important;
+}
+.account-page-wide .dashboard-header {
+  top: 0;
+  margin-top: 0 !important;
+}
+
