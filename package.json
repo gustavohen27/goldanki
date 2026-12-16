@@ -14,7 +14,7 @@
     "react-dom": "19.1.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "1.5.4"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
