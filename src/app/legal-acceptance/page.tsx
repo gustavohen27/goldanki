@@ -83,7 +83,7 @@ export default function LegalAcceptancePage() {
         <button className="btn auth-submit" type="button" onClick={handleContinue} disabled={loading}>
           {loading ? "Please wait..." : "Accept and continue"}
         </button>
-        <button className="auth-switch" type="button" onClick={handleDecline} disabled={loading}>
+        <button className="auth-decline-button" type="button" onClick={handleDecline} disabled={loading}>
           Not ready to accept? Sign out and return to marketplace
         </button>
       </section>
