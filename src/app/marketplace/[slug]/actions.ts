@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 const allowedReasons = new Set([
   "Fraud or scam",
@@ -27,6 +28,7 @@ export async function reportListing(formData: FormData) {
   if (typeof reporterId !== "string") {
     redirect("/login");
   }
+  if (!(await hasCurrentLegalAcceptance(supabase, reporterId))) redirect("/legal-acceptance?next=%2Fmarketplace");
 
   const { data: listing } = await supabase
     .from("listings")
