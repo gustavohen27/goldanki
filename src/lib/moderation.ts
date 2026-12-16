@@ -1,3 +1,4 @@
+import "server-only";
 import type { User } from "@supabase/supabase-js";
 
 export const MODERATOR_EMAILS = [
