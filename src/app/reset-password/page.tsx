@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
           <>
             <p className="auth-intro">Your password has been changed successfully.</p>
             {message && <p className="auth-message" role="status">{message}</p>}
-            <Link className="btn auth-submit" href="/login">Sign in</Link>
+            <Link className="btn reset-success-signin" href="/login">Sign in</Link>
           </>
         ) : !validSession ? (
           <>
