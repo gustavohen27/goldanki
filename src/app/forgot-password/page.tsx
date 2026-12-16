@@ -40,8 +40,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <BrandLogo className="auth-brand" />
-        <div className="eyebrow">Account recovery</div>
+        <div className="auth-brand-row"><BrandLogo className="auth-brand" /><div className="eyebrow">Account recovery</div></div>
         <h1>Forgot your password?</h1>
         <p className="auth-intro">Enter the email address associated with your account. We will send you a link to choose a new password.</p>
         <form className="auth-form" onSubmit={handleSubmit}>
