@@ -1,3 +1,4 @@
+import BrandLogo from "@/app/components/brand-logo";
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -38,7 +39,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <Link className="brand auth-brand" href="/"><span className="brand-mark">₿</span>goldanki</Link>
+        <BrandLogo className="auth-brand" />
         <div className="eyebrow">Account recovery</div>
         <h1>Forgot your password?</h1>
         <p className="auth-intro">Enter the email address associated with your account. We will send you a link to choose a new password.</p>
