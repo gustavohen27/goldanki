@@ -1492,3 +1492,62 @@ html[data-theme="dark"] .account-menu .account-menu-popover option {
     justify-content: flex-start;
   }
 }
+
+
+/* Compact listing actions on the seller's own profile */
+.seller-profile-listing-card {
+  position: relative;
+}
+.seller-profile-listing-menu {
+  position: absolute;
+  z-index: 8;
+  top: 10px;
+  right: 10px;
+}
+.seller-profile-listing-menu > summary {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #161616;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.seller-profile-listing-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.seller-profile-listing-menu > summary:hover,
+.seller-profile-listing-menu[open] > summary {
+  background: #0000000d;
+}
+.seller-profile-listing-menu-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  display: grid;
+  min-width: 145px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface, #fff);
+  color: var(--foreground, #161616);
+  box-shadow: 0 8px 24px #00000018;
+}
+.seller-profile-listing-menu-popover a {
+  padding: 10px 11px;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.seller-profile-listing-menu-popover a:hover {
+  background: var(--soft, #f7f7f5);
+}
