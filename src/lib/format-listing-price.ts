@@ -13,6 +13,6 @@ export function formatListingPrice(price: number | string | null, currency: stri
     : new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency: normalizedCurrency,
-      }).format(price);
+      }).format(Number(price));
   return negotiable ? `From ${formatted}` : formatted;
 }
