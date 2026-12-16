@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { hasCurrentLegalAcceptance } from "@/lib/legal-acceptance";
 
 const allowedPayments = new Set(["bitcoin", "pix", "bank_transfer", "cash", "other"]);
 const allowedCurrencies = new Set(["BRL", "USD", "EUR", "BTC"]);
@@ -24,6 +25,7 @@ export async function createListing(_previousState: ListingActionState, formData
   const { data: authData, error: authError } = await supabase.auth.getClaims();
   const sellerId = authData?.claims?.sub;
   if (authError || typeof sellerId !== "string") redirect("/login");
+  if (!(await hasCurrentLegalAcceptance(supabase, sellerId))) redirect("/legal-acceptance?next=%2Faccount");
 
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
