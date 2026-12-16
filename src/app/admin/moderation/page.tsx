@@ -89,7 +89,7 @@ export default async function ModerationPage({
         {params.removed === "1" && <p className="dashboard-alert success">The listing was removed from the marketplace. Its photos were preserved for possible restoration.</p>}
         {params.restored === "1" && <p className="dashboard-alert success">The listing was restored and is visible in the marketplace again.</p>}
         {params.error === "restore_limit" && <p className="dashboard-alert">This seller already has three active listings. Remove one of their active listings before restoring this one.</p>}
-        {params.error && <p className="dashboard-alert">We couldn’t complete that moderation action. Please refresh and try again.</p>}
+        {params.error && params.error !== "restore_limit" && <p className="dashboard-alert">We couldn’t complete that moderation action. Please refresh and try again.</p>}
 
         <div className="dashboard-stats">
           <div className="dashboard-stat"><span>Total reports</span><strong>{reports.length}</strong></div>
