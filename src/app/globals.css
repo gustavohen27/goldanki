@@ -1633,3 +1633,91 @@ html[data-theme="dark"] .homepage-view-offer {
 html[data-theme="dark"] .homepage-view-offer:hover {
   color: #ffcf55 !important;
 }
+
+
+/* Follow-up polish: currency filters, Bitcoin price stability and dark-mode contrast. */
+.marketplace-search select {
+  flex: 0 0 auto;
+  min-width: 132px;
+  border: 0;
+  border-left: 1px solid #e8e8e8;
+  outline: 0;
+  padding: 10px 12px;
+  background: transparent;
+  color: #161616;
+  font: 600 12px 'DM Sans', sans-serif;
+}
+.listing-detail-price,
+.marketplace-card-bottom strong,
+.listing-row-price,
+.product-bottom .price {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+.listing-detail-price { font-size: clamp(18px, 2.2vw, 26px); }
+.marketplace-card-bottom strong { font-size: clamp(12px, 1.1vw, 15px); }
+.product-bottom .price { font-size: clamp(12px, 1.3vw, 16px); }
+
+.seller-media-banner {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw);
+  border-radius: 0 !important;
+}
+.seller-media-form:focus-within .seller-media-edit {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.seller-media-form:focus-within .seller-media-edit:focus-visible,
+.seller-media-form:active .seller-media-edit {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 620px) {
+  .seller-media-edit { opacity: 0 !important; transform: translateY(4px) !important; }
+  .seller-media-form:active .seller-media-edit,
+  .seller-media-edit:focus-visible { opacity: 1 !important; transform: translateY(0) !important; }
+  .marketplace-search { flex-wrap: wrap; }
+  .marketplace-search select { flex: 1 1 100%; border-left: 0; border-top: 1px solid #e8e8e8; }
+  #get-started { margin-top: 26px !important; }
+}
+
+html[data-theme="dark"] .listing-seller-contact a {
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-theme="dark"] .listing-detail-heading,
+html[data-theme="dark"] .listing-description {
+  background: #1b1b19 !important;
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .listing-detail-heading h1,
+html[data-theme="dark"] .listing-description h2,
+html[data-theme="dark"] .listing-description p {
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .listing-gallery-arrow {
+  color: #ffffff !important;
+  text-shadow: 0 1px 6px #000000cc !important;
+}
+html[data-theme="dark"] .auth-legal-consent a,
+html[data-theme="dark"] .legal-operator {
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .marketplace-search select {
+  color: var(--foreground) !important;
+  border-color: var(--line) !important;
+  background: var(--surface) !important;
+}
+html[data-theme="dark"] .marketplace-search select option {
+  color: var(--foreground);
+  background: var(--surface);
+}
+html[data-theme="dark"] .cta {
+  gap: 18px;
+}
+html[data-theme="dark"] .cta > div { min-width: 0; }
+html[data-theme="dark"] .cta p { margin-bottom: 0 !important; }
