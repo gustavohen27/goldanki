@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { recordLegalAcceptance, TERMS_VERSION } from "@/lib/legal-acceptance";
+import { PRIVACY_VERSION, recordLegalAcceptance, TERMS_VERSION } from "@/lib/legal-acceptance";
 
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
           .select("user_id")
           .eq("user_id", user.id)
           .eq("terms_version", TERMS_VERSION)
-          .eq("privacy_version", TERMS_VERSION)
+          .eq("privacy_version", PRIVACY_VERSION)
           .maybeSingle();
 
         if (lookupError) {
