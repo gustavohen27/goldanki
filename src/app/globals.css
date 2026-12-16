@@ -1235,3 +1235,96 @@ html[data-theme="dark"] .dashboard-section-heading { color: var(--foreground); }
 html[data-theme="dark"] .auth-form input::placeholder,
 html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder { color: #898982; }
+
+/* Follow-up theme contrast and header layout fixes */
+html[data-theme="dark"] .marketplace-intro {
+  background: radial-gradient(ellipse at 80% 10%, rgba(255,179,0,.10), transparent 38%), var(--background) !important;
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .marketplace-intro h1 { color: var(--foreground) !important; }
+html[data-theme="dark"] .marketplace-intro p { color: var(--muted) !important; }
+
+/* The account appearance control is intentionally high-contrast in every theme. */
+.account-menu-popover .theme-menu-control { color: #161616 !important; }
+.account-menu-popover #goldanki-theme {
+  background: #ffffff !important;
+  color: #161616 !important;
+  border-color: #d8d8d8 !important;
+  color-scheme: light;
+}
+
+/* Keep decorative symbols legible on their intentionally light icon tiles. */
+.category-icon, .trust-icon, .category-choice-icon,
+.dashboard-empty-icon, .seller-profile-avatar-placeholder,
+.seller-photo-picker > span, .seller-media-avatar .seller-media-placeholder {
+  color: #161616 !important;
+}
+html[data-theme="dark"] .category-icon,
+html[data-theme="dark"] .trust-icon,
+html[data-theme="dark"] .category-choice-icon,
+html[data-theme="dark"] .dashboard-empty-icon {
+  background: #fff0c2 !important;
+  color: #161616 !important;
+}
+
+/* Wallet opt-in remains a pale branded control, with dark readable copy. */
+html[data-theme="dark"] .bitcoin-listing-toggle {
+  background: #fffaf0 !important;
+  border-color: #f0d58e !important;
+  color: #161616 !important;
+}
+html[data-theme="dark"] .bitcoin-listing-toggle *,
+html[data-theme="dark"] .bitcoin-listing-toggle small {
+  color: #161616 !important;
+}
+
+/* Brand text outside the orange navigation bar follows the active theme. */
+.auth-card .brand, .account-panel .brand,
+.auth-card .brand span, .account-panel .brand span {
+  color: var(--foreground) !important;
+}
+html[data-theme="dark"] .auth-card .brand,
+html[data-theme="dark"] .account-panel .brand,
+html[data-theme="dark"] .auth-card .brand span,
+html[data-theme="dark"] .account-panel .brand span {
+  color: var(--foreground) !important;
+}
+
+/* The My Sales navigation strip must span the full viewport, not the dashboard column. */
+.dashboard-header {
+  position: relative;
+  width: 100vw;
+  min-height: 78px;
+  margin-left: calc(50% - 50vw);
+  padding: 0 max(24px, calc((100vw - 1160px) / 2));
+  box-sizing: border-box;
+  background: #ffb300 !important;
+  color: #161616 !important;
+  border-bottom: 1px solid #d99a00 !important;
+}
+.dashboard-header > * { flex-shrink: 0; }
+.dashboard-header .brand,
+.dashboard-header .brand span,
+.dashboard-header .nav,
+.dashboard-header .nav a,
+.dashboard-header .header-actions,
+.dashboard-header a { color: #161616 !important; }
+.dashboard-header .btn { background: #161616 !important; color: #ffffff !important; }
+@media (max-width: 600px) {
+  .dashboard-header { min-height: 68px; padding-left: 16px; padding-right: 16px; }
+}
+
+/* The homepage's final call-to-action uses the Goldanki orange in both themes. */
+#how-it-works .cta {
+  background: #ffb300 !important;
+  border-color: #d99a00 !important;
+  color: #161616 !important;
+}
+#how-it-works .cta h2,
+#how-it-works .cta p { color: #161616 !important; }
+#how-it-works .cta .btn {
+  background: #161616 !important;
+  color: #ffffff !important;
+  border-color: #161616 !important;
+}
+
